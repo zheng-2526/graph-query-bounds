@@ -29,3 +29,9 @@ For two intervals of subfamilies, the paper gives lower bounds of 796 and 911 in
 The construction gives more than $2^{263}$ unordered pairs of degrees 25 and 26. Each pair differs on just **80,640 labeled graphs**, the minimum for distinct eight-vertex properties with these same data. Both properties require all 28 queries in the worst case. The proof also identifies the two nonconstant decreasing properties of minimum degree 12 on six vertices.
 
 [Results and reproduction instructions](rigid-pairs/README.md) · [LaTeX source](rigid-pairs/rigid-pairs.tex) · [Finite checks](rigid-pairs/verification/README.md)
+
+## A five-query supplement
+
+[Five queries after changing only asymmetric graphs](five-queries/README.md) strengthens the bound in Appendix A of [Forced graphs and Hamming distance in ten-vertex evasiveness](ten-vertex-witnesses/forced-graphs.pdf) from 768 to **804 full-depth inputs per output**. The bound holds for every relabeling-invariant Boolean function agreeing with the paper’s family $B_+$ on each graph with a nontrivial automorphism. The minimum signed-sum bounds from adaptive prefixes of lengths three, four and five are exactly 768, 768 and 804. A [143-pair exchange](five-queries/verification/swaps143.tsv) attains all three while preserving the entire edge-count generating polynomial. This nonmonotone example requires at least $10!$ full-depth inputs of each output in any complete tree.
+
+Run `python -I -B five-queries/verification/verify.py` for the [additional checks](five-queries/verification/README.md).
