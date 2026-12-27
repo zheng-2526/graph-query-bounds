@@ -1,0 +1,97 @@
+B16 maximal types 16 cut pairs checked 5
+B33 maximal types 33 cut pairs checked 5
+B16 contained in B33
+H and J extension types 10 6
+Y terms 60 four pairings [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+F terms, pairing, support, types 4 1 32 12
+G terms, pairing, support, types 8 -1 64 8
+T terms, pairing, support, types 16 1 112 15
+B33 accepted types H J F G T 3 1 5 2 1
+small subgraphs in H and J lists, edge counts 9 12 12 12 11 12 10
+single C3 link vertices 15 components after deleting 45 7 7
+B16 connected hosts, maximum degree, maximum size 12 5 25
+G15 losses 0 through 4 2 0 30 100 380
+26-edge lower bound 4318272000 scorpion count 1509949440
+raw inputs 160 accepted by B16 and B33 0 0
+raw inputs 66 accepted by B16 and B33 0 0
+raw inputs 404 accepted by B16 and B33 0 0
+types: local, free, Euler, free+Euler, all 136 66 404 404 460
+Q4 internal, external, representatives, active exteriors 4 15 1144 336
+Q5 internal, external, representatives, active exteriors 5 10 34 0
+four-block internal, external, representatives, active exteriors 6 6 20 0
+two triples internal, external, representatives, active exteriors 2 17 2288 7776
+fill block 3 choices 3960 connected completions 745
+fill block 5 choices 8316 connected completions 47
+action 76 link prime 2 orbits 12 faces 1152
+action 77 link prime 2 orbits 10 faces 288
+action 333 root prime 2 orbits 8 faces 96
+action 58 del prime 7 orbits 8 faces 144
+prime 5 orbits 9 faces 136 root acyclic
+prime 7 orbits 9 faces 208 root acyclic
+fixed edges 1 acyclic states 6
+fixed edges 2 acyclic states 12
+fixed edges 3 acyclic states 8
+prime 3 orbits 15 faces 6562 root acyclic
+triple C3 triangle absent, present {3: 36} {3: 36}
+triple C3 star absent, present {} {}
+triple C3 matching absent, present {3: 3} {3: 3}
+B16 relative cells by specified star count [0, 47880, 420, 648, 432, 0, 0, 0]
+B16 one-star cells at 6 through 11 singleton edges 90 5580 20430 16140 5100 540
+W+D one-star cells 20340 marked types 33 with target 104
+depth 0 [0]
+depth 1 [400] [400, 0]
+depth 2 [640] [540, 100] [352, 188, 188, 24] [576, 100, 100, 0]
+depth 3 [796] [632, 164] [400, 232, 232, 36] [624, 132, 132, 32]
+W+D+G12 one-star cells 23760 marked types 33 with target 104
+depth 0 [0]
+depth 1 [420] [400, 20]
+depth 2 [702] [556, 146] [352, 204, 204, 32] [624, 118, 118, 28]
+depth 3 [911] [667, 244] [412, 255, 255, 58] [672, 168, 168, 76]
+CORE PASS
+B16 edges, connected types, connected labelled graphs
+25 1 15120
+24 2 378000
+23 8 4460400
+22 28 33138000
+21 104 174311550
+20 323 691767720
+19 888 2154971700
+18 2072 5415492600
+17 4108 11202316650
+16 6950 19326182400
+15 9983 27748211400
+14 11722 31889566800
+13 10339 26364803850
+12 6059 13490832600
+11 2309 4222505700
+10 598 869251320
+9 94 99568350
+B16 connected types 55588 ordinary signed sum -254192400
+B33 edges, connected types, connected labelled graphs
+25 1 15120
+24 4 529200
+23 18 7774200
+22 78 67881240
+21 309 406799190
+20 1013 1806010920
+19 2878 6205045140
+18 6946 16890501600
+17 14003 36658913130
+16 23034 62580782880
+15 29529 80565055200
+14 27408 72228565080
+13 17312 41592798450
+12 7631 15793462440
+11 2532 4383689940
+10 632 878109120
+9 101 99976590
+B33 connected types 133429 ordinary signed sum 326138400
+lists, tuples, minimum odd additions, distance, one minimizing tuple
+F 12 160624800 575442000 1508c7284a47
+FS 72 186480000 627152400 1508c7284a47 0708842a584c
+FTS 1080 328154400 910501200 1508c7284a47 0908846ad8cc 060884ab594c
+FG 96 339494400 933181200 1508c7284a47 1108842a5a4f
+FGT 1440 502714800 1259622000 1508c7284a47 1108842a5a4f 0308842a5a4f
+FGTS 8640 507024000 1268240400 1508c7284a47 1108842a5a4f 0908846ad8cc 060884ab594c
+distance with zero ordinary signed sum, dual and scorpion cases 8382351600 1764141840
+FULL PASS
