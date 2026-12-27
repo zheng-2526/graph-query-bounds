@@ -1,0 +1,628 @@
+% The source includes the finite certificate, figure and bibliography.
+% Run pdfLaTeX three times, with shell escape disabled.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid \pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[margin=28mm,top=26mm,bottom=27mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{microtype,fancyhdr,xcolor}
+\definecolor{ink}{RGB}{19,69,105}
+\definecolor{shade}{RGB}{228,239,245}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  bookmarksopen=true,bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Fixed graphs and edge counts do not determine polynomial degree},
+  pdfauthor={},pdfsubject={Decreasing graph properties on eight vertices},
+  pdfkeywords={graph properties, multilinear degree, group actions, asymmetric graphs}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Fixed graphs, edge counts and polynomial degree}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Sdw}{\mathcal S}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\rigidgraph}[2]{%
+\begin{tikzpicture}[x=1cm,y=.82cm,
+  v/.style={circle,fill=white,draw=black,thin,inner sep=0pt,minimum size=14pt,
+     font=\small},uv/.style={v,draw=ink,fill=shade,thick}]
+  \foreach \i/\x/\y in {0/3.15/.50,1/4.24/1.65,2/0/0,3/0/3.85,
+                         4/5.3/0,5/1.47/2.83,6/2.48/1.50,7/5.3/3.85}{
+    \coordinate (p\i) at (\x,\y);
+  }
+  \foreach \i/\j in {0/4,0/6,1/6,1/7,2/3,2/4,2/5,3/5,3/7,4/6,5/6,5/7,6/7}
+    \draw (p\i)--(p\j);
+  \draw[line width=1.6pt,ink] (p#1)--(p#2);
+  \foreach \i in {0,...,7} \node[v] at (p\i) {\i};
+  \foreach \i in {#1,#2} \node[uv] at (p\i) {\i};
+\end{tikzpicture}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Fixed graphs and edge counts\\[2pt]
+do not determine polynomial degree\par}
+\vspace{.5em}
+{\small 28 December 2026\par}
+\end{center}
+
+\begin{abstract}
+For a decreasing graph property, record the number of accepted labeled
+graphs at each edge count and the value on every graph with a nonidentity
+automorphism. We prove that these data determine the real multilinear
+degree through seven vertices and can fail at eight. We construct
+more than $2^{263}$ unordered pairs on eight vertices. Within each
+pair the data agree, the degrees are $25$ and $26$, and the two
+properties differ on the minimum possible $2\cdot8!$ labeled inputs
+for distinct properties sharing these data.
+The construction uses complementary graph types in three middle layers.
+At six vertices, exactly two nonconstant properties have the
+minimum degree of $12$.
+\end{abstract}
+
+\section{What the data record}
+On vertex set $\{0,\ldots,n-1\}$ let $E$ be the $\binom n2=N$
+possible edges. We identify a simple graph with a subset of $E$.
+A property $X$ here is a Boolean function invariant under $S_n$,
+with acceptance $X(G)=1$ preserved under deleting edges. Write
+$\deg X$ for the degree of its unique real multilinear polynomial
+in the $N$ edge indicators, with $\deg 0=-\infty$. Record
+\[
+ F_X(z)=\sum_{G\subseteq E} X(G)z^{|G|},
+ \qquad X(G)\quad\text{for all }G\text{ with }|\Aut(G)|>1.
+\]
+A graph with trivial automorphism group is \emph{rigid}. A type is
+an isomorphism class, including any isolated vertices.
+
+\begin{theorem}\label{thm}
+The least $n$ for which two properties have the same data and
+different degrees is eight. At that order more than $2^{263}$ unordered
+pairs have this feature with degrees $25,26$ and Hamming distance
+$80\,640$. At eight vertices this is the minimum distance between
+any two distinct properties with the same data.
+\end{theorem}
+
+\noindent
+Indeed, a change must affect a whole rigid type of $n!$ labeled graphs.
+Equality of $F$ requires both a gain and a loss in any changed layer.
+The example below exchanges two types with representatives differing
+by the move of a single edge.
+
+\begin{center}
+\begin{tabular}{@{}c@{\qquad\qquad}c@{}}
+\rigidgraph{4}{7} & \rigidgraph{2}{6}\\
+{\small Removed type, edge $47$} & {\small Added type, edge $26$}
+\end{tabular}
+\end{center}
+\noindent
+Both graphs have fourteen edges. The heavy edge in each drawing
+is missing from the other. The graph on the left has $40$ adjacent
+edge pairs and the one on the right has $41$. Exchanging their
+types increases the total over all accepted graphs by $8!$.
+Section~\ref{sec:pair} specifies the two properties.
+
+\clearpage
+\section{From edge counts to coefficients}\label{sec:mom}
+\paragraph{Fixed graphs.}
+For $P\le S_n$ and disjoint $Y,Z\subseteq E$ preserved separately
+by $P$, prescribe $Y$ present and $Z$ absent. Form a complex on
+the free edge orbits of $P$. A set of orbits is a face when its union
+together with $Y$ is accepted. This describes the fixed complex of the
+restriction, allowing the void complex.
+If $P\ne 1$ every such graph has a nonidentity automorphism.
+Thus equality on nonrigid graphs gives identical fixed complexes,
+face by face, for \emph{every} such group and prescription.
+Conversely, equality for all nontrivial cyclic groups at $Y=Z=\varnothing$
+already gives equality on nonrigid graphs.
+
+Edge counts and fixed graphs occur in classical work on evasiveness
+\cite{BVL,RV,KSS}. Wu and Peng
+\cite[Barrier D3]{WP} discuss how rigid inputs can change the
+ordinary alternating sum without affecting nonidentity fixed graphs.
+An exchange at ten vertices in \cite[Appendix A]{Ten} keeps
+the entire enumerator and changes degree. This motivates asking
+for the least order. Our proof is independent of that construction.
+The distinction concerns degree alone. By the prime-power theorem of
+Kahn, Saks and Sturtevant \cite{KSS}, all our eight-vertex examples
+require all $28$ queries in the worst case.
+
+\paragraph{The first coefficients.}
+For $H\subseteq E$ write
+\[
+ L_H=\sum_{G\supseteq H}(-1)^{|G|}X(G),\qquad
+ M_j=\sum_{|H|=j} L_H
+ = \sum_{G\subseteq E}(-1)^{|G|}\binom{|G|}{j}X(G)
+ = \frac{(-1)^j}{j!}F_X^{(j)}(-1).
+\]
+By Boolean M\"obius inversion, the coefficient of the monomial with
+edge set $E\setminus H$ is
+\begin{equation}\label{coef}
+ (-1)^{N-|H|}\sum_{G\cap H=\varnothing}(-1)^{|G|}X(G)
+ =(-1)^{N-|H|}\sum_{J\subseteq H}(-1)^{|J|}L_J.
+\end{equation}
+The second equality is inclusion--exclusion. See also
+\cite[Lemma 3.3]{CN} for the alternating enumerator interpretation.
+By induction on $|H|$, the coefficients omitting fewer than $r$ edges
+vanish exactly when all $L_H$ with $|H|<r$ vanish.
+
+For $n\ge4$ there are two types of edge pairs. Put
+\[
+ b(G)=\sum_v \binom{d_G(v)}2,\qquad
+ B=\sum_G(-1)^{|G|}X(G)b(G),\qquad a=n\binom{n-1}{2}.
+\]
+Here $b(G)$ counts adjacent pairs. Double counting and symmetry give
+\begin{equation}\label{pairs}
+ L_{\text{one edge}}=\frac{M_1}{N},\qquad
+ L_{\text{adjacent}}=\frac{B}{a},\qquad
+ L_{\text{disjoint}}=\frac{M_2-B}{\binom N2-a}.
+\end{equation}
+
+\begin{lemma}\label{criterion}
+For $n\ge4$, degree at most $N-3$ is equivalent to
+$M_0=M_1=M_2=B=0$. Under these equalities $M_3\ne0$ gives
+degree exactly $N-3$. For two properties with the same $F$ and
+different degrees, the one of lower degree satisfies all four equalities.
+\end{lemma}
+\begin{proof}
+The first two statements follow from \eqref{coef}--\eqref{pairs}.
+If $M_0\ne0$ both degrees are $N$.
+If $M_0=0$ but $M_1\ne0$ both are $N-1$.
+Otherwise both are at most $N-2$.
+\end{proof}
+
+\clearpage
+\section{Pairing complements on eight vertices}\label{sec:pair}
+We have $N=28$, with $168$ adjacent and $210$ disjoint pairs.
+Complementation acts on types as well as labeled graphs.
+For a set $\mathcal U$ of types, write $\overline{\mathcal U}$ for
+the set of their complements, and let
+\[
+ w(G)=8!/|\Aut(G)|,\qquad
+ T(\mathcal U)=\sum_{G\in\mathcal U}w(G)(1,b(G)).
+\]
+Here the sum takes one representative per type.
+
+\subsection{Choosing the sizes}
+Choose a set $\A$ of $15$-edge types of total weight $t$.
+Accept every graph with at most $12$ edges, all $13$-edge types
+outside $\overline\A$, exactly $\A$ at $15$ edges, and nothing larger.
+At $14$ edges plan to accept half the labeled graphs.
+The resulting polynomial is
+\begin{equation}\label{profile}
+ F(z)=\sum_{m=0}^{13}\binom{28}{m}z^m
+       +\frac12\binom{28}{14}z^{14}+t(z^{15}-z^{13}).
+\end{equation}
+Its coefficients $f_m$ satisfy $f_m+f_{28-m}=\binom{28}{m}$.
+Hence $M_0=0$ and $2M_2=27M_1$, by summing with weights
+$(-1)^m$ and $(-1)^m\binom m2$ and using
+$\binom{28-m}{2}=\binom{28}{2}-27m+\binom m2$.
+The first moment is
+\[
+ M_1=-28\binom{26}{12}+7\binom{28}{14}-2t
+     =10\,400\,600-2t .
+\]
+Take $t=5\,200\,300$. Substitution in \eqref{profile} gives
+\[
+ (f_{13},f_{14},f_{15})=(32\,241\,860,20\,058\,300,5\,200\,300),
+ \qquad M_3=-2\,704\,156 .
+\]
+By Lemma~\ref{criterion} the degree is now $25$ if $B=0$,
+and $26$ otherwise.
+
+\subsection{What is left to control}
+Write $\mathcal M$ for the accepted set of $14$-edge types.
+Since $d_{\bar G}(v)=7-d_G(v)$,
+\begin{equation}\label{compl}
+ b(\bar G)=b(G)+168-12|G|.
+\end{equation}
+In particular, complementary middle types have the same weight and the
+same $b$. We claim
+\begin{equation}\label{control}
+ B=\sum_{G\in\mathcal M} w(G)b(G)-811\,246\,800 .
+\end{equation}
+Indeed, sum $(-1)^{|G|} b(G)(X(G)+X(\bar G)-1)$ over labeled graphs.
+The unrestricted signed sum of $b$ vanishes by counting each adjacent
+pair separately. Equation~\eqref{compl} therefore gives
+$2B+168M_0-12M_1=2B$. Only the middle layer contributes,
+and there $b$ sums to $168\binom{26}{12}$ over the whole layer.
+Dividing by two gives \eqref{control}.
+
+Let $\Sdw$ consist of all types obtained from $\A$ by deleting
+one edge. Downward closure holds exactly when
+\begin{equation}\label{shadow}
+ \Sdw\subseteq\mathcal M,\qquad
+ \mathcal M\cap\overline{\Sdw}=\varnothing .
+\end{equation}
+The first condition handles deletions from $\A$. A middle type
+has a deletion in $\overline\A$ precisely when its complement
+is a deletion from $\A$, proving the second condition.
+
+\clearpage
+\subsection{The middle layer}\label{sec:middle}
+Appendix~\ref{sec:cert} gives $\A$ of weight $t$ with $|\Sdw|=671$
+and $\Sdw\cap\overline{\Sdw}=\varnothing$. The $1\,646$ middle types
+comprise ten self-complementary types and $818$ complementary pairs.
+The five pairs on the right avoid $\Sdw$. Codes are hexadecimal and
+$k=|\Aut(G)|$.
+
+\begin{center}
+\small
+\begin{tabular}[t]{@{}lrrr@{}}
+\toprule
+Self-complementary & $k$ & $b$ & Take\\
+\midrule
+\code{78cf861} & 32 & 36 & 1\\
+\code{78d5562} & 2 & 36 & 0\\
+\code{79554d4} & 8 & 36 & 0\\
+\code{79592d4} & 8 & 36 & 0\\
+\code{7f78841} & 4 & 40 & 1\\
+\code{f96aa50} & 2 & 40 & 1\\
+\code{f96ac48} & 2 & 40 & 1\\
+\code{fccd860} & 32 & 44 & 0\\
+\code{fcd5460} & 8 & 44 & 0\\
+\code{ff78840} & 4 & 48 & 0\\
+\bottomrule
+\end{tabular}
+\hspace{1.4em}
+\begin{tabular}[t]{@{}llrrl@{}}
+\toprule
+Type & Complement & $k$ & $b$ & Take\\
+\midrule
+\code{f8cf860} & \code{fb32618} & 16 & 40 & Neither\\
+\code{31eda70} & \code{fc489c6} & 8 & 36 & Both\\
+\code{3eab861} & \code{df86c03} & 8 & 37 & Neither\\
+\midrule
+\code{fa8f828} & \code{fb2aa18} & 1 & 40 & Two of\\
+\code{dfb0c88} & \code{f9e9242} & 1 & 41 & the four\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Use the indicated selections, taking any two of the last four types.
+From every other pair take one member, choosing the member in $\Sdw$
+when present. This gives \eqref{shadow} and leaves
+$818-671-5=142$ independent choices of direction.
+
+For the ten types on the left, $T$ is $(98\,280,3\,911\,040)$.
+The four selected contribute $(51\,660,2\,061\,360)$, exceeding half
+by $(2\,520,105\,840)$. Relative to one member per pair,
+the first three rows on the right change $T$ by
+\[
+ -2\,520(1,40)+5\,040(1,36)-5\,040(1,37)
+ =-(2\,520,105\,840).
+\]
+Thus the weight is exactly half the layer. For the two selected rigid
+types $u,v$ in the last two rows, \eqref{control} becomes
+\[
+ B=40\,320\,\bigl(b(u)+b(v)-81\bigr).
+\]
+Four choices take one of each value and have degree $25$.
+The other two have degree $26$. All six agree on nonrigid graphs
+for fixed directions. Choices of different degrees share exactly one
+of their two rigid types, giving distance $2\cdot8!$. Different
+directions change a common value outside the four types, yielding
+$2^{142}\cdot4\cdot2=2^{145}$ distinct unordered pairs.
+
+\paragraph{More pairs.}
+The $142$ free pairs are all nonrigid. Keep the unique pair with
+$k=14$ as a binary choice. In the other $141$ pairs mark one type
+left and one right. For each pair put
+$\nu=(w/840,(b-40)w/840)$ using either type. Counting gives
+$k\mid48$, so $\nu$ is integral, and
+$\sum \nu_1=1\,666$, $\sum |\nu_2|=3\,446$.
+Thus the $2^{141}$ subsets of pairs have at most
+$1\,667\cdot3\,447<2^{23}$ different vector sums.
+If $c_s$ subsets have sum $s$, Cauchy--Schwarz gives
+$\sum_s c_s^2>(2^{141})^2/2^{23}=2^{259}$ ordered pairs $(I,J)$
+of subsets with equal sum. Take the left types in $I$ and the right
+types outside $J$. One recovers $(I,J)$ from this selection.
+Equality of sums preserves $T$ and all choices satisfy \eqref{shadow}. The binary choice gives over $2^{260}$
+different tables on nonrigid graphs. Each gives eight pairs as
+before, hence over $2^{263}$ unordered pairs.
+
+\paragraph{The drawings on page one.}
+Take the smaller code in every free pair. First choose
+\code{fa8f828} and \code{dfb0c88}, then replace \code{fa8f828}
+by \code{f9e9242}. The two sums for prescribed adjacent and disjoint
+pairs change from $0,0$ to $240,-192$ by \eqref{pairs}.
+Sending vertices $0,\ldots,7$ of \code{f9e9242} to
+$0,1,4,3,7,2,5,6$ in order gives \code{ea9f828}, precisely
+\code{fa8f828} with $47$ removed and $26$ added.
+
+\clearpage
+\section{Why smaller orders cannot work}\label{sec:small}
+With at most one vertex $F$ determines the only graph value.
+At orders two through five every graph has a nonidentity automorphism
+\cite[pp.~295--296]{ER}. The enumeration in Appendix~\ref{sec:cert} also
+checks this directly, finding $2,4,11,34$ types respectively.
+
+At seven vertices use the cyclic count of Rivest and Vuillemin
+\cite[Figs.~12--13]{RV}, who credit the general prime-order reduction
+to Laurent Hyafil. See also Roth and Schmitt \cite[Theorem 9 and
+Fig.~1]{RS} and the explicit formula of Naik \cite[\S7.14]{Naik}.
+Translations modulo seven act on graphs, and orbits of size seven
+contribute zero modulo seven to $M_0$. A fixed graph is a union
+of the three edge sets of cyclic distances $1,2,3$, each of size seven.
+Multipliers permute them transitively. If $u$ is the value on one
+such set and $v$ on a union of two, then
+\[
+ M_0\equiv X(\varnothing)-3u+3v-X(E)\pmod 7.
+\]
+When the endpoint values differ, the right side is nonzero, even
+without monotonicity. Every nonconstant property here therefore has
+degree $21$ by \eqref{coef}.
+
+\begin{prop}\label{six}
+On six vertices the minimum degree of a nonconstant decreasing
+graph property is $12$. Precisely two such properties attain it.
+They are dual under $X(G)\mapsto 1-X(\bar G)$.
+One accepts every rigid graph and one accepts none.
+\end{prop}
+\begin{proof}
+Order the $156$ types by subgraph containment up to relabeling.
+Compute this order by taking the transitive closure of single-edge
+deletions. By Lemma~\ref{criterion}, to find degree at most $12$
+enumerate order ideals with zero vector sum, using for each type
+\[
+ (-1)^m\frac{720}{|\Aut(G)|}\left(1,m,\binom m2,b(G)\right),
+ \qquad m=|G|.
+\]
+Start with the empty graph accepted and the complete graph rejected.
+For each divisor in the table, add to the covered types those with
+automorphism order divisible by it. Extend each surviving assignment
+in all ways to an ideal on the enlarged set. Branch on an undecided
+covered type, forcing all smaller types on acceptance and all larger
+types on rejection. This is exhaustive and never duplicates an extension.
+
+Keep the extension only if each coordinate of its accepted covered
+sum is divisible by the gcd of that coordinate over all uncovered types.
+A zero gcd requires equality to zero. This is necessary because the
+remaining terms must cancel the covered sum. Include even forced
+uncovered types in the gcd. At the last step the test is exact.
+For related use of orbit sizes and ideals see \cite[pp.~13--14]{AB}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+Divisor & Covered & Extensions & Kept & Coordinate gcds\\
+\midrule
+5 & 6 & 8 & 3 & $(5,15,15,60)$\\
+9 & 10 & 16 & 5 & $(15,15,15,60)$\\
+16 & 24 & 62 & 9 & $(30,30,30,60)$\\
+8 & 40 & 138 & 17 & $(60,60,60,60)$\\
+3 & 66 & 826 & 82 & $(180,180,180,180)$\\
+4 & 102 & $7\,222$ & 858 & $(360,360,360,360)$\\
+2 & 148 & $11\,304$ & $1\,092$ & $(720,720,720,720)$\\
+1 & 156 & $1\,440$ & 2 & $(0,0,0,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two ideals accept $6\,352$ and $26\,416$ labeled graphs, with
+$0$ and $8$ of the eight rigid types respectively. Comparing each
+type with its complement in the other ideal checks duality.
+Their $M_3$ values are $-330$ and $330$, so both degrees are $12$.
+\end{proof}
+
+\noindent
+The enumerator alone identifies a constant property. At six
+vertices, different degrees with the same data would force one of
+the two ideals by Lemma~\ref{criterion}. Neither permits both a
+gain and a loss of rigid graphs. This finishes Theorem~\ref{thm}.
+
+\clearpage
+\appendix
+\section{Finite certificate}\label{sec:cert}
+From the paper directory run \code{python -I -B verification/verify.py}
+with Python 3.10 or later. It uses only the standard library.
+
+\paragraph{Types and weights.}
+Read masks in hexadecimal, bit zero representing $01$, then
+$02,\ldots,0(n-1),12,\ldots$ in lexicographic order of vertex pairs.
+Color each vertex by its degree followed by the sorted degrees of its
+neighbors. Place the vertices in increasing lexicographic order of
+these colors, permuting freely within ties. The type code is the
+smallest resulting mask. Isomorphisms preserve colors, so two codes
+agree exactly for isomorphic graphs. Labelings giving the same code
+differ by automorphisms, and every automorphism preserves the color
+blocks. Thus the multiplicity of the minimum is $|\Aut(G)|$.
+
+Starting at one vertex, attach a new vertex to each possible subset
+of old vertices and merge by code. Every type occurs by deleting one
+vertex and reversing this step. Generate all sizes through order seven,
+then only sizes $13,14,15$ at eight. The last three counts are
+$1\,557,1\,646,1\,557$ types. Check in every layer that labeled weights
+sum to the corresponding binomial coefficient.
+
+\paragraph{The ten self-complementary types.}
+As a separate count use the argument of Clapham~\cite{Clapham}
+for Read's formula~\cite{Read}. A permutation carrying a graph to
+its complement must have even orbits on edges. A nontrivial odd
+vertex cycle violates this on consecutive edges, and a cycle of length
+$2\bmod 4$ on opposite pairs. There can be at most one fixed vertex.
+On eight vertices only cycle types $8$ and $4+4$ remain. They have
+four and eight edge orbits respectively, all even, with two alternating
+choices on each. Each self-complementary type yields $8!$ pairs of
+a labeling and a complementing permutation since these permutations
+form an automorphism coset. This gives
+$2^4/8+2^8/(4^2\cdot 2!)=10$ types.
+The ten codes in Section~\ref{sec:middle} are distinct and each is
+unchanged on taking the complement and recoding.
+
+\paragraph{The set $\A$.}
+Here are all $153$ codes in \code{verification/masks15.txt}.
+Use the preceding code calculation to check distinctness, size $15$
+and the automorphism counts. Delete each edge in turn and merge the
+$153\cdot 15$ results by code to obtain $\Sdw$. Check disjointness
+from the ten types on the right in Section~\ref{sec:middle} and
+from $\overline{\Sdw}$ by complementing and recoding.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+\code{fb79860} & \code{ffb8380} & \code{fff8280} & \code{fff9800} & \code{fff9200} & \code{ffb5404} & \code{ffb5110} & \code{ffb5011} & \code{ffb5005}\\
+\code{ffb4540} & \code{ffb3201} & \code{ffb140a} & \code{ffb1290} & \code{ffb1284} & \code{ffb1212} & \code{ffb110a} & \code{ffb1089} & \code{ffb0642}\\
+\code{ffad801} & \code{ffa9128} & \code{ffa8ac0} & \code{ffa5806} & \code{ffa5422} & \code{ffa5122} & \code{ffa4942} & \code{ffa4522} & \code{ffa2ac0}\\
+\code{ffa22a1} & \code{ff95442} & \code{ff95142} & \code{ff95091} & \code{ff95085} & \code{ff79500} & \code{ff71403} & \code{ff704c1} & \code{ff6ac08}\\
+\code{ff6a421} & \code{ff690a1} & \code{ff68c06} & \code{ff68912} & \code{ff688c1} & \code{ff68522} & \code{ff62c12} & \code{ff5b401} & \code{ff59190}\\
+\code{ff590c1} & \code{ff59091} & \code{ff4ac42} & \code{ff31095} & \code{ff2b809} & \code{ff291a8} & \code{ff29123} & \code{ff290a5} & \code{ff289c8}\\
+\code{ff27421} & \code{ff26c41} & \code{ff26521} & \code{ff245e0} & \code{ff245a4} & \code{ff24507} & \code{ff191c8} & \code{ff190c5} & \code{ff17441}\\
+\code{ff17411} & \code{ff17405} & \code{ff15113} & \code{ff15095} & \code{ff1348c} & \code{fef2c80} & \code{fef0a12} & \code{fea49b0} & \code{fe951b0}\\
+\code{fe690a5} & \code{fe5b841} & \code{fe591e0} & \code{fdf1091} & \code{fdb3211} & \code{fdb1198} & \code{fda7811} & \code{fba46a4} & \code{fb9d205}\\
+\code{fb58643} & \code{fb55413} & \code{faf4c05} & \code{faf4521} & \code{faf0c8c} & \code{fae6c21} & \code{fae5813} & \code{fae4c43} & \code{fad7421}\\
+\code{fad54a4} & \code{fad45e0} & \code{f9f1213} & \code{f9e7421} & \code{f9e4543} & \code{f9e3213} & \code{f9d5443} & \code{f778a05} & \code{f774c05}\\
+\code{f770c0b} & \code{f770a13} & \code{f7706a4} & \code{f770623} & \code{f75d805} & \code{f7592a4} & \code{f759223} & \code{f7554a4} & \code{f755423}\\
+\code{f754c43} & \code{ef654a4} & \code{dfad805} & \code{dfa8ac4} & \code{dfa2623} & \code{fff9008} & \code{fff1402} & \code{fff1090} & \code{fff04c0}\\
+\code{fff0488} & \code{ffe9808} & \code{ffe9021} & \code{ffe4c40} & \code{ffb9204} & \code{ffb4604} & \code{ffb4580} & \code{ffb4508} & \code{ffb4405}\\
+\code{ffb2608} & \code{ffb10a1} & \code{ffb1091} & \code{ffb060a} & \code{ffb050a} & \code{ffb03c0} & \code{ffb0342} & \code{ffb0291} & \code{ffb0285}\\
+\code{ffaba00} & \code{ffa88c1} & \code{ffa7810} & \code{ffa7801} & \code{ffa7021} & \code{ffa6c08} & \code{ffa5085} & \code{ffa4c42} & \code{ffa4c06}\\
+\code{ffa32a0} & \code{ffa22c1} & \code{ff9d300} & \code{ff9d140} & \code{ff9b201} & \code{ff992c0} & \code{ff99284} & \code{ff99242} & \code{ff99203}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The totals are
+\[
+ T(\A)=(5\,200\,300,244\,359\,360),\qquad
+ T(\Sdw)=(18\,513\,600,750\,022\,560).
+\]
+\clearpage
+\paragraph{Regenerating the set.}
+Six scans in decreasing code recover the same set of masks
+independently of file order. Restrict each scan to the indicated
+automorphism order.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Automorphism order & 32 & 36 & 6 & 4 & 1 & 2\\
+Number taken & 1 & 1 & 1 & 1 & 108 & 41\\
+\bottomrule
+\end{tabular}
+\end{center}
+Skip a candidate if a one-edge deletion is among the ten special
+types on the right in Section~\ref{sec:middle}, or is complementary
+to a deletion from this candidate or any previously accepted type.
+Otherwise accept it until the indicated count is reached.
+The counts give the desired weight by summing $8!/k$ per type.
+The proof uses only the displayed list and its checks.
+
+\paragraph{The six-vertex comparison.}
+The two ideals of Proposition~\ref{six} can also be located in
+B\'ilek's public catalogue of $163\,030$ nontrivial six-vertex
+properties with Euler characteristic one~\cite{Bilek}.
+In zero-based order in \code{solutions.txt.gz}, the larger is
+record $34\,629$ and the smaller its dual, record $82\,942$.
+These identifications are for comparison. Our degree calculation
+uses only the type order and the four sums in Section~\ref{sec:small}.
+For an independent description, take the downward closure of all
+relabelings of the six-vertex masks
+\[
+ \code{07dd}\quad\code{171f}\quad\code{177b}\quad\code{1b9f}\quad\code{1bbd}.
+\]
+These are representatives of the maximal types of the larger ideal,
+using the same bit order without requiring color order.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.2em}
+
+\bibitem{AB}
+A.~\'Angel and J.~Borja.
+\href{https://arxiv.org/pdf/1603.04412v1}{The evasiveness conjecture
+and graphs on $2p$ vertices}. arXiv:1603.04412v1 (2016).
+
+\bibitem{BVL}
+M.~R. Best, P.~van Emde Boas and H.~W. Lenstra Jr.
+\href{https://ir.cwi.nl/pub/6921/6921D.pdf}{A sharpened version of the
+Aanderaa--Rosenberg conjecture}. Stichting Mathematisch Centrum,
+ZW 30/74 (1974), \S\S4--5.
+
+\bibitem{Bilek}
+P.~B\'ilek.
+\href{https://github.com/elsketak-web/chi1-graphs-n6/tree/0165e577b04f6de29454609843008719dadaf94e/data}{\code{chi1-graphs-n6}}.
+Six-vertex catalogue, revision \code{0165e577} (2026).
+
+\bibitem{Clapham}
+C.~R.~J. Clapham.
+\href{https://doi.org/10.1017/S0013091500022276}{An easier enumeration
+of self-complementary graphs}.
+\emph{Proceedings of the Edinburgh Mathematical Society}
+\textbf{27} (1984), 181--183.
+
+\bibitem{CN}
+R.~Curticapean and D.~Neuen.
+\href{https://arxiv.org/pdf/2407.07051v3}{Counting small induced
+subgraphs\textup{:} hardness via Fourier analysis}.
+arXiv:2407.07051v3 (2025).
+
+\bibitem{ER}
+P.~Erd\H{o}s and A.~R\'enyi.
+\href{https://users.renyi.hu/~p_erdos/1963-04.pdf}{Asymmetric graphs}.
+\emph{Acta Mathematica Academiae Scientiarum Hungaricae}
+\textbf{14} (1963), 295--315.
+
+\bibitem{Ten}
+\href{https://github.com/zheng-2526/graph-query-bounds/tree/fcac5f9cf119ccb1b41575ade4844a986e53d1ef/ten-vertex-witnesses}{Forced graphs and Hamming distance in ten-vertex evasiveness}.
+Companion preprint, 28 December 2026, Appendix~A.
+
+\bibitem{KSS}
+J.~Kahn, M.~Saks and D.~Sturtevant.
+\href{https://doi.org/10.1007/BF02579140}{A topological approach to
+evasiveness}. \emph{Combinatorica} \textbf{4} (1984), 297--306.
+
+\bibitem{Naik}
+V.~Naik.
+\href{https://github.com/vipulnaik/ark-conjecture/blob/59c22c947cd8b4759c127b8ed66a3d8c3a68b67b/notes/orbital-evasiveness-notes.md#L799-L806}{Orbital evasiveness notes}.
+Revision \code{59c22c94} (2026), \S7.14, line 802.
+
+\bibitem{Read}
+R.~C. Read.
+\href{https://doi.org/10.1112/jlms/s1-38.1.99}{On the number of
+self-complementary graphs and digraphs}.
+\emph{Journal of the London Mathematical Society}
+\textbf{38} (1963), 99--104.
+
+\bibitem{RV}
+R.~L. Rivest and J.~Vuillemin.
+\href{https://www2.eecs.berkeley.edu/Pubs/TechRpts/1974/ERL-m-472.pdf#page=26}{On the number of argument evaluations required to compute Boolean functions}.
+Berkeley Memorandum ERL-M472 (1974), pp.~24--25.
+See also
+\href{https://doi.org/10.1016/0304-3975(76)90053-0}{On recognizing
+graph properties from adjacency matrices}.
+\emph{Theoretical Computer Science} \textbf{3} (1976), 371--384.
+
+\bibitem{RS}
+M.~Roth and J.~Schmitt.
+\href{https://arxiv.org/pdf/1807.01920v1}{Counting induced subgraphs\textup{:}
+a topological approach to \#W[1]-hardness}.
+arXiv:1807.01920v1 (2018).
+
+\bibitem{WP}
+P.~Wu and Q.~Peng.
+\href{https://github.com/zxcipo753/akr-evasiveness-n10-homological-barriers/blob/41e234febf2b59da2c8ba248b01697156b927543/paper/main.tex}{Seven-connectivity,
+triple-three-cycle mapping cones, depth-two acyclicity squares, and
+homological barriers for monotone graph evasiveness on ten vertices}.
+Preprint, 11 December 2026, revision \code{41e234fe}.
+
+\end{thebibliography}
+\endgroup
+\end{document}

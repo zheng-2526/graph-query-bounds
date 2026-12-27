@@ -1,0 +1,35 @@
+order 2 types 2 rigid 0
+order 3 types 4 rigid 0
+order 4 types 11 rigid 0
+order 5 types 34 rigid 0
+order 6 types 156 rigid 8
+six  divisor  covered  tested  kept  coordinate gcds
+six 5 6 8 3 (5, 15, 15, 60)
+six 9 10 16 5 (15, 15, 15, 60)
+six 16 24 62 9 (30, 30, 30, 60)
+six 8 40 138 17 (60, 60, 60, 60)
+six 3 66 826 82 (180, 180, 180, 180)
+six 4 102 7222 858 (360, 360, 360, 360)
+six 2 148 11304 1092 (720, 720, 720, 720)
+six 1 156 1440 2 (0, 0, 0, 0)
+six  (accepted labels, accepted rigid types, third moment) [(6352, 0, -330), (26416, 8, 330)]
+six  the two families are dual
+order 7 types 1044 rigid 152
+seven  signed sums on cyclically fixed graphs [1, -2, 1]
+eight  type counts in layers 13, 14, 15 [1557, 1646, 1557]
+eight  top, types and (labels, adjacent pairs) 153 (5200300, 244359360)
+eight  shadow, types and (labels, adjacent pairs) 671 (18513600, 750022560)
+eight  self-complementary, all and chosen (98280, 3911040) (51660, 2061360)
+eight  free complementary pairs 142
+eight  rigid pairs [('dfb0c88', 41), ('f9e9242', 41), ('fa8f828', 40), ('fb2aa18', 40)]
+eight  labeled counts in layers 13, 14, 15 [32241860, 20058300, 5200300]
+eight  signed binomial moments 0 through 3 [0, 0, 0, -2704156]
+eight  (degree, adjacent mark, disjoint mark) x (25, 0, 0) y (26, 240, -192)
+eight  degrees 25 and 26, choices 4 2
+eight  different-degree pairs per orientation 8 distance 80640
+eight  one member per free pair, unordered pairs 2^145
+eight  extended selection, order-14 pairs and remaining pairs 1 141
+eight  subset-sum coordinate widths 1666 3446 box size 5746149
+eight  distinct restrictions to nonrigid graphs > 2^260
+eight  unordered different-degree pairs > 2^263
+PASS

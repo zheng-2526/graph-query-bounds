@@ -21,3 +21,11 @@ For two intervals of subfamilies, the paper gives lower bounds of 796 and 911 in
 [Earlier work by Wu and Peng](https://doi.org/10.5281/zenodo.25068270) gives an example passing the ordinary root, first-query and adjacent-pair tests. The constructions here cover both pair types and the stated fixed-point tests together. The general ten-vertex conjecture remains open.
 
 [Results and reproduction instructions](ten-vertex-witnesses/README.md) · [LaTeX source](ten-vertex-witnesses/forced-graphs.tex) · [Finite checks](ten-vertex-witnesses/verification/README.md)
+
+## When fixed graphs and edge counts leave the degree undetermined
+
+[Fixed graphs and edge counts do not determine polynomial degree](rigid-pairs/rigid-pairs.pdf) identifies **eight** as the least number of vertices where two decreasing graph properties can have the same counts at each edge size, agree on every graph with a nonidentity automorphism and have different real multilinear degrees. Their fixed complexes agree face by face for every nontrivial group of vertex permutations, including after any prescriptions the group preserves.
+
+The construction gives more than $2^{263}$ unordered pairs of degrees 25 and 26. Each pair differs on just **80,640 labeled graphs**, the minimum for distinct eight-vertex properties with these same data. Both properties require all 28 queries in the worst case. The proof also identifies the two nonconstant decreasing properties of minimum degree 12 on six vertices.
+
+[Results and reproduction instructions](rigid-pairs/README.md) · [LaTeX source](rigid-pairs/rigid-pairs.tex) · [Finite checks](rigid-pairs/verification/README.md)
