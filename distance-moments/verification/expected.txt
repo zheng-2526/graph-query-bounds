@@ -1,0 +1,15 @@
+F/G pairs, least and second odd union: 96 339494400 361267200
+Connected types in B16 and Y: 55588 55856
+Minimum unforced even weight: 50400
+Added even and odd labels: 339292800 339494400
+M0(B16), M0(Y), M1(Y): -254192400 -254394000 -3085462800
+Centered deficit and residue: 541522800 25200
+Zero cost, edges/count/gcd: 10 4 25200
+Zero cost, edges/count/gcd: 12 362 25200
+Zero cost, edges/count/gcd: 14 34 75600
+Positive cost, edges/count: 9 7
+Positive cost, edges/count: 10 12
+Positive cost, edges/count: 11 3
+Positive cost, edges/count: 12 1
+Distance lower bound: 933231600
+PASS
