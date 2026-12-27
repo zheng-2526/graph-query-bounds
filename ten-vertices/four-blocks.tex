@@ -1,0 +1,1358 @@
+% Self-contained source. Compile three times with pdfLaTeX.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid \pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,tikz}
+\usepackage[margin=28mm,top=26mm,bottom=27mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{microtype,fancyhdr,xcolor}
+\definecolor{deepblue}{RGB}{19,69,105}
+\usepackage[colorlinks,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+  bookmarksopen=true,bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Four-block paths and edge queries on ten vertices},
+  pdfauthor={},pdfsubject={Deterministic decision trees for monotone graph properties},
+  pdfkeywords={graph properties, evasiveness, decision trees, Smith theory}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Four-block paths and edge queries on ten vertices}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.25em}
+\setlist{leftmargin=*,topsep=.45em,itemsep=.28em,parsep=0pt}
+\setlist[enumerate]{label=\textup{(\roman*)}}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\F}{\mathbb F}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\Pgroup}{\mathcal P}
+\newcommand{\Qgroup}{\mathcal Q}
+\newcommand{\Ccut}{\eqref{eq:cut}}
+\newcommand{\cC}{\widetilde C}
+\newcommand{\HH}{\widetilde H}
+\newcommand{\Cone}{\operatorname{Cone}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\mn}[1]{\text{\normalfont\texttt{#1}}}
+\newcommand{\bull}{\mathsf B}
+\newcommand{\pathg}{\mathsf P}
+\newcommand{\fork}{\mathsf F}
+\newcommand{\tail}{\mathsf T}
+\newcommand{\zetaG}{\mathsf Z}
+\newcommand{\compF}{\mathsf K}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries Four-block paths and edge queries on ten vertices\par}
+  \vspace{.6em}
+  {\small 28 December 2026\par}
+\end{center}
+
+\begin{abstract}
+Let a decreasing property on ten vertices accept disconnected graphs
+and reject their complements. We test it on paths of four blocks of
+sizes $4,2,2,2$. Dependence in one table on the matching count in the
+large block and on two internal pair edges forces every decision tree
+to read all 45 edges on at least four inputs of each output. Separating
+the path complexes and inserting matchings gives counts at depths 44
+and 43 and restrictions on the first three queries. For profile $B$
+in the reduction of Wu and Peng, two local tests with one, two or
+three marks allow exactly $575$, $80$ and $39$ pairs of tables,
+respectively. The general ten-vertex problem remains open.
+\end{abstract}
+
+\section{Two tables and a query bound}\label{sec:main}
+
+An input is a simple undirected graph on ten labeled vertices. A graph
+property $x$ is a Boolean function invariant under relabeling. We assume it is
+decreasing under edge addition, with $1$ for acceptance. A deterministic
+decision tree asks for the presence of one edge at a time. Write
+$D(x)$ for the minimum worst-case number of distinct queries among
+correct trees. A property is \emph{evasive} if $D(x)=45$.
+
+We impose the complete-cut condition
+\begin{equation*}
+  x(G)=1\ \text{and}\ x(\overline G)=0
+  \quad\text{whenever $G$ is disconnected}.
+  \tag{C}\label{eq:cut}
+\end{equation*}
+Take a four-vertex block $A$ and three pairs $B_1,B_2,B_3$. Put
+all edges between consecutive blocks of a path and no other edges
+between blocks. Up to reversal and naming the pairs, the orders are
+\[
+ U=(A,B_1,B_2,B_3),\qquad V=(B_1,A,B_2,B_3).
+\]
+Inside $A$ take the union of $i$ of the three perfect matchings of
+$K_4$. For $i=0,1,2,3$ this gives $\overline K_4,2K_2,C_4,K_4$ up
+to isomorphism. The edge of $B_j$ has bit $b_j$. Write $s(i,b)$ for
+this graph in order $s\in\{U,V\}$, with $b=(b_1,b_2,b_3)$. This
+defines two 32-entry tables $f_s(i,b)=x(s(i,b))$. A coordinate is
+\emph{active} in a table if two entries differing only there have
+different values. The witnessing pairs may vary with the coordinate.
+
+\begin{theorem}[Four-block paths]\label{th:path}
+Assume \Ccut\ and fix a table in which $i$ is active. Each row gives
+a depth bound $d$. In every tree of worst-case depth $d$, at least
+the indicated number of inputs of \emph{each} output require exactly
+$d$ queries.
+\begin{center}
+\upshape
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Additional active coordinates & $D(x)\ge d$ & Inputs per output\\
+\midrule
+At least two bits $b_j$ & $45$ & $4$\\
+At least one bit $b_j$ & $44$ & $224$\\
+No further requirement & $43$ & $10\,080$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In any tree of depth at most $44$, the first three queries cannot be
+pairwise disjoint on any input. If some $b_j$ is active in this table,
+the second query must meet the first after either first answer.
+\end{theorem}
+
+All trees here are correct and finite. We contract repetitions
+using known answers, retaining every query to a new edge even if
+redundant. An initial sequence of queries and answers is a
+\emph{realized prefix} if some input follows it. For increasing
+properties one may complement the output. Under \Ccut\ both first
+answers leave a nonconstant restriction.
+
+The theorem requires no enumeration of graph types. Its hypotheses
+refer to a single position at a time. When $i$ is inactive, monotonicity
+between $\overline K_4$ and $K_4$ makes the value independent of
+\emph{every} graph inside $A$, with the other bits held fixed. When
+$i$ is active the theorem tests only the four indicated types.
+
+\subsection*{Context and scope}
+
+The Aanderaa--Karp--Rosenberg conjecture asks whether every nonconstant
+monotone graph property is evasive. Kahn, Saks and Sturtevant
+\cite{KSS} used collapsibility and fixed points to prove the prime-power
+case. Forman \cite[Theorem~4 and Corollary~9(i)]{Forman} used reduced
+Betti numbers to bound the number of evader pairs (one full-depth input
+per output) from below, in total and by dimension $d\ge0$ of the accepted face.
+See also Jonsson \cite{Jonsson}.
+Over $\FF$ we use the total-rank form of a bound given by Ganz
+\cite[Proposition~3.2]{Ganz}, together with a change of exterior
+coordinates from his matching argument \cite[Theorem~11.2]{Ganz}.
+We prove the needed statements in the present setting.
+
+Wu and Peng \cite{WP1} proved the complete-cut condition for a
+hypothetical ten-vertex counterexample by a computer-assisted argument.
+They already used the twelve labeled paths on four blocks in their
+scorpion argument. Their subgroup catalogue contains both actions
+studied here, and their later note \cite[Theorem~C]{WP2} supplies
+the argument for two queries. We use the existing orbit samples and
+the classical Euler and Smith tests. Our focus is the separation by
+path and by matching count, its implications for individual trees,
+and the exact projection of two local tests.
+
+\begin{corollary}[Using the complete-cut theorem of Wu and Peng]\label{cor:wp}
+For a nonconstant decreasing graph property on ten vertices, the
+depth bounds and query-order restrictions of Theorem~\ref{th:path}
+hold without separately assuming \Ccut. So do the input counts for
+trees of worst-case depth $44$ or $43$ in the corresponding rows.
+\end{corollary}
+\begin{proof}
+If a tree saves at least one query, \Ccut\ follows from the first
+theorem in the section on complete cuts in \cite{WP1}. If no tree does,
+all three depth bounds already hold. The quoted result supplies no
+complete-cut hypothesis in the latter case, so the count at depth $45$
+in Theorem~\ref{th:path} retains that hypothesis.
+\end{proof}
+
+Sections~\ref{sec:chains}--\ref{sec:count} prove the main theorem.
+Section~\ref{sec:third} treats triples of queries. Our finite calculations
+enter only in Sections~\ref{sec:pivot} and~\ref{sec:projection}.
+
+\section{Restrictions and fixed complexes}\label{sec:chains}
+
+A state fixes some edges as present and others as absent. Its
+\emph{restriction complex} $K$ consists of the subsets of the free
+edges that give acceptance after adjoining the prescribed present
+edges. Only the free edges are coordinates of $K$. We use augmented
+chains over a field $F$, with a face of size $r$ in degree $r-1$, and
+write
+\[
+ \beta_F(K)=\sum_d\dim_F\HH_d(K;F),\qquad
+ \epsilon(K)=\sum_{\sigma\in K}(-1)^{|\sigma|}.
+\]
+The void family has zero chains. The family $\{\varnothing\}$
+has one-dimensional homology in degree $-1$. We call $K$ acyclic over
+$F$ when $\beta_F(K)=0$. The sign convention for $\epsilon$ is the
+negative of the reduced Euler characteristic. Its absolute value is
+at most $\beta_F(K)$. We suppress $F$ when it is clear.
+
+For a free coordinate $z$ write $K_0,K_1$ for the two restrictions.
+Then $K_1\subseteq K_0$. Ordering $z$ first, the faces without and
+with $z$ give the chain mapping cone
+\begin{equation}
+ \cC(K)=\Cone\bigl(\cC(K_1)\longrightarrow\cC(K_0)\bigr).
+ \label{eq:cone}
+\end{equation}
+Indeed, in degree $d$ the two summands are $\cC_d(K_0)$ and
+$\cC_{d-1}(K_1)$, with differential
+$(u,v)\mapsto(\partial u+v,-\partial v)$ using the inclusion in the
+first component. The long exact sequence gives
+$\beta(K)\le\beta(K_0)+\beta(K_1)$. If $K$ is acyclic, the inclusion
+induces isomorphisms in every homological degree. Conversely, if both
+restrictions are acyclic, releasing $z$ gives an acyclic complex.
+
+\begin{lemma}[Counting inputs at full depth]\label{lem:queries}
+For a state with $m\ge1$ free edges and any tree deciding this
+restriction, at least $\beta_F(K)$ inputs of each output require all
+$m$ queries.
+\end{lemma}
+\begin{proof}
+At a constant leaf with free edges the complex is void or a nonempty
+simplex, so the assertion holds. For $m=1$ the only nonconstant
+decreasing function accepts just the empty face. Its two inputs both
+require the query. For $m\ge2$, apply induction to the two subtrees of
+the first query and add the counts for a fixed output. The inequality
+following \eqref{eq:cone} concludes the induction.
+\end{proof}
+
+Over $\FF$ this is the ungraded form of \cite[Proposition~3.2]{Ganz}
+with outputs exchanged. Forman \cite[Theorems~38--39]{Lectures}
+bounds counts by output block and dimension. For critical faces see
+\cite{Forman} and \cite[Theorems~0.4 and~1.2]{Jonsson}.
+In a tree of depth at most $44$ every state is acyclic over every
+field, since the remaining depth is less than the number of free edges.
+
+If a group $R$ acts on the coordinates preserving $K$, let $K^R$ be
+the complex on the orbits of coordinates in which a collection of
+orbits is a face exactly when its union belongs to $K$. Orbits that
+never occur need not be vertices of the complex. For a graph state we
+use permutations preserving the sets of prescribed present and
+prescribed absent edges separately.
+
+\begin{lemma}[Smith inequality]\label{lem:smith}
+For a finite $p$-group $R$ and a prime $p$,
+$\beta_{\F_p}(K^R)\le\beta_{\F_p}(K)$.
+\end{lemma}
+\begin{proof}
+We follow the chain proof of Ganz \cite[Lemma~6.1]{Cycle}. It suffices to
+treat a cyclic action of order $p$. A nontrivial finite $p$-group has
+a central subgroup $N$ of order $p$, and
+$(K^N)^{R/N}=K^R$ by taking unions of orbits.
+
+Let $g$ generate the cyclic action. Subdivide barycentrically, so a
+simplex is a strictly increasing chain of nonempty faces. Any
+setwise invariant simplex is now fixed pointwise, since its vertices
+have distinct face sizes. Its faces are also fixed. The fixed
+subcomplex is the barycentric subdivision of $K^{\langle g\rangle}$,
+as invariant faces are precisely unions of orbits. Subdivision
+preserves augmented homology, with the two families having no
+vertices handled directly.
+
+Write $C$ for the subdivided augmented chain complex, $C_f$ for
+the fixed subcomplex chains and $I_j=\im(1-g)^j$. On each free
+orbit of simplices, oriented by increasing face size, the chain
+space is a regular module $\F_p[u]/(u^p)$ with $u=1-g$. For
+$1\le j<p$ the kernel of $u^j$ there is the image of $u^{p-j}$.
+The other basis elements are fixed, including the empty face when
+present. Hence there is an exact sequence of complexes
+\[
+ 0\longrightarrow C_f\oplus I_{p-j}\longrightarrow C
+ \xrightarrow{(1-g)^j} I_j\longrightarrow 0 .
+\]
+Writing $\beta$ also for total homology dimension of a chain complex,
+the long exact sequence gives
+$\beta(C_f)+\beta(I_{p-j})\le\beta(C)+\beta(I_j)$.
+Add the inequalities for $j=1$ and $j=p-1$ to finish.
+\end{proof}
+
+For Smith's theorem and Floyd's bounds see
+\cite[Theorems~A and~B]{Putman}. A version for pairs of complexes and
+finite $2$-groups is given in \cite[Theorem~4.1]{Ganz}.
+
+\subsection*{Propagation among answers}\label{sec:prop}
+
+Suppose a tree has depth at most $44$. Both answers to its first query
+give acyclic restrictions, so by relabeling this holds for every edge.
+For two distinct edges consider the square of the four answers.
+Along each side, fixing one edge leaves an acyclic state, so changing
+the other answer gives isomorphic graded homology by \eqref{eq:cone}.
+Consequently all four corners have isomorphic graded homology. It
+depends only on whether the two edges meet or are disjoint. If that
+relation occurs in the first two queries on even one branch, one
+corner is acyclic, hence all four are. This is the four-corner argument
+of Wu and Peng \cite[Theorem~C]{WP2}.
+
+For three edges, suppose each of the three pairs gives acyclic
+restrictions for all four answers. Every edge of the answer cube
+then gives a homology isomorphism. One realized corner forces all
+eight to be acyclic, even if the tree never visits the others.
+This applies to a realized initial triangle or three-edge matching.
+
+\section{Separating the twelve paths}\label{sec:paths}
+
+Identify $A$ with $\FF^2$. Let $\Pgroup$ act by all translations on
+$A$ and by independent flips on the three pairs. This group is
+isomorphic to $C_2^5$ and is entry 539 of the catalogue accompanying
+\cite{WP1}. There are six orbits between blocks, one for each pair
+of blocks. Within $A$, each nonzero difference of $\FF^2$ gives a
+perfect matching. These three matchings and the three single edges
+inside the pairs are the six remaining orbits. A \emph{mark} on a
+pair prescribes the answer on its internal edge. Any subset of the
+three pairs can be marked without breaking the action.
+
+\subsection{The path decomposition}
+
+Fix such a marking and its answers. A face of $K^\Pgroup$ specifies
+a graph on the four blocks by its orbits between blocks. Under
+\Ccut, a disconnected graph on the blocks allows every choice of
+free internal orbits, and a graph with disconnected complement allows
+none. If both are connected, each has at least three edges, so both
+are trees. A star has disconnected complement, leaving just the
+$4!/2=12$ labeled paths.
+
+Let $D$ be the subcomplex with disconnected graph on the blocks.
+It is a cone, since any of the three free matching orbits can be
+adjoined. For a path $T$ let $Y_T$ be the complex of allowed choices
+among the free internal orbits with $T$ held fixed. Deleting any
+edge of $T$ lands in $D$, whereas deleting an internal orbit keeps
+the same $T$. Therefore, over $\FF$,
+\begin{equation}
+ \cC_d(K^\Pgroup,D)
+   =\bigoplus_{T\cong P_4}\cC_{d-3}(Y_T),\qquad
+ \beta(K^\Pgroup)=\sum_{T\cong P_4}\beta(Y_T).
+ \label{eq:paths}
+\end{equation}
+The homology identity also holds over any field, with the standard
+signs for a shift by three degrees. The argument uses only the
+four-block orbit structure between blocks and the existence of a
+free internal orbit. In particular, it separates contributions that
+could cancel in a single Euler characteristic.
+
+\subsection{Three adjacent levels}
+
+For a given path and its prescribed answers, let $S_i$ be the complex
+of allowed free pair bits when $i$ matchings are selected in $A$.
+It is independent of the specific $i$ matchings, with
+$S_3\subseteq S_2\subseteq S_1\subseteq S_0$. For either table put
+\begin{equation}
+ h_{s,r}(b)=f_s(r,b)-f_s(r+1,b),\qquad r=0,1,2 .
+ \label{eq:h}
+\end{equation}
+Each $h_{s,r}$ takes values in $\{0,1\}$, and their supports for fixed
+$s$ are disjoint, because a decreasing column drops at most once.
+
+\begin{lemma}\label{lem:matching}
+Write $s$ for the position of the large block of $T$, $J\subseteq[3]$
+for the marked positions in the pair order of that table, and $a$ for
+the prescribed answers there. Here $[3]=\{1,2,3\}$. Over $\FF$,
+\begin{align}
+ \beta(Y_T)
+   &=\sum_{r=0}^2\binom2r\beta(S_r,S_{r+1})\label{eq:rel}\\
+   &\ge \sum_{r=0}^2\binom2r
+   \left|\sum_{b_J=a}(-1)^{\sum_{\ell\notin J}b_\ell}h_{s,r}(b)\right|.
+   \label{eq:abs}
+\end{align}
+Equality holds in \eqref{eq:abs} whenever $J\ne\varnothing$.
+\end{lemma}
+\pagebreak[3]
+\begin{proof}
+Use the change of basis in Ganz's matching switch
+\cite[Theorem~11.2]{Ganz}. The three matchings may be permuted
+arbitrarily. For the space $W$ with basis $e_1,e_2,e_3$ indexed by
+them, the chains using $i$ matchings form
+$\Lambda^i W\otimes\cC(S_i)$, with total degree $i$ plus the degree
+on the right. The differential deletes a pair bit on the right or
+contracts on the left by the functional $\lambda(e_j)=1$, using the
+inclusion $S_i\hookrightarrow S_{i-1}$ for the latter term.
+
+Set $v=e_1$ and $w_j=e_j+e_1$ for $j=2,3$. Then
+$\lambda(v)=1$ and $\lambda(w_j)=0$. For $I\subseteq\{2,3\}$ let
+$w_I$ denote the exterior product of these $w_j$ and put $r=|I|$.
+The summands
+\[
+ w_I\otimes\cC(S_r),\qquad
+ (v\wedge w_I)\otimes\cC(S_{r+1})
+\]
+form the cone of the inclusion shifted up by $r$. These four cones
+are a direct sum of the whole chain complex. Projecting each cone
+onto $\cC(S_r)/\cC(S_{r+1})$ has acyclic kernel, the cone of the
+identity on $\cC(S_{r+1})$. This proves \eqref{eq:rel}.
+The absolute Euler characteristic of the relative chains gives
+\eqref{eq:abs} as an inequality of integers.
+
+When a pair is marked, the two complexes $R=S_{r+1}\subseteq S=S_r$
+use at most two free vertices. Their relative homology is supported
+in at most one degree. Indeed, if $R$ is void this is immediate for
+$S$, and if $R=\{\varnothing\}$ the quotient gives ordinary homology
+of $S$. If $R$ is a nonempty simplex use its acyclicity. The only
+remaining $R$ consists of two isolated vertices, in which case
+$S$ equals $R$ or is a full edge. Thus each absolute Euler
+characteristic is the total rank.
+\end{proof}
+
+\paragraph{A trace check.}
+Suppose $Y_T$ is acyclic over $\FF$. It is then rationally acyclic,
+since each integral boundary matrix has rational rank at least its
+rank modulo two. Every matching permutation acts on the chains.
+Its alternating trace vanishes by cancellation of boundary traces
+in consecutive degrees.
+For $F_i=\epsilon(S_i)$ the identity, a transposition and a three-cycle
+give, respectively,
+\[
+ F_0-3F_1+3F_2-F_3=0,\qquad F_0-F_1-F_2+F_3=0,\qquad F_0-F_3=0.
+\]
+Indeed, each selected cycle of length $t$ contributes the product of
+$(-1)^t$ from face size and $(-1)^{t-1}$ from orientation. The equations
+give $F_0=F_1=F_2=F_3$, which sets all three inner sums in
+\eqref{eq:abs} to zero. We use the chain decomposition for the individual
+multiplicities and ranks.
+
+\subsection{Summing over marked answers}
+
+For $k=1,2,3$ define
+\begin{equation}
+ L_k=k!(3-k)!
+  \sum_{s\in\{U,V\}}\,
+  \sum_{\substack{J\subseteq[3]\\|J|=k}}\,
+  \sum_{a\in\{0,1\}^{J}}\,
+  \sum_{r=0}^2\binom2r
+    \left|\sum_{b_J=a}(-1)^{\sum_{\ell\notin J}b_\ell}h_{s,r}(b)\right|.
+ \label{eq:L}
+\end{equation}
+Fix any matching $M$ of size $k$ among the ten vertices. Use its edges
+as the internal edges of $k$ named pairs, completing the other blocks
+arbitrarily. For an answer vector $\alpha$ on $M$ write $K_\alpha$ for
+the restricted complex. Then
+\begin{equation}
+ \sum_\alpha\beta_{\FF}(K_\alpha)
+ \ \ge\ \sum_\alpha\beta_{\FF}(K_\alpha^\Pgroup)=L_k.
+ \label{eq:fixedL}
+\end{equation}
+The inequality is Lemma~\ref{lem:smith}. For the equality, six of
+the paths in \eqref{eq:paths} have position $U$ and six have position
+$V$. For fixed $s$ and $J$, there are $k!(3-k)!$ ways to assign the
+marked and unmarked pairs to their respective positions. Permuting the
+marks only permutes the answers in the sum. Now apply the equality in
+Lemma~\ref{lem:matching}. Thus $L_k$ computes a sum of
+fixed-complex ranks exactly. It bounds the corresponding sum for the
+original states from below.
+
+\section{Counting inputs by the edges left unqueried}\label{sec:count}
+
+For a tree and a fixed output $c\in\{0,1\}$, let $N_t$ count the
+labeled inputs of output $c$ on which the tree asks exactly $t$
+distinct queries. We keep $c$ fixed throughout each count.
+
+Fix a realized prefix leaving at least one free edge. Suppose a group
+$R$ preserves the restriction and has a normal subgroup of prime-power
+order with cyclic quotient. For the signed orbit sum $S=\epsilon(K^R)$,
+Ganz \cite[Theorem~4.1]{Cycle} gives at least $|S|$ full-depth inputs
+of each output extending the prefix. Reversing outputs negates $S$
+since the orbit set is nonempty. Counts on disjoint branches add.
+As he notes after Example~6.4, fixing $t$ arbitrary bits guarantees
+only that the other $45-t$ bits are read on the corresponding inputs.
+We insert each matching as a prefix and bound the multiplicity of
+each original input.
+
+\begin{prop}[Inserting a matching]\label{prop:insert}
+Under \Ccut, every tree satisfies
+\begin{equation}
+ \begin{aligned}
+ N_{45}&\ge L_1,\\
+ 28N_{45}+N_{44}&\ge28L_2,\\
+ 210N_{45}+15N_{44}+N_{43}&\ge210L_3 .
+ \end{aligned}
+ \label{eq:count}
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Let $e$ be the first query. For any set $I$ of $k-1$ edges forming a
+matching with $e$, insert the queries of $I$ in a fixed order immediately
+after $e$. Simulate the original tree, using stored answers whenever
+available, and retaining every other query. On any input, the queried
+set is exactly the union of $I$ and the original queried set.
+
+For each of the $2^k$ answers on $\{e\}\cup I$, the rest of the tree
+decides the corresponding restriction. Lemma~\ref{lem:queries} and
+\eqref{eq:fixedL} give at least $L_k$ full-depth inputs of output $c$
+after summing over these answers. Compare the simulation of a tree on
+a fixed restriction in \cite[Corollary~14.3]{Ganz}. Here we count
+over the choices of $I$, retaining the depth in the original tree.
+
+An input contributes for precisely those $I$ containing \emph{all}
+edges missed by the original tree on that input. For $k=1$, take
+$I=\varnothing$. For $k=2$ there are $\binom82=28$ choices, and a
+single missed edge can occur in at most one. For $k=3$ there are
+$3\binom84=210$ choices, of which at most $\binom62=15$ contain a
+given missed edge. Two missed edges determine at most one choice.
+Summing gives \eqref{eq:count}.
+\end{proof}
+
+\subsection{When the differences vanish}
+
+The three quantities $L_k$ involve the alternating sums of the drop
+functions \eqref{eq:h} on the squares, edges and vertices of the
+three-dimensional cube, respectively. The following characterization
+uses monotonicity only for the tables, since the drops themselves can
+increase or decrease.
+
+\begin{lemma}\label{lem:zero}
+For $k=1,2,3$, the condition $L_k=0$ is equivalent to the corresponding
+requirement below on \emph{each} table.
+\begin{enumerate}
+ \item If $i$ is active, at most one bit $b_j$ is active.
+ \item If $i$ is active, no bit $b_j$ is active.
+ \item The coordinate $i$ is inactive.
+\end{enumerate}
+Moreover,
+\begin{equation}
+ L_1>0\ \Longrightarrow\ L_1\ge4,\qquad
+ L_1=0<L_2\ \Longrightarrow\ L_2\ge8,\qquad
+ L_2=0<L_3\ \Longrightarrow\ L_3\ge48 .
+ \label{eq:min}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $L_1=0$, every drop $h$ has zero alternating sum on all six
+squares. Its first difference in any direction is therefore independent
+of the other two bits, making $h$ affine over the reals. A Boolean
+affine function is constant, a bit or its complement. Indeed, if its
+value at the origin is zero, any nonzero coefficient must be one and
+at most one is possible. Otherwise apply this argument to $1-h$.
+
+In a table with $i$ active some drop is nonzero. A drop identically
+one determines every column. If a drop is supported on a half-cube,
+the only possible other nonempty support is the opposite half of the
+same bit. If the opposite half has no drop, each column there is
+constant. When the drop occurs at $b_j=0$, its column ends at zero,
+so the constant at $b_j=1$ is zero by monotonicity. When the drop
+occurs at $b_j=1$, its column starts at one, forcing the opposite
+constant to be one. Thus the table depends only on $i$ and possibly
+$b_j$. Conversely such a table has zero square sums, as does any
+table independent of $i$. For $L_2=0$ all drops are constant on edges
+and hence on the cube, proving the second equivalence. For $L_3=0$
+they vanish pointwise.
+
+For the first bound in \eqref{eq:min}, choose a drop $h$ with a
+nonzero square sum and write
+\[
+ d_{j,a}=\sum_{b_j=a}(-1)^{\sum_{\ell\ne j} b_\ell}h(b).
+\]
+Each difference $d_{j,0}-d_{j,1}$ equals the alternating sum on the
+whole cube. If that sum is nonzero, the three opposite pairs of
+squares each contribute at least one in absolute values. If it is zero,
+a pair containing a nonzero sum contributes at least two. The factor
+$1!\,2!$ in \eqref{eq:L} gives $L_1\ge4$. For $L_1=0<L_2$ at least
+one drop is a bit or its complement. On the four edges in that
+direction the absolute differences are all one, giving $L_2\ge2\cdot4$.
+For $L_2=0<L_3$ some drop equals one everywhere, giving
+$L_3\ge6\cdot8$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:path}]
+If $i$ and two bits are active in one table, Lemma~\ref{lem:zero}
+gives $L_1\ge4$. The first inequality in \eqref{eq:count} gives the
+claim for both outputs. For a tree of depth at most $44$ we have
+$N_{45}=L_1=0$. If $i$ and any bit are active in one table, then
+$L_2\ge8$, so $N_{44}\ge28\cdot8=224$. For a tree of depth at most
+$43$ we also have $N_{44}=L_2=0$. If $i$ is active, then $L_3\ge48$,
+so $N_{43}\ge210\cdot48=10\,080$.
+
+In a tree of depth at most $44$, a realized disjoint second query
+makes all four answers on every disjoint pair acyclic by propagation.
+Equation~\eqref{eq:fixedL} forces $L_2=0$. Likewise, a realized initial
+matching of size three forces $L_3=0$. The two query-order assertions
+now follow from Lemma~\ref{lem:zero}.
+\end{proof}
+
+\subsection{An example of cancellation}
+
+Write $q=b_1+2b_2+4b_3$ and use $s(i,q)$ interchangeably with
+$s(i,b)$. A table may be encoded by an integer with bit $8i+q$ equal
+to the corresponding entry, starting at bit zero.
+
+\begin{example}\label{ex:cancel}
+Consider the pair of tables with hexadecimal masks
+$\mn{0000003f}$ and $\mn{00000003}$. They accept only at $i=0$,
+where $U$ requires $b_2b_3=0$ and $V$ requires $b_2=b_3=0$.
+The unmarked fixed complex is acyclic. After one mark, for either
+answer the fixed complex has zero alternating sum, yet $L_1=8$.
+\end{example}
+
+To realize these values under \Ccut, accept all disconnected graphs and
+all spanning subgraphs, up to relabeling, of
+\[
+ U(0,3),\quad U(0,5),\quad V(0,1).
+\]
+Their complements are connected, so every accepted graph has
+connected complement. For position $V$, the smallest graph has 20
+edges, exceeding the 18 of either $U$ host. The $V$ host has 21 edges,
+excluding $V(1,0)$, and the degree sequences of $V(0,2)$ and $V(0,4)$
+differ from its own. For position $U$ the minimal unwanted entries
+are $U(1,0)$ and $U(0,6)$, both with 18 edges and degree sequences
+different from the two $U$ hosts. In a putative embedding of either
+into $V(0,1)$ the two degree-six vertices of $B_1$ must map to the
+host's $B_2$. Their two nonneighbors outside this pair, the source
+$B_3$, must map to the host's $B_1$. The source $B_2$ must then
+map into the host's independent $A$. The remaining four vertices,
+two from the host's $A$ and its final pair, are independent too.
+This excludes both unwanted entries.
+
+Without a mark every $Y_T$ has cone point $b_1$. With one mark the
+summands with $b_1$ still free are cones or void. For either fixed
+answer at $b_1$, position $U$ gives two isolated vertices and position
+$V$ gives $\{\varnothing\}$. Each occurs on two paths. Their alternating
+sums cancel, while their ranks add to four for each answer.
+Even the alternating traces of permutations of the three matching
+coordinates cancel. Indeed, in the relative path chains only faces
+using no matching occur, and on the acyclic subcomplex $D$ every
+alternating chain trace vanishes by the homology trace identity.
+
+\section{Restrictions on the third query}\label{sec:third}
+
+Throughout this section suppose a tree of depth at most $44$ exists
+for a nonconstant property $x$. The next result does not need \Ccut.
+Fix a field $F$. The two relations on pairs of distinct edges are
+incidence and disjointness. Call a relation \emph{obstructed} if its
+common graded homology from the four-corner argument is nonzero, and
+\emph{allowed} if it is zero. These names refer to a necessary test
+for the first two queries.
+
+At least one relation is allowed. Indeed, a constant restriction after
+one answer, by relabeling and monotonicity, would make $x$ accept only
+the empty graph or reject only the complete graph. Either property
+requires $45$ queries. Thus a second query is made, and its relation
+to the first must be allowed.
+
+\begin{theorem}[Mixed triples]\label{th:triple}
+Suppose one relation is obstructed, with graded homology $H$ and total
+dimension $d>0$. Consider all realized first three queries across
+\emph{all} trees for $x$ of depth at most $44$. Ignore isolated vertices
+when describing their shape.
+\begin{enumerate}
+\item If exactly one of the three pairs of edges is obstructed, the
+answer on the edge outside that pair has at most one possible value.
+In particular, that edge cannot be queried third in this shape.
+\item If exactly two pairs are obstructed, the unordered answer type
+on the unique allowed pair has at most one possible value among
+$00,01,11$.
+\end{enumerate}
+For each output and each such tree,
+\begin{equation}
+ N_{44}\ \ge\ 4R d,\qquad
+ R=\begin{cases}
+ 28 & \text{if disjointness is obstructed},\\
+ 16 & \text{if incidence is obstructed}.
+ \end{cases}
+ \label{eq:Rd}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By relabeling we can compare all occurrences of the same shape in
+one answer cube. The two mixed shapes are the three-edge path $P_4$
+and $P_3\sqcup K_2$. Changing one answer preserves graded homology
+whenever the other two edges form an allowed pair.
+
+In the first case fix the answer outside the obstructed pair. The
+four corners in this layer have isomorphic homology. If both layers
+contained a realized corner, all eight corners would be acyclic.
+Releasing the outside edge would make the obstructed pair acyclic,
+a contradiction. A third query to a fresh edge admits both answers
+on inputs extending the same prefix.
+
+In the second case let $a,b$ be the answers on the allowed pair and
+$c$ the remaining answer. For fixed $a,b$, changing $c$ preserves
+homology. In both mixed shapes an automorphism interchanges the
+allowed edges, so $01$ and $10$ are equivalent. If $00$ and $01$
+occur, release the second bit at $a=0$ and any fixed $c$. The
+resulting obstructed pair is acyclic, which is impossible. The
+same argument releases the first bit for $01$ and $11$.
+
+Finally suppose both $00$ and $11$ occur. Fix $c$ and write
+$W_j=\HH_j(K_{01c};F)$. Releasing the second bit at $a=0$ gives
+the cone of $K_{01c}\hookrightarrow K_{00c}$ on chains, with acyclic
+target. Releasing the first bit at $b=1$ gives the cone of
+$K_{11c}\hookrightarrow K_{01c}$, with acyclic source. Both are
+restrictions on obstructed pairs, so
+\[
+ H_j\cong W_{j-1},\qquad H_j\cong W_j .
+\]
+The homology is supported in finitely many degrees, ruling out such
+a shift for nonzero $H$.
+
+For the count, insert any obstructed second edge after the original
+first query, as in Proposition~\ref{prop:insert}. There are
+$\binom82=28$ disjoint edges and $2\cdot8=16$ incident ones.
+For each insertion all four answers give at least $d$ full-depth
+inputs per output by Lemma~\ref{lem:queries}. Each original input
+misses at least one edge, so it can contribute for at most one
+insertion and then had depth $44$. This proves \eqref{eq:Rd}.
+\end{proof}
+
+\begin{corollary}\label{cor:triple}
+Under \Ccut, suppose $i$ and some $b_j$ are active in the same table.
+If $D(x)<45$, disjointness is obstructed over $\FF$ with $d\ge2$.
+Across all trees of depth at most $44$, the middle edge of a realized
+$P_4$ has at most one answer, and the two incident edges of a realized
+$P_3\sqcup K_2$ have at most one unordered answer type.
+\end{corollary}
+\begin{proof}
+We have $L_1=0$ and $L_2\ge8$. By \eqref{eq:fixedL} and the equality
+of the four homology dimensions for a disjoint pair, $4d\ge8$.
+Now apply Theorem~\ref{th:triple}.
+\end{proof}
+
+If incidence is obstructed instead, the same theorem controls the
+isolated edge of $P_3\sqcup K_2$ and the two end edges of $P_4$.
+The two cases place no requirement that a mixed shape actually occur.
+
+\paragraph{An opening with only mixed shapes.}
+For example, suppose disjointness is obstructed and a tree of depth
+at most $44$ always asks a third query, forming one of the two mixed
+shapes. There is a bit $\sigma$ such that initial answers
+$\sigma\sigma$ force $P_4$, while $(1-\sigma)(1-\sigma)$ forces
+$P_3\sqcup K_2$. Unequal initial answers force $P_4$ with middle
+answer $\sigma$. Indeed the first two edges meet, so they contain
+the middle edge of any resulting $P_4$ and form the incident pair of
+any resulting $P_3\sqcup K_2$. By Theorem~\ref{th:triple} the
+branches $00$ and $11$ cannot use the same shape. The one using
+$P_3\sqcup K_2$ exhausts its unique unordered type, leaving only
+$P_4$ for the unequal answers.
+
+\subsection{A separate test for a triangle}
+
+Replace the block sizes by $3,3,3,1$ and use a path on the four blocks.
+Up to reversal the singleton is at the end or in the interior.
+In each triple take either no internal edges or a triangle. Each
+position thus gives a decreasing table on three bits.
+
+\begin{prop}\label{prop:triangle}
+Assume \Ccut. If $D(x)<45$, each of these two tables depends on at
+most two bits. If a triangle is realized by the first three queries
+in some tree of depth at most $44$, each table depends on at most
+one bit. In particular, dependence on at least two bits in one
+table implies $D(x)\ge43$.
+\end{prop}
+
+\begin{proof}
+Rotate the three triples independently by three-cycles. The resulting
+group $C_3^3$ has six orbits between blocks and one orbit inside each
+triple. By Lemmas~\ref{lem:queries} and~\ref{lem:smith} over $\F_3$,
+the fixed complex at the root is acyclic. Apply \eqref{eq:paths}.
+Acyclic complexes on at most three vertices are void, a full triangle,
+or a tree, including a single vertex. Indeed, in dimension at most
+one a nonvoid acyclic complex must be connected and have no cycle,
+and $\{\varnothing\}$ is excluded. Every such tree on at most three
+vertices has a cone point, so at least one bit is inactive.
+
+If the initial triangle occurs, propagation gives acyclicity for all
+eight answers on any three edges forming a triangle. In particular
+we may prescribe any one triple as empty or complete and again
+take fixed points. Two free internal orbits remain, so the path
+decomposition still applies. This gives zero alternating sum on each
+square of either three-bit table. By the affine argument in the
+proof of Lemma~\ref{lem:zero} the table depends on at most one bit.
+If a tree had depth at most $42$, inserting two queries to complete
+a triangle after the first query would produce such a prefix with
+depth at most $44$.
+\end{proof}
+
+\section{The profiles \texorpdfstring{$B$ and $B^*$}{B and B*}}\label{sec:profiles}
+
+Write $G_S$ for the circulant on $\mathbb Z/10\mathbb Z$
+with undirected cyclic distances in $S$, abbreviating subscripts, as
+in $G_{245}$. Set $T_j=K_{j,10-j}$ and let $W$ denote the Petersen
+graph. Use $\preceq$ for spanning-subgraph containment after relabeling.
+
+Engstr\"om \cite[Theorem~14]{Engstrom} listed columns $B$ and $B^*$.
+Profile $B$ requires acceptance of
+\[
+ \overline K_{10},\ G_1,\ G_2,\ G_5,\ G_{12},\ G_{24},\
+ G_{25},\ G_{245},\ W
+\]
+and rejection of
+\[
+ K_{10},\ G_{13},\ G_{14},\ G_{15},\ G_{123},\ G_{124},\
+ G_{125},\ G_{135},\ G_{145},\ G_{1234},\ G_{1235},\ G_{1245},\
+ \overline W .
+\]
+Profile $B^*$ moves $G_{14},G_{15},G_{124},G_{145}$ to acceptance.
+Wu and Peng \cite{WP1} used group actions to reduce a nonconstant $x$
+with $D(x)<45$ to these two profiles, correcting the equation in
+Engstr\"om's Lemma~10. Our calculations assume a specified profile
+and do not require the original six columns to be exhaustive.
+
+\paragraph{The generators.}
+By monotonicity, \Ccut\ and profile $B$ together are equivalent to the
+following twelve requirements,
+\begin{equation}
+\begin{aligned}
+ x=1 \quad&\text{on }G_{12},G_{245},\overline T_1,\overline T_2,
+                           \overline T_3,\overline T_4,\\
+ x=0 \quad&\text{on }G_{14},G_{15},T_1,T_2,T_3,T_4 .
+\end{aligned}
+\label{eq:seeds}
+\end{equation}
+Indeed, $G_{245}$ consists of two cliques of order five joined by a
+perfect matching. This contains $\overline T_5$ and $W$. Also $G_{15}$
+is bipartite by parity and lies in $T_5$. Every disconnected graph
+embeds in some $\overline T_j$, and every graph with disconnected
+complement contains some $T_j$. The two remaining nontrivial
+comparisons for the displayed profile are
+\[
+ G_{15}\preceq G_{13},\qquad G_{15}\preceq\overline W.
+\]
+For $W$, label the outer cycle by $0,\ldots,4$ in order and use step
+two on $5,\ldots,9$ for the inner cycle, with spokes $i(i+5)$ for
+$0\le i<5$. The two embeddings, listing images of $0,\ldots,9$,
+are respectively
+\[
+ (0,1,2,3,6,9,8,5,4,7),\qquad (0,2,4,1,5,3,6,7,8,9).
+\]
+The other comparisons follow at once from containment of distance sets.
+
+We use the transitive table and the minimization in the verifier
+of \cite{WP1}. The prose list of minimal forbidden graphs there
+prints $G_{13}$ in the place of $G_{14}$. The distinction matters.
+The graph $G_{14}$ is a five-cycle with each vertex replaced by an
+independent pair, grouping vertices by residue modulo five.
+It contains no $G_{15}$. Indeed, in a bipartition of a spanning cubic
+subgraph, a split pair would require each color to occupy at least
+three of its four common neighbors. Thus all pairs would be
+monochromatic. Adjacent pairs of the same color would leave at most
+two opposite-color neighbors at their vertices. This would force a
+proper two-coloring of the five-cycle.
+
+\paragraph{Duality.}
+For $x$ in $B^*$ first apply the results for $B$ to
+$x^*(G)=1-x(\overline G)$. This involution interchanges the profiles,
+as seen by taking complementary distance sets and using multiplication
+by three modulo ten to relabel circulants. It preserves \Ccut\ and
+query depths and shapes by complementing all answers and exchanging
+output labels. Since complementation of a
+four-block path exchanges the two positions, the transformed tables
+are
+\begin{align*}
+ f^{\,*}_U(i,b)&=1-f_V(3-i,(1-b_2,1-b_3,1-b_1)),\\
+ f^{\,*}_V(i,b)&=1-f_U(3-i,(1-b_3,1-b_1,1-b_2)).
+\end{align*}
+In particular the $B$-specific restrictions below must be applied in
+these transformed coordinates for $B^*$.
+
+\section{An application to a 26-edge graph}\label{sec:pivot}
+
+Number vertices from 0 to 9 and use graph masks whose bits, from least
+significant to most significant, are the edges in lexicographic order
+$01,02,\ldots,09,12,\ldots,89$. We use the two graph masks and
+the group in the pivot theorem of Wu and Peng \cite{WP1}. The masks
+in hexadecimal are
+\[
+ G=\mn{1fffb0c26463},\qquad H'=\mn{7f20987300f}.
+\]
+The graph $G$ has 26 edges. Wu and Peng showed that accepting it
+forces an incident second query in their setting. We derive a rank
+bound and the consequent restrictions on the third query.
+
+\begin{prop}[Finite calculation]\label{prop:pivot}
+Assume \eqref{eq:seeds} and $x(G)=1$. Then $D(x)\ge44$. If a tree
+of depth at most $44$ exists, each disjoint two-edge restriction
+has total homology dimension at least two over $\FF$. Consequently
+every such tree uses an incident second query on both branches and
+has at least $224$ inputs of each output at depth $44$. The two
+mixed-shape restrictions in Corollary~\ref{cor:triple} also hold.
+\end{prop}
+
+\begin{proof}
+Suppose $D(x)<45$. Take the order-16 group of catalogue entry 252
+of \cite{WP1}, in the labeling
+\[
+ R=\langle (4\,5),\ (0\,1)(6\,7),\ (2\,3)(8\,9),\
+             (0\,2)(1\,3)(6\,8)(7\,9)\rangle .
+\]
+The first three generators generate a group of order eight normalized
+by the last involution, which interchanges the last two of those three.
+There are ten edge orbits. Fixing either $\{45\}$ or $\{67,89\}$,
+each a whole orbit, leaves nine free orbits. The following counts
+reproduce the first two local calculations of \cite{WP1}, in addition
+to our common assumptions. The last two columns count the assignments
+passing the indicated tests on the fixed complex.
+\begin{center}
+\begin{tabular}{@{}lcrrrr@{}}
+\toprule
+State & $x(H')$ & Free types & Ideals & $\epsilon=0$ & $\beta_{\FF}=0$\\
+\midrule
+$45$ absent & 0 & 8 & 17 & 2 & 0\\
+$67,89$ present & 1 & 24 & $11\,544$ & 174 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the second row the minimum $\beta_{\FF}$ over all $11\,544$
+ideals is $2$, attained by $91$ ideals.
+
+Here is a reproducible enumeration. For each row list the $2^9$
+unions of the free orbits, adjoining the prescribed present edges.
+Force a graph to one when it embeds into a prescribed positive graph,
+and to zero when it contains a prescribed negative graph. Identify
+the remaining isomorphic graphs and order their types by $\preceq$.
+To list the ideals, branch on one remaining element. If included,
+include and remove its entire lower set. If excluded, remove its
+entire upper set. The two branches partition the ideals. For each
+ideal take its faces together with the forced ones, giving a family
+$\mathcal A$ of subsets of the nine free orbits. Compute
+\begin{equation}
+ \beta_{\FF}(\mathcal A)=|\mathcal A|-2\rk_{\FF}\partial,\qquad
+ \partial\sigma=\sum_{z\in\sigma}(\sigma\setminus\{z\}).
+ \label{eq:rank}
+\end{equation}
+This uses all degrees in one matrix, including the boundary from
+each singleton to the empty face. The formula follows from
+$\im\partial\subseteq\ker\partial$. Each graph comparison uses
+injective vertex maps preserving edges, with no condition on nonedges.
+The function \texttt{verify\_pivot} in \texttt{verification/verify.py}
+implements this enumeration.
+
+The first state is acyclic before taking fixed points by the
+single-edge argument. Lemma~\ref{lem:smith} and the first row therefore
+force $x(H')=1$. The second row and the minimum-rank calculation now
+apply, whether or not the pair was queried. Lemma~\ref{lem:smith}
+gives the same lower bound for the ordinary restriction with both
+edges present. By the four-corner argument all answers have the
+same graded homology. Apply Theorem~\ref{th:triple}, using
+$4\cdot28\cdot2=224$. In particular a tree of depth at most $43$
+would be impossible.
+\end{proof}
+
+\section{The exact projection of two local tests}\label{sec:projection}
+
+Partition the vertices into five pairs and let $\Qgroup=C_2^5$ flip
+them independently. This is catalogue entry 534 of \cite{WP1}, also
+studied in \cite[Theorem~C]{WP2}. It has ten orbits between pairs
+and five single internal edges. As with $\Pgroup$, a mark fixes a
+single edge internal to a two-vertex block.
+
+For $k=1,2,3$ let $\mathcal X_k$ consist of the decreasing invariant
+properties satisfying \eqref{eq:seeds} and the following condition
+for \emph{each} of $\Pgroup,\Qgroup$. For every choice of $k$ marks
+and every answer vector, the complex of the remaining orbits is
+acyclic over $\FF$. Relabeling covers all placements of the blocks.
+Releasing an edge in the fixed complex by \eqref{eq:cone} gives
+the same condition for one fewer mark.
+Write $\Pi_k=\{(f_U,f_V):x\in\mathcal X_k\}$, with the order of
+the two tables fixed.
+
+\begin{theorem}[Finite projection]\label{th:projection}
+The exact numbers of ordered pairs of tables are
+\[
+ |\Pi_1|=575,\qquad |\Pi_2|=80,\qquad |\Pi_3|=39 .
+\]
+For a property satisfying \eqref{eq:seeds}, membership in $\mathcal X_1$
+is necessary if a tree saves a query. Membership in $\mathcal X_2$
+is necessary if such a tree has a disjoint second query on some
+branch. Membership in $\mathcal X_3$ is necessary if such a tree
+has three pairwise disjoint initial queries on some branch.
+\end{theorem}
+
+The implications for trees follow from propagation and
+Lemma~\ref{lem:smith}, since the marks form a matching. For the equalities we give upper bounds by simple
+alternating sums and lower bounds by explicit certificates. Each
+certificate is allowed its own extension to a graph property.
+The theorem does not count trees or assert that any extension
+can be decided with fewer than 45 queries.
+
+\subsection{Containment and the first test}
+
+For a list of sampled graphs, call an assignment \emph{compatible}
+if every sampled graph below an accepted one in $\preceq$ is accepted.
+Equivalently, letting $D_j$ consist of the indices of all sampled
+graphs embedding into sample $j$, the set $I$ of accepted indices
+satisfies
+\begin{equation}
+ I=\bigcup_{j\in I}D_j.
+ \label{eq:down}
+\end{equation}
+Indeed each graph embeds in itself. This also handles repeated
+isomorphism types. Every compatible assignment extends to a decreasing
+invariant property by taking all graphs below some accepted sample.
+Extra required values, when needed, must be included in the same
+test.
+
+On the 64 graphs for $U,V$ the within-position orders are exactly
+the product orders on $\{0,1,2,3\}\times\{0,1\}^3$. The computed
+comparisons include $296$ from $U$ to $V$ and none from $V$ to $U$.
+For reproducibility, for each ordered pair of graphs one may assign
+source vertices to distinct target vertices in succession, retaining
+only targets of sufficient degree adjacent to all images of already
+assigned neighbors. An injection survives to the end precisely when
+the comparison holds.
+
+A single table is given by four nested downsets of the three-cube.
+Generate downsets of an $n$-cube by taking a downset for each of the
+two slices of the last bit, with the second contained in the first.
+Start with the two downsets on zero bits. There are $20$ downsets
+on three bits and $3\,490$ nested quadruples. The latter count is
+also the known number of monotone six-bit functions fixed by a
+three-cycle \cite[Section~8, pp.~17--18]{Szep}, since the three matching
+bits have exactly one orbit of subsets at each size. Complementing
+the output interchanges increasing and decreasing functions.
+
+By \eqref{eq:fixedL} the test for $\Pgroup$ alone is precisely
+$L_k=0$. Filter the two tables separately using Lemma~\ref{lem:zero},
+then require all cross comparisons by \eqref{eq:down}. This gives
+the following intermediate counts, using only the 64 samples.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Test on the samples & Single tables & Compatible ordered pairs\\
+\midrule
+Containment only & $3\,490$ & $2\,070\,691$\\
+$L_1=0$ & 50 & 579\\
+$L_2=0$ & 23 & 94\\
+$L_3=0$ & 20 & 72\\
+\bottomrule
+\end{tabular}
+\end{center}
+The single-table counts can also be checked directly. The $20$
+tables independent of $i$ admit any decreasing three-bit function.
+Three further tables depend only on $i$ and are nonconstant.
+For a given bit $b_j$, a table depending on both $i$ and $b_j$
+alone uses two distinct column heights from $\{0,1,2,3,4\}$, in
+decreasing order, excluding $(4,0)$ which would ignore $i$.
+This gives nine choices per bit and $23+3\cdot9=50$.
+
+\subsection{The five-pair quotient}
+
+For the upper bound it suffices to improve the common subset of
+$72$ pairs where both tables are independent of $i$. Assume this
+independence until the certificate construction. For $\Qgroup$ the
+graph between blocks is a graph on five labeled vertices. The
+disconnected part is a cone, since at least two internal edges are
+free. Graphs with disconnected complement are rejected. A quotient
+containing a five-cycle is rejected too, since even with empty pairs
+its blow-up contains $G_{14}$.
+
+The remaining six types, in order of edge count, are as follows.
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Edges & Type & Description\\
+\midrule
+4 & $\pathg$ & A five-vertex path\\
+4 & $\fork$ & The tree of degree sequence $3,2,1,1,1$\\
+5 & $\bull$ & A triangle with a leaf at each of two different vertices\\
+5 & $\tail$ & $\fork$ with the two leaves of the same parent joined\\
+5 & $\zetaG$ & The complement of $\tail$\\
+6 & $\compF$ & The complement of $\fork$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed, both the quotient and its complement need at least four edges.
+At four edges the star is excluded. At five, classify by the length
+of the unique cycle. Length five is excluded, length four gives a
+cycle with a leaf, and length three gives the bull $\bull$ or a
+triangle with a two-edge tail, after excluding a universal vertex.
+At six take complements of the four-edge types and discard the
+complement of the path, which contains a five-cycle. Each listed
+type has 60 labelings, since its automorphism group has order two.
+
+\begin{center}
+\begin{tikzpicture}[x=7.8mm,y=6.4mm,solid,line width=.65pt,
+  node/.style={circle,fill=black,inner sep=1.65pt},
+  added/.style={deepblue,line width=.9pt,dash pattern=on 3pt off 2pt}]
+ \begin{scope}
+ \draw (0,0)--(1,0)--(2,1.2)--(3,0)--(4,0);
+ \draw[added] (1,0)--(3,0);
+ \foreach \pt in {(0,0),(1,0),(2,1.2),(3,0),(4,0)}
+    \node[node] at \pt {};
+ \node at (2,-1.65) {$\pathg\longrightarrow\bull$};
+ \end{scope}
+ \begin{scope}[xshift=51mm]
+ \draw (0,1)--(1.25,0)--(0,-1) (1.25,0)--(2.6,0)--(4,0);
+ \draw[added] (0,1)--(0,-1);
+ \foreach \pt in {(0,1),(0,-1),(1.25,0),(2.6,0),(4,0)}
+    \node[node] at \pt {};
+ \node at (2,-1.65) {$\fork\longrightarrow\tail$};
+ \end{scope}
+ \begin{scope}[xshift=102mm]
+ \draw (0,0)--(1.2,1)--(2.4,0)--(1.2,-1)--cycle (2.4,0)--(4,0);
+ \draw[added] (1.2,1)--(1.2,-1);
+ \foreach \pt in {(0,0),(1.2,1),(2.4,0),(1.2,-1),(4,0)}
+    \node[node] at \pt {};
+ \node at (2,-1.65) {$\zetaG\longrightarrow\compF$};
+ \end{scope}
+\end{tikzpicture}\par
+{\small Adding the dashed edge takes the first quotient to the second in each pair.}
+\end{center}
+
+For a labeled $\fork$, merge the two leaves with a common parent.
+The resulting block of size four is at the end of a four-block
+path. Adding the edge between the merged pairs gives the associated
+$\tail$ and changes only the inside of that block. By independence
+of $i$ and monotonicity these two quotients agree on every internal
+choice. Their contributions to the alternating sum cancel, as
+they differ by one orbit. Complementation pairs $\compF$ and $\zetaG$
+in the same way, now with the large block in the interior. These
+cancellations hold for any prescribed answers.
+
+Adding the chord $24$ to the path $12345$ gives a bull, whose leaves
+force a unique spanning path. Thus the same 60 unoriented paths index
+both types. Write $p(z)$ and $b(z)$ for the path and bull tables on
+the internal bits $z=(z_1,\ldots,z_5)$ in path order. Both are
+decreasing and reversal-invariant with $b\le p$. Put $h=p-b$.
+
+\subsection{Two alternating sums}
+
+First fix $k$ marks, of which exactly $j$ have answer one.
+The vanishing of the alternating sum for $\Qgroup$ implies, for
+$0\le j\le k$,
+\begin{equation}
+ \sum_{z\in\{0,1\}^5}
+ (-1)^{|z|-j}\binom{|z|}{j}\binom{5-|z|}{k-j}h(z)=0 .
+ \label{eq:euler}
+\end{equation}
+Read impossible binomial coefficients as zero. To see the formula,
+a path has four selected external orbits and its bull has five, so
+the two contribute opposite signs. For a fixed word of weight $r$,
+the $j$ marked ones and $k-j$ marked zeros can occupy
+$\binom rj\binom{5-r}{k-j}$ sets of positions. Assign the labels
+within each group of positions. Counting directed paths and dividing
+the entire sum by two gives the common nonzero factor
+$j!(k-j)!(5-k)!/2$. The sign uses the $r-j$ free ones. All other
+types cancel as above.
+
+For one mark, keep the marked pair fixed and let an involution
+$\rho$ interchange the other four pairs in two transpositions.
+It normalizes $\Qgroup$ and acts on the complex of its orbits.
+Acyclicity for $\Qgroup$ implies acyclicity after taking fixed
+points of $\rho$ by Lemma~\ref{lem:smith}. In this second fixed
+complex only $\rho$-invariant quotients can occur. The disconnected
+part is still a cone on a free internal orbit. The nonidentity
+automorphism of each of $\fork,\tail,\zetaG,\compF$ is a single
+transposition, so none can occur. On either a path or a bull,
+$\rho$ must be the reversal. There are four compatible unoriented
+paths, since there are two orders for the two transposed pairs,
+two orientations for each, and a reversal to identify. The path
+edges form two orbits and the additional bull chord is fixed.
+The prescribed bit $w$ is central. Thus the second alternating
+sum, after removing the factor four, is
+\begin{equation}
+ \sum_{u,v\in\{0,1\}}(-1)^{u+v}h(u,v,w,v,u)=0,\qquad w=0,1 .
+ \label{eq:reflect}
+\end{equation}
+All alternating sums here are integers, even though the acyclicity
+hypothesis is over $\FF$.
+
+Generate the $7\,581$ decreasing functions on five bits by the
+two-slice recursion. Keep the $309$ invariant under reversal. The
+condition $b\le p$ leaves $24\,302$ ordered pairs. Both counts occur
+in the tables of Szepietowski \cite[Section~8]{Szep}. Reversal is a
+product of two disjoint transpositions, and adjoining a sixth bit
+selecting $p$ at zero and $b$ at one encodes the ordered pair.
+Combine these pairs with the $72$ choices for $(f_U,f_V)$ and
+enforce \eqref{eq:down} on all $128$ sample entries. The following
+test rows are applied independently to the resulting first row.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Condition & Quadruples $(f_U,f_V,p,b)$ & Distinct $(f_U,f_V)$\\
+\midrule
+Sample containment & $10\,251$ & 72\\
+\eqref{eq:euler} for $k=1$ & 551 & 70\\
+\eqref{eq:euler} for $k=1$ and \eqref{eq:reflect} & 406 & 68\\
+\eqref{eq:euler} for $k=2$ & 152 & 58\\
+\eqref{eq:euler} for $k=3$ & 48 & 39\\
+\bottomrule
+\end{tabular}
+\end{center}
+These counts use only necessary conditions. For example, the $406$
+quadruples still require rank checks to decide acyclicity.
+Leaving every candidate with $i$ active in either table untouched,
+the resulting upper bounds are
+\begin{align*}
+ |\Pi_1|&\le (579-72)+68=575,\\
+ |\Pi_2|&\le (94-72)+58=80,\\
+ |\Pi_3|&\le (72-72)+39=39.
+\end{align*}
+
+\subsection{Certificates attaining the projection bounds}
+
+We now allow $i$ to be active again. To specify a full property for
+each pair we enlarge the samples for $U$ and $V$ to six internal
+layers on the four-vertex block, in the order
+\begin{equation}
+ \overline K_4,\quad K_2\sqcup2K_1,\quad 2K_2,\quad
+ C_4,\quad K_4-e,\quad K_4 .
+ \label{eq:layers}
+\end{equation}
+The extra layers are needed when two pairs are merged in the
+five-pair quotient. If there are no edges between those pairs,
+the two internal bits give one of the first three layers. If the
+pairs are completely joined, they give one of the last three.
+Thus a labeled $\fork$ or $\tail$ gives an enlarged $U$ sample,
+and a $\zetaG$ or $\compF$ gives an enlarged $V$ sample. Together
+with the path and bull tables this covers every quotient whose
+value was not already determined by \Ccut\ or containment of
+$G_{14}$.
+
+The file \texttt{active\_k1.txt} and its analogues for $k=2,3$ in
+\texttt{verification/} give one certificate per line. Its four
+hexadecimal integers have $48,48,32,32$ bits in order, namely the
+enlarged $U,V$ tables and the tables $p,b$. For the enlarged tables
+use bit $8\ell+b_1+2b_2+4b_3$ at layer $\ell$ numbered from zero in
+\eqref{eq:layers}. For a five-bit word use bit
+$\sum_{a=1}^5 2^{a-1}z_a$. Project by keeping layers $0,2,3,5$ of
+the first two tables. The $160$ bits are sufficient for the following
+direct checks.
+
+\begin{enumerate}
+\item For each line append the twelve values in \eqref{eq:seeds}
+and check \eqref{eq:down} on the resulting list of $172$ samples.
+Define $x$ to accept exactly the graphs embedding into some positive
+sample of this list. This defines $x$ on all ten-vertex graphs and
+realizes the specified entries and the profile.
+\item For each of $\Pgroup,\Qgroup$, generate the edge orbits and
+list all unions of external orbits. A disconnected quotient is
+accepted throughout, and one with disconnected complement or
+containing the five-cycle blow-up is rejected throughout. For each
+remaining quotient look up every internal filling by an isomorphism
+to one of the $160$ samples. For $\Pgroup$ this checks
+$12\cdot2^6=768$ fillings, and for $\Qgroup$ it checks
+$360\cdot2^5=11\,520$. No inference about an intermediate layer is
+made from the four original layers.
+\item Check the fixed complexes directly for all $k$-mark answers.
+Permuting the pairs is transitive on choices with a given number
+of ones, so $k+1$ checks per group suffice. For economy choose one
+free internal orbit $v$ as a cone point of its star. Its singleton
+is accepted because the quotient with no external edges is
+disconnected. The star is acyclic, so the quotient of the chains
+by its chains has the same homology. Its basis consists precisely
+of free faces $\sigma$ with $v\notin\sigma$ for which $\sigma$ is
+accepted and $\sigma\cup\{v\}$ is rejected. Delete one free orbit
+at a time in the boundary, dropping all terms outside this basis.
+Use \eqref{eq:rank} for the resulting quotient matrix.
+\end{enumerate}
+
+All lines pass, and the projections are distinct within each file.
+In each case they equal the set from the upper-bound calculation.
+There are respectively $575$, $80$ and $39$ lines. This proves
+Theorem~\ref{th:projection}.
+
+\clearpage
+\section*{Reproduction and scope}
+Run the following command from the directory containing this paper
+with Python 3.10 or later. The standard library suffices.
+\begin{center}
+\texttt{python -I -B verification/verify.py}
+\end{center}
+The program builds the comparison relations, computes the upper
+bounds, verifies every lower-bound certificate and repeats the two
+local calculations of Proposition~\ref{prop:pivot}. The finite proof
+requires the supplied certificates but does not depend on the method
+used to find them. See \texttt{verification/README.md} for data
+provenance and the output conventions.
+
+The exact projection in Theorem~\ref{th:projection} concerns only two
+group actions and the specified marked states. In particular the
+separate pivot calculation imposes no extra condition on the
+certificates. Other actions or further states could reduce the
+projection. Acyclicity of a fixed complex need not imply acyclicity
+before taking fixed points. Existence or nonexistence of a tree
+saving a query remains a separate question.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{.5em}
+
+\bibitem{Engstrom}
+A.~Engstr\"om.
+\href{https://arxiv.org/pdf/math/0512421}{Transitive graphs in
+counterexamples to Karp's conjecture}.
+\href{https://arxiv.org/abs/math/0512421}{arXiv:math/0512421} (2005).
+
+\bibitem{Forman}
+R.~Forman.
+\href{https://doi.org/10.1007/s004930070003}{Morse theory and evasiveness}.
+\emph{Combinatorica} \textbf{20} (2000), 489--504.
+Numbering follows the
+\href{https://math.rice.edu/~forman/revisedevade.ps}{author's manuscript (PostScript)}.
+
+\bibitem{Lectures}
+R.~Forman.
+\href{https://sites.math.duke.edu/~ezra/PCMI2004/forman.jcp.pdf}{Topics
+in combinatorial differential topology and geometry}.
+IAS/Park City Mathematics Series, vol.~14, Lecture~3, p.~173.
+
+\bibitem{Cycle}
+D.~Ganz.
+\href{https://hexagonmath.org/2612.05903v1}{Detecting a cycle of
+prescribed length requires every adjacency query}.
+Hexagon preprint 2612.05903v1, 22 December 2026.
+\href{https://hexagonmath.org/pdf/2612.05903v1}{Full text}.
+
+\bibitem{Ganz}
+D.~Ganz.
+\href{https://hexagonmath.org/2612.05897v1}{Evasiveness at every order
+for graph properties increasing under homomorphisms}.
+Hexagon preprint 2612.05897v1, 22 December 2026.
+\href{https://hexagonmath.org/pdf/2612.05897v1}{Full text}.
+
+\bibitem{Jonsson}
+J.~Jonsson.
+\href{https://doi.org/10.37236/1900}{Optimal decision trees on
+simplicial complexes}.
+\emph{Electronic Journal of Combinatorics} \textbf{12} (2005), R3.
+
+\bibitem{KSS}
+J.~Kahn, M.~Saks and D.~Sturtevant.
+\href{https://doi.org/10.1007/BF02579140}{A topological approach to
+evasiveness}.
+\emph{Combinatorica} \textbf{4} (1984), 297--306.
+
+\bibitem{Putman}
+A.~Putman.
+\href{https://academicweb.nd.edu/~andyp/notes/SmithTheory.pdf}{Smith
+theory and Bredon homology}. Lecture notes, University of Notre Dame.
+
+\bibitem{Szep}
+A.~Szepietowski.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL25/Szepietowski/szep7.pdf}{Fixes of
+permutations acting on monotone Boolean functions}.
+\emph{Journal of Integer Sequences} \textbf{25} (2022), Article 22.9.6.
+\href{https://arxiv.org/abs/2205.03868}{arXiv:2205.03868}.
+
+\bibitem{WP1}
+P.~Wu and Q.~Peng.
+\href{https://doi.org/10.5281/zenodo.25068270}{Fixed-point restrictions
+and homology obstructions for graph evasiveness on ten vertices and
+composite orders}. Preprint, version 2, December 2026.
+\href{https://github.com/zxcipo753/akr-evasiveness-ten-vertices-and-twice-prime-powers/tree/d22958328ec56c3da42f41dd6bb31a024d822a59}{Source and data, revision \texttt{d2295832}}.
+See also the
+\href{https://github.com/zxcipo753/akr-evasiveness-ten-vertices-and-twice-prime-powers/blob/d22958328ec56c3da42f41dd6bb31a024d822a59/data/groups10.tsv}{group catalogue}
+and the
+\href{https://github.com/zxcipo753/akr-evasiveness-ten-vertices-and-twice-prime-powers/blob/d22958328ec56c3da42f41dd6bb31a024d822a59/src/pattern_b_checks.py}{profile verifier}.
+
+\bibitem{WP2}
+P.~Wu and Q.~Peng.
+\href{https://github.com/zxcipo753/akr-evasiveness-n10-homological-barriers/blob/41e234febf2b59da2c8ba248b01697156b927543/paper/main.tex}{Seven-connectivity,
+triple-three-cycle mapping cones, depth-two acyclicity squares, and
+homological barriers for monotone graph evasiveness on ten vertices}.
+Preprint, 11 December 2026.
+\href{https://github.com/zxcipo753/akr-evasiveness-n10-homological-barriers/tree/41e234febf2b59da2c8ba248b01697156b927543}{Revision \texttt{41e234fe}}.
+
+\end{thebibliography}
+\end{document}
