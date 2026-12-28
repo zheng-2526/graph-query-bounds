@@ -1,0 +1,111 @@
+Two examples checked, including zero path tables under complete cuts
+Nine generators, seven maximal types: a2 rejected, a2 relabeling verified, G235 rejected
+21 types distinct, ten prescribed graph values consistent
+C5 types=46 yes=6 no=24 free=16 forced_faces=42 possible_faces=221 ideals=931 Euler=107 pass=4 (sum,beta):count (0,0):4
+C5 profiles W G12 G13 G14 G15 10010:2 11000:2
+AGL(1,9): 72/9=8; C9 embedding a10 into star+distance images: 8301924567 7201983456 6201973458 5201963478; 3 triangles into a1: 0251386497
+C9 residues excluding the star: empty +1, 3K3 -1, K333 -1, K9 +1 mod 3
+C7:C3 types=40 yes=14 no=19 free=7 ideals=27 D=L=0; U2,T2,U3,sigma profiles 0010 1010
+AGL(1,8) x C2: 112/16=7; free orbit sizes 28,16
+Branch tuples m0,m1,t0,t1,x(U2): (0,0,0,0,1) (0,2,0,0,1) (2,0,0,0,1)
+425 H=C2 x A4; P=C2^3 normal; quotient C3. P elements: 0123456789 0123547689 0123674589 0123765489 1032456789 1032547689 1032674589 1032765489
+P orbits (index,hex mask,edges):
+0 1 01
+1 402 02 13
+2 204 03 12
+3 7878 04 05 06 07 14 15 16 17
+4 8080 08 18
+5 10100 09 19
+6 20000 23
+7 f3c0000 24 25 26 27 34 35 36 37
+8 10400000 28 38
+9 20800000 29 39
+10 8040000000 45 67
+11 1080000000 46 57
+12 900000000 47 56
+13 52200000000 48 58 68 78
+14 a4400000000 49 59 69 79
+15 100000000000 89
+P: 65536 root subsets, 6208 types; both deletion/link projections and signs checked
+M 01 present types=4826 yes=1336 no=3443 free=47 forced_faces=8572 possible_faces=8864 ideals=5414112 Euler=796806 pass=262 (sum,beta):count (-2,2):262
+Passing graded profiles (sum, [reduced degree,beta]):count (-2 [4,2]):131 (-2 [6,2]):131
+M 89 present types=3252 yes=636 no=2581 free=35 forced_faces=5696 possible_faces=6020 ideals=77250 Euler=11077 pass=1464 (sum,beta):count (-2,2):264 (0,0):744 (2,2):456
+Passing graded profiles (sum, [reduced degree,beta]):count (-2 [4,2]):264 (0):744 (2 [3,2]):456
+P root unforced=88
+Cross-embedding rules=236 viable pairs=120 distinct projections=16,60
+Known at links=65; residual before propagation=23
+Remaining unknowns:pairs 12:20 13:20 14:20 15:20 16:40
+Deletion completions=39200 Euler=2500 both beta zero=0
+(beta_01absent,beta_89absent):count at Euler=0 (8,8):1040 (16,16):1140 (24,24):220 (32,32):100
+Grades 01 [3,4] [4,2] [6,2] 89 [3,4] [4,4] count 520
+Grades 01 [3,4] [4,4] 89 [3,4] [4,4] count 520
+Grades 01 [3,4] [4,10] [5,8] [6,2] 89 [3,4] [4,12] [5,8] count 110
+Grades 01 [3,4] [4,12] [5,8] 89 [3,4] [4,12] [5,8] count 110
+Grades 01 [3,8] [4,6] [6,2] 89 [3,8] [4,8] count 170
+Grades 01 [3,8] [4,8] 89 [3,8] [4,8] count 170
+Grades 01 [4,6] [5,8] [6,2] 89 [4,8] [5,8] count 400
+Grades 01 [4,8] [5,8] 89 [4,8] [5,8] count 400
+Grades 01 [4,14] [5,16] [6,2] 89 [4,16] [5,16] count 50
+Grades 01 [4,16] [5,16] 89 [4,16] [5,16] count 50
+Degree 4 minima 2 4 unequal profiles 1250
+PASS ten prescribed values, full augmented boundaries
+hosts=13 HFG=3,3,2 D173=L173=0 flipped 1
+hosts=15 HFG=3,5,2 D173=L173=0 flipped 4
+hosts=13 HFG=3,5,2 D173=L173=0 flipped 10
+hosts=15 HFG=3,5,2 D173=L173=0 flipped 14
+hosts=13 HFG=3,5,2 D173=L173=0 flipped 15
+hosts=13 HFG=3,5,2 D173=L173=0 flipped 16
+hosts=13 HFG=3,5,2 D173=L173=0 flipped 18
+hosts=13 HFG=3,5,2 D173=L173=0 flipped 19
+hosts=14 HFG=3,5,2 D173=L173=0 flipped 20
+hosts=16 HFG=3,5,2 D173=L173=0 flipped 21
+hosts=16 HFG=3,5,2 D173=L173=0 flipped 2 11
+hosts=17 HFG=3,5,2 D173=L173=0 flipped 9 12
+hosts=15 HFG=3,5,2 D173=L173=1 flipped 9 13
+hosts=15 HFG=3,5,2 D173=L173=0 flipped 9 17
+hosts=16 HFG=3,5,2 D173=L173=-1 flipped 13 17
+hosts=18 HFG=3,5,2 D173=L173=1 flipped 11 12 13
+hosts=19 HFG=3,6,2 D173=L173=0 flipped 11 12 17
+drop-L hosts=12 S0,L,R,d 0 -8 0 0
+drop-R hosts=14 S0,L,R,d 0 0 4 0
+drop-d hosts=11 S0,L,R,d 0 0 0 1
+All 17 witnesses pass level 0 strong tests and both path tables are zero.
+0: 1 4 9 10 11 13 14 15 16 18 19 20 21 unpinned=20 ideals=5250 L=R=0:0 pass=0
+0: 1 2 4 9 10 12 13 14 15 16 18 19 20 21 unpinned=22 ideals=9800 L=R=0:0 pass=0
+0: 1 4 9 10 11 14 15 16 17 18 19 20 21 unpinned=16 ideals=1260 L=R=0:0 pass=0
+0: 1 2 4 9 10 12 14 15 16 17 18 19 20 21 unpinned=18 ideals=2100 L=R=0:0 pass=0
+0: 1 2 4 9 10 13 14 15 16 17 18 19 20 21 unpinned=18 ideals=1834 L=R=0:0 pass=0
+0: 1 2 4 10 12 13 14 15 16 17 18 19 20 21 unpinned=21 ideals=6090 L=R=0:0 pass=0
+0: 1 4 10 11 12 13 14 15 16 17 18 19 20 21 unpinned=18 ideals=2450 L=R=0:0 pass=0
+stage=0 excluded=608 minimal=7 by size: 13=2 14=20 15=76 16=151 17=175 18=122 19=50 20=11 21=1
+1: 1 4 9 10 11 14 15 16 18 19 20 21 unpinned=22 ideals=15750 L=R=0:59 pass=0
+1: 1 2 4 9 10 12 14 15 16 18 19 20 21 unpinned=24 ideals=29400 L=R=0:234 pass=0
+1: 1 2 4 9 10 14 15 16 17 18 19 20 21 unpinned=20 ideals=5502 L=R=0:63 pass=0
+1: 1 2 4 10 12 14 15 16 17 18 19 20 21 unpinned=23 ideals=18270 L=R=0:490 pass=0
+1: 1 4 10 11 12 14 15 16 17 18 19 20 21 unpinned=20 ideals=7350 L=R=0:210 pass=0
+stage=1 excluded=896 minimal=5 by size: 12=1 13=13 14=62 15=156 16=236 17=226 18=138 19=52 20=11 21=1
+PASS both levels, all sublists
+classes 46 in/out/open 6 24 16 ideals 931 Euler within bound 107 Betti<=bound 4
+survivors by Euler, profile and total Betti [((0, '10010', 0), 2), ((0, '11000', 0), 2)]
+9-cycle internal residues when U1 rejected [('0x0', 1), ('0x2104484824', 2), ('0x59adb36b6db', 2)]
+7-cycle extension 40 classes 14 19 7 ideals 27 survivors [((0, 0, (0, 0, 1, 0)), 1), ((0, 0, (1, 0, 1, 0)), 1)]
+8-point affine action ['0x99cf3e7e7f', '0xf6630c18180'] C7 quotient on 2-group
+present branch types 4826 free 47 apex index 5 potential basis 172 ideals 5414112 Euler 796806 Smith [((-2, 2), 262)]
+present branch types 3252 free 35 apex index 10 potential basis 208 ideals 77250 Euler 11077 Smith [((-2, 2), 264), ((0, 0), 744), ((2, 2), 456)]
+links with sum -2: 262 264 pairs 120 distinct projections 16 60
+root types 6208 unforced 88 known at links 65 remaining 23
+remaining distributions [(12, 20), (13, 20), (14, 20), (15, 20), (16, 40)]
+ideals 39200 Euler 2500 Smith 0
+joint deletion Betti numbers [((8, 8), 1040), ((16, 16), 1140), ((24, 24), 220), ((32, 32), 100)]
+Grades 01 [3,4] [4,2] [6,2] 89 [3,4] [4,4] count 520
+Grades 01 [3,4] [4,4] 89 [3,4] [4,4] count 520
+Grades 01 [3,4] [4,10] [5,8] [6,2] 89 [3,4] [4,12] [5,8] count 110
+Grades 01 [3,4] [4,12] [5,8] 89 [3,4] [4,12] [5,8] count 110
+Grades 01 [3,8] [4,6] [6,2] 89 [3,8] [4,8] count 170
+Grades 01 [3,8] [4,8] 89 [3,8] [4,8] count 170
+Grades 01 [4,6] [5,8] [6,2] 89 [4,8] [5,8] count 400
+Grades 01 [4,8] [5,8] 89 [4,8] [5,8] count 400
+Grades 01 [4,14] [5,16] [6,2] 89 [4,16] [5,16] count 50
+Grades 01 [4,16] [5,16] 89 [4,16] [5,16] count 50
+Degree 4 minima 2 4 unequal profiles 1250
+PASS ten prescribed values, closed-star quotients

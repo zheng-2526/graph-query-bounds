@@ -1,0 +1,1102 @@
+% Map the scalable math glyphs left unmapped by some pdfTeX distributions.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenleftBigg}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{parenrightBigg}{0029}
+  \pdfglyphtounicode{bracketleftbig}{005B}
+  \pdfglyphtounicode{bracketleftBig}{005B}
+  \pdfglyphtounicode{bracketleftbigg}{005B}
+  \pdfglyphtounicode{bracketleftBigg}{005B}
+  \pdfglyphtounicode{bracketrightbig}{005D}
+  \pdfglyphtounicode{bracketrightBig}{005D}
+  \pdfglyphtounicode{bracketrightbigg}{005D}
+  \pdfglyphtounicode{bracketrightBigg}{005D}
+  \pdfglyphtounicode{radicalbig}{221A}
+  \pdfglyphtounicode{radicalBig}{221A}
+  \pdfglyphtounicode{radicalbigg}{221A}
+  \pdfglyphtounicode{radicalBigg}{221A}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{producttext}{220F}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{integraldisplay}{222B}
+\fi
+% Larger delimiter pieces use their Unicode operator or extension slots.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{braceleftBigg}{007B}
+  \pdfglyphtounicode{floorleftbigg}{230A}
+  \pdfglyphtounicode{floorrightbigg}{230B}
+  \pdfglyphtounicode{slashbigg}{002F}
+  \pdfglyphtounicode{vextendsingle}{23D0}
+  \pdfglyphtounicode{mapsto}{007C}
+  \pdfglyphtounicode{circleplustext}{2A01}
+  \pdfglyphtounicode{hatwide}{02C6}
+  \pdfglyphtounicode{tildewide}{02DC}
+  \pdfglyphtounicode{parenlefttp}{239B}
+  \pdfglyphtounicode{parenleftbt}{239D}
+  \pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{parenrightbt}{23A0}
+  \pdfglyphtounicode{bracelefttp}{23A7}
+  \pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{braceleftbt}{23A9}
+\fi
+% Extra Unicode delimiters for reproducible, searchable math.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{braceleftbig}{007B}
+  \pdfglyphtounicode{braceleftBig}{007B}
+  \pdfglyphtounicode{braceleftbigg}{007B}
+  \pdfglyphtounicode{bracerightbig}{007D}
+  \pdfglyphtounicode{bracerightBig}{007D}
+  \pdfglyphtounicode{bracerightbigg}{007D}
+  \pdfglyphtounicode{bracerightBigg}{007D}
+  \pdfglyphtounicode{floorleftbig}{230A}
+  \pdfglyphtounicode{floorleftBig}{230A}
+  \pdfglyphtounicode{floorleftBigg}{230A}
+  \pdfglyphtounicode{floorrightbig}{230B}
+  \pdfglyphtounicode{floorrightBig}{230B}
+  \pdfglyphtounicode{floorrightBigg}{230B}
+  \pdfglyphtounicode{ceilingleftbig}{2308}
+  \pdfglyphtounicode{ceilingleftBig}{2308}
+  \pdfglyphtounicode{ceilingleftbigg}{2308}
+  \pdfglyphtounicode{ceilingleftBigg}{2308}
+  \pdfglyphtounicode{ceilingrightbig}{2309}
+  \pdfglyphtounicode{ceilingrightBig}{2309}
+  \pdfglyphtounicode{ceilingrightbigg}{2309}
+  \pdfglyphtounicode{ceilingrightBigg}{2309}
+  \pdfglyphtounicode{angbracketleftbig}{27E8}
+  \pdfglyphtounicode{angbracketleftBig}{27E8}
+  \pdfglyphtounicode{angbracketleftbigg}{27E8}
+  \pdfglyphtounicode{angbracketleftBigg}{27E8}
+  \pdfglyphtounicode{angbracketrightbig}{27E9}
+  \pdfglyphtounicode{angbracketrightBig}{27E9}
+  \pdfglyphtounicode{angbracketrightbigg}{27E9}
+  \pdfglyphtounicode{angbracketrightBigg}{27E9}
+  \pdfglyphtounicode{slashbig}{002F}
+  \pdfglyphtounicode{slashBig}{002F}
+  \pdfglyphtounicode{slashBigg}{002F}
+  \pdfglyphtounicode{backslashbig}{005C}
+  \pdfglyphtounicode{backslashBig}{005C}
+  \pdfglyphtounicode{backslashbigg}{005C}
+  \pdfglyphtounicode{backslashBigg}{005C}
+\fi
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{uniontext}{22C3}
+  \pdfglyphtounicode{uniondisplay}{22C3}
+\fi
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=157mm,top=25mm,bottom=25mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,titlesec,fancyhdr}
+\definecolor{ink}{HTML}{162F45}
+\definecolor{ac}{HTML}{006B63}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=ac,citecolor=ac,urlcolor=ac,
+ bookmarksnumbered=true,pdfdisplaydoctitle=true,pdfauthor={},pdfcreator={},pdfproducer={},
+ pdftitle={Ten graph values force four full-depth inputs of each output}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfgentounicode\pdfgentounicode=1\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Ten graph values and full-depth inputs}
+\fancyhead[R]{\small\color{ac}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.4ex plus .3ex minus .3ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .3ex minus .2ex}{.7ex}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\AGL}{\operatorname{AGL}}
+\newcommand{\MC}{\mathcal M}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\weak}{\mathcal W}
+\newcommand{\strong}{\mathcal S}
+\newcommand{\orb}{\mathcal O}
+\newcommand{\eg}[1]{\mathtt{#1}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\lead}[1]{\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\newpagebar}[1]{\clearpage\markboth{#1}{}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\paperpath}{https://github.com/zheng-2526/graph-query-bounds/blob/e0fdfdf604c855ba483744e50b593a53abd7f007}
+\newcommand{\wpone}{https://github.com/zxcipo753/akr-evasiveness-ten-vertices-and-twice-prime-powers/blob/d22958328ec56c3da42f41dd6bb31a024d822a59}
+\newcommand{\wptwo}{https://github.com/zxcipo753/akr-evasiveness-n10-homological-barriers/blob/41e234febf2b59da2c8ba248b01697156b927543}
+\newcommand{\naikpath}{https://github.com/vipulnaik/ark-conjecture/blob/59c22c947cd8b4759c127b8ed66a3d8c3a68b67b/notes}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.4pt}
+\setlength{\emergencystretch}{1.4em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\raggedbottom
+\linespread{1.09}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\fontsize{21}{24}\selectfont\bfseries\color{ink}Ten graph values force four full-depth\\
+  inputs of each output\par}
+\end{center}
+\vspace{.9em}
+{\small
+\lead{Abstract}Consider a graph property on ten vertices that is invariant under
+relabeling and closed under edge deletion. We give two graphs to accept and eight
+to reject such that every deterministic decision tree for the property reads all
+45 edges on at least four labeled inputs of each output. The proof compares two
+ways of marking the first query in the same action of an elementary abelian
+group of order eight. Of 39,200 joint assignments, 2,500 give both required
+vanishing sums. All 2,500 have nonzero
+reduced homology on both absent branches.
+Separately, we classify all sublists of 21 observations for
+two levels of finite tests. The accompanying programs use exact arithmetic.\par}
+\section{The ten observations}\label{sec:statement}
+Let $E$ be the 45 unordered pairs of distinct vertices in $\{0,\ldots,9\}$.
+A graph is a subset of $E$. Write $F\preceq G$ if some permutation of the
+vertices maps $F$ into $G$ as a subgraph. Our Boolean function
+$x\colon 2^E\to\{0,1\}$ satisfies
+\[
+     F\preceq G\quad\Longrightarrow\quad x(F)\ge x(G).
+\]
+Thus $x=1$ means acceptance. We use the same notation for a graph and its
+isomorphism type when evaluating $x$.
+
+A deterministic tree queries individual edges and must compute $x$ on
+\emph{every} graph. An input is \emph{full-depth} if the tree queries all
+45 distinct edges on it. The edge $\{i,j\}$ is written $ij$.
+Encode a graph in hexadecimal, using the least significant bit for $01$ and
+continuing in lexicographic order $02,\ldots,09,12,\ldots,89$.
+The table uses indices from the longer list in Appendix~\ref{app:tests}.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrrc@{\hspace{2.2em}}rrrc@{}}
+\toprule
+$i$ & Mask of $a_i$ & Edges & $x(a_i)$ & $i$ & Mask of $a_i$ & Edges & $x(a_i)$\\
+\midrule
+ 1 & \code{10ef73ce6461}&24&1 & 16 & \code{0070c2221008}&10&0\\
+ 4 & \code{1f87bd141211}&21&1 & 18 & \code{0318f0120841}&13&0\\
+10 & \code{000783040802}& 9&0 & 19 & \code{0360cc102002}&11&0\\
+14 & \code{00704d241002}&11&0 & 20 & \code{0c6146c41004}&13&0\\
+15 & \code{0070c2061004}&10&0 & 21 & \code{0ce944202004}&12&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{theorem}\label{th:main}
+Suppose $x$ takes the ten values above. In every correct deterministic edge
+query tree for $x$, at least four accepted and at least four rejected labeled
+graphs are full-depth inputs.
+\end{theorem}
+The two sets of inputs may depend on the tree. No further values are
+prescribed, though invariance and monotonicity still apply.
+The hypotheses are consistent. The downset generated by $a_1,a_4$
+avoids all eight negative types, as checked in \code{verify.cpp}.
+Write
+\[
+                    \MC=\{1,4,10,14,15,16,18,19,20,21\}
+\]
+for the set of prescribed indices. We say $x$ satisfies $\MC$ when it
+has the indicated values on these types.
+
+\clearpage
+\section{Scope and proof strategy}\label{sec:scope}
+
+\lead{Context}
+The Aanderaa--Karp--Rosenberg conjecture asks whether every nonconstant
+monotone graph property is evasive, meaning that every correct tree has some
+full-depth input. Theorem~\ref{th:main} concerns a class at order ten and
+counts inputs separately for each output. We make no claim that ten
+prescriptions are necessary or that the bound four is attained.
+
+Use $T_i=K_{i,10-i}$ and $U_i=\overline{T_i}=K_i\sqcup K_{10-i}$.
+Following the circulant notation of Engstr\"om~\cite{Eng} and
+Wu and Peng~\cite{WP1}, write $G_D$ for the graph on $\mathbb Z/10\mathbb Z$
+whose undirected cyclic distances lie in $D$. Thus $W=G_{245}$ uses
+distances $2,4,5$. Let $\sigma$ be obtained by subdividing one edge of
+the star $K_{1,8}$ once.
+
+The fixed-point approach of Kahn, Saks and Sturtevant~\cite{KSS} uses
+Oliver's group conditions~\cite{Oliver}. For ten vertices, Wu and
+Peng~\cite[Theorems 3--7]{WP1} developed first-edge restrictions,
+a simultaneous five-cycle calculation, complete-cut and scorpion
+restrictions, and further tests of fixed complexes. We use their
+permutation catalogues for the simultaneous five-cycles, the group
+of order eight in Section~\ref{sec:joint} and the appendix. They also report examples
+surviving extensive local tests~\cite[Theorem 10]{WP1} and coupled
+computations~\cite[Barriers D2--D3]{WP2}. Naik's working
+notes~\cite{Naik,Orb} pool isomorphism types across orbit unions and use
+subgraph containment to constrain their values.
+
+\key{Other sufficient conditions}
+The four-block theorem in~\cite{Path} gives four full-depth inputs of each
+output under the complete-cut condition $x(U_i)=1$, $x(T_i)=0$
+for $1\le i\le5$, together with a dependence condition on
+a path table. That table uses one block of four vertices and three pairs.
+The theorem requires dependence on the number $i$ of internal perfect
+matchings selected in the four-vertex block and on at least two internal pair edges. Consider the downset with generators
+\[
+             a_1,\ a_4,\ W,\ G_{12},\ U_1,\ldots,U_5 .
+\]
+It satisfies $\MC$ and the complete-cut condition. Both tables of~\cite{Path}
+are identically zero. Indeed the sparsest members have blocks of sizes
+$(4,2,2,2)$ or $(2,4,2,2)$ with all edges between consecutive blocks
+and no other edges. Neither embeds in any displayed generator. Complementation reorders
+the path, replaces $i$ matchings on four vertices by $3-i$ and flips
+each pair edge. For the dual $1-x(\overline G)$ both tables
+are therefore identically one. The routine \code{basics} checks the embedding claims.
+
+For this example both increasing functions $1-x(G)$ and $x(\overline G)$
+accept $T_2$ and reject the single-edge graph, although $T_2$ maps
+homomorphically to it. Indeed $x(U_2)=1$ and $x(K_{10}-e)=0$.
+Both graphs have independent modules of size eight. They fit even the
+zero-level choice on any prescribed binary block of size at most eight,
+so both local comparisons in~\cite[Theorems 13.1 and 13.3]{Hom} fail.
+Appendix~\ref{app:classification} also compares the list tests of~\cite{Forced}.
+
+\key{Strategy}
+Suppose there are at most three full-depth inputs of one output. The quantitative
+inequalities in Ganz~\cite{Ganz} let us recover a few needed graph values
+under this assumption. We then show that all full-depth inputs in a pruned tree
+must lie on the branch where the first edge is present. Two marks in a single action force the same signed
+sum there, and their values together determine most of the absent branches.
+The proof finishes by computing homology on the remaining choices.
+
+\clearpage
+\section{Counts at an actual query prefix}\label{sec:tools}
+Suppose a correct tree has at most three full-depth inputs of one output.
+Skip repeated queries using the earlier answers and stop at every node
+where the restricted function is constant. This can only decrease the
+full-depth count of either output. At depth 44 a further query now has two
+leaf children of opposite outputs, each corresponding to a unique graph.
+Write $m\le3$ for the number of such pairs, allowing $m=0$. The two
+outputs prescribed in Section~\ref{sec:statement} ensure a first query.
+Each pair has a common first answer, so $m=m_0+m_1$ with $m_0,m_1$
+the pair counts on the absent and present branches.
+
+\key{Relabeling the first query}
+If the actual first edge is $e_*$ and $\rho(e_*)=e$, replace \emph{every}
+query $a$ by $\rho(a)$. The answer sequence on $\rho(G)$ in the new tree
+equals that on $G$ in the original. Invariance gives correctness and both
+$m_i$ are preserved. We may therefore use the same two upper bounds for
+every mark $e$. Only counts from disjoint branches may be added. An
+isomorphism comparing two graph values may even move the mark.
+
+\key{Signed sums}
+Work at the root or either first child. Let $Y$ be the set of already
+present edges and $V$ the unqueried set. Let $b$ count the full-depth pairs below the node, so $b=m$ at the root
+and $b=m_i$ on branch $i$. A group $H$ permuting $V$ and preserving the restriction
+has orbit set $\orb_H=V/H$. Write $K$ for the complex of accepted
+completions and $K^H$ for the orbit complex,
+\[
+ K=\{S\subseteq V:x(Y\cup S)=1\},\qquad
+ K^H=\{I\subseteq\orb_H:\textstyle\bigcup_{O\in I}O\in K\}.
+\]
+In particular a vertex of $K^H$ may represent several free edges. We use
+the integer
+\begin{equation}\label{eq:sum}
+ Z_H=\sum_{I\in K^H}(-1)^{|I|}.
+\end{equation}
+The exponent counts selected free orbits. No sign comes from $Y$. If the first edge $e$ is a singleton
+orbit at the root, the absent and present sums $D_{H,e},L_{H,e}$ satisfy
+\begin{equation}\label{eq:split}
+                Z_H(\text{root})=D_{H,e}-L_{H,e}.
+\end{equation}
+Write $T,t_0,t_1$ for the ordinary sums (trivial group) at the three
+nodes, so $T=t_0-t_1$. Every leaf with unqueried bits contributes zero
+to the ordinary sum by cancellation. Each full-depth pair contributes
+one term of sign $+1$ or $-1$. Thus at the node under discussion
+\begin{equation}\label{eq:plain}
+      |Z_{\{1\}}|\le b,\qquad Z_{\{1\}}\equiv b\pmod 2.
+\end{equation}
+
+\begin{lemma}\label{lem:cong}
+If $N\triangleleft H$ and $H/N$ is a $q$-group for a prime $q$, then
+$Z_N\equiv Z_H\pmod q$.
+\end{lemma}
+\begin{proof}
+The quotient permutes the faces of $K^N$ preserving their signs.
+Orbits of size greater than one contribute multiples of $q$. Fixed
+faces correspond to faces of $K^H$. Each $H$-orbit is a union
+of $q^r$ orbits of $N$ for some $r\ge0$, since $H/N$ acts transitively
+on these orbits. The signs agree for odd $q$ and agree modulo two
+otherwise.
+\end{proof}
+
+\clearpage
+\section{Homology bounds and finite enumeration}\label{sec:homology}
+For a finite complex $J$ let $\beta(J;k)$ denote the sum of its reduced
+Betti numbers over a field $k$, including degree $-1$. Use augmented chains
+graded by face size, with $\partial[v_1,\ldots,v_j]$ the sum of the lists
+obtained by deleting position $i$, with coefficient $(-1)^{i-1}$.
+The empty face has zero boundary. The void complex has $\beta=0$ and
+$\{\varnothing\}$ has $\beta=1$. In particular
+\begin{equation}\label{eq:rank}
+ \beta(J;k)=\#\{\text{faces of }J\}-2\sum_j\operatorname{rank}_k\partial_j.
+\end{equation}
+
+\begin{lemma}[Quantitative fixed-point bounds]\label{lem:beta}
+At a node of Section~\ref{sec:tools}, let $H$ act on the free bits preserving
+the restriction. For any $p$-subgroup $P$ of $H$ we have
+\begin{equation}\label{eq:beta}
+     |Z_P|\le\beta(K^P;\F_p)\le\beta(K;\F_p)\le b .
+\end{equation}
+If $P\triangleleft H$ and $H/P$ is cyclic, then $|Z_H|\le b$.
+\end{lemma}
+\begin{proof}
+Apply Ganz~\cite[Proposition 5.1, Lemma 6.1 and Theorem 4.1]{Ganz} to the
+increasing function $1-x$, with leaf labels reversed. Its rejection complex
+is $K$. Here $|V|$ is 45 or 44, so the constant one has orbit sum zero.
+The signed sum of $1-x$ is $-Z_H$. A subtree input using every free bit
+uses every edge after restoring the prefix.
+
+For clarity, the first inequality in~\eqref{eq:beta} is augmented
+Euler--Poincar\'e. The second is Smith's inequality for total dimensions.
+In the barycentric subdivision, a stable flag is fixed term by term since
+its faces have distinct sizes. Such flags form the subdivision of $K^P$.
+First take $P=\langle\tau\rangle$ of order $p$. On the subdivided chains
+$C$ over $\F_p$ put $W_i=(1-\tau)^i C$ for $1\le i<p$. The fixed flags span a subcomplex
+$B$. Each free orbit spans a regular module, giving
+$\ker((1-\tau)^i)=B\oplus W_{p-i}$. Exactness yields
+$\beta(B)+\beta(W_{p-i})\le\beta(C)+\beta(W_i)$, where $\beta$ on
+chains denotes total homology dimension. Adding the inequality for
+$p-i$ gives the result. Induction through a central subgroup of order
+$p$ handles every $p$-group.
+
+For the last inequality, the bound by evasive faces~\cite{Jonsson}
+can be seen by splitting at the next query. The absent complex embeds
+in $K$, and the quotient of the augmented chains is the chain complex
+of the present branch shifted up one degree. Indeed, deleting the queried
+edge from a face containing it gives a term killed in the quotient.
+The other terms give the shifted differential. Exactness bounds the
+total dimension by the sum of the two branch dimensions. Induction down the
+tree ends with zero for a constant leaf with a free bit and one for
+each accepted full-depth leaf.
+
+For the cyclic quotient the trace argument of~\cite[Lemma 6.2]{Ganz}
+gives $|Z_H|\le\beta(K^P;\Q)$. A generator has alternating trace $Z_H$
+on subdivided chains of $K^P$, hence on homology, where all eigenvalues have
+modulus one. Rational boundary ranks are at least those modulo $p$,
+so~\eqref{eq:rank} gives the required integer bound.
+\end{proof}
+
+\key{Finite calculations}
+For each action enumerate all subsets of its free orbits, adjoining $Y$
+before taking the ordinary ten-vertex isomorphism type. Call prescribed
+types \emph{anchors}. Force acceptance below positive anchors and
+rejection above negative ones. The remaining accepted types form a
+downset for $\preceq$. We enumerate these downsets and retain separate
+faces for all orbit subsets, including different faces of the same
+graph type. Every restriction of a possible $x$ occurs. Checks on a
+single action may still allow assignments inconsistent with other actions.
+Section~\ref{sec:verify} gives the exact algorithms.
+
+\clearpage
+\section{Recovering the required graph values}\label{sec:recover}
+
+\subsection{Two simultaneous five-cycles}
+Take $P_5=\langle(01234)(56789)\rangle$, row 36 in the catalogue
+of~\cite{WP1}. Within each block there are two distance
+classes. Between the blocks there are five perfect matchings, each
+joining $i$ to $5+((i+j)\bmod5)$ for a single fixed $j$. We repeat the nine-orbit calculation of
+\cite[Theorem 4]{WP1} with only $\MC$ as anchors and with the
+bounds in Lemma~\ref{lem:beta}. The $2^9$ orbit subsets give 46 graph
+types. Six are forced in, 24 forced out and 16 undecided.
+The following are the counts from \code{five}.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Condition & Downsets\\
+\midrule
+Monotonicity and $\MC$ & 931\\
+Also $|Z_{P_5}|\le 3$ & 107\\
+Also $\beta(K^{P_5};\F_5)\le 3$ & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+All four have $Z_{P_5}=\beta(K^{P_5};\F_5)=0$. On
+$(W,G_{12},G_{13},G_{14},G_{15})$ they give $11000$ twice and
+$10010$ twice. Thus $x(W)=1$. No transitive profile was assumed.
+By Lemma~\ref{lem:cong} and~\eqref{eq:plain}, $T\equiv0\pmod5$ and
+$|T|\le3$. Consequently
+\begin{equation}\label{eq:two}
+                      T=0,\qquad m\in\{0,2\}.
+\end{equation}
+
+\subsection{An affine action and a different cyclic action on nine points}
+Fix vertex 9 and act on the other nine by $\AGL_1(9)$. Its normal
+translation subgroup $N$ has order nine. We have $Z_N\equiv T\pmod3$
+and $|Z_N|\le2$, so $Z_N=0$. The quotient has order eight. Hence by
+Lemma~\ref{lem:cong} the affine sum is even. Double transitivity on
+the nine points gives two edge orbits, a nine-clique and the full star.
+The empty graph is accepted and the complete graph rejected by $\MC$.
+Thus $1-x(U_1)-x(T_1)\equiv0\pmod2$, whence
+$x(U_1)+x(T_1)=1$.
+
+Suppose $x(T_1)=1$. Replace the affine action by
+$C_9=\langle(012345678)\rangle$, distinct from the translations
+$N\cong C_3^2$.
+Its orbits are the star and the four internal distance classes
+$1,2,3,4$ modulo nine. The star together with any one internal class
+contains $a_{10}$. For the four distances in order, embedding
+permutations, written as image strings on $0,\ldots,9$, are
+\[
+       \eg{8301924567},\quad\eg{7201983456},\quad
+       \eg{6201973458},\quad\eg{5201963478}.
+\]
+Only the star itself contributes among terms containing the star.
+On the other terms, doubling modulo nine permutes $1,2,4$ cyclically
+and fixes $3$. Modulo three we need only the empty selection, distance
+$3$, distances $1,2,4$ together, and the whole nine-clique. The three
+triangles of distance $3$ embed in $a_1$ by $\eg{0251386497}$. The third
+selection gives $K_{3,3,3}$ and an isolate, of value $z$. Since
+$x(U_1)=0$, this gives $Z_{C_9}\equiv-1+1-1-z=-1-z\not\equiv0\pmod3$.
+But $C_9$ is a $3$-group, contradicting $T=0$. Thus
+$x(U_1)=1$ and $x(T_1)=0$.
+
+\newpagebar{Recovering graph values}
+\subsection{Seven moving points and three fixed points}
+Act on $\mathbb F_7$ by $u\mapsto au+b$ for
+$a\in\{1,2,4\}$ and $b\in\mathbb F_7$, fixing $7,8,9$ individually.
+Call this group $H$ and its translation group $N$.
+The congruence $Z_N\equiv T\pmod7$ and $|Z_N|\le2$ yield $Z_N=0$.
+The quotient $H/N$ is cyclic of order three. Thus
+$Z_H\equiv0\pmod3$ and $|Z_H|\le2$, giving $Z_H=0$.
+
+Relabel the first edge to $89$ and abbreviate its two sums by $D,L$.
+By~\eqref{eq:split}, Lemma~\ref{lem:beta} and~\eqref{eq:two},
+\begin{equation}\label{eq:seven}
+                D=L,\qquad |D|+|L|\le m_0+m_1\le2.
+\end{equation}
+The internal pairs form a single orbit, since multiplication by two
+cycles the three undirected nonzero distances. There are three complete
+stars from the fixed vertices into $\mathbb F_7$ and three singleton
+edges between the fixed vertices. This gives six free orbits per branch.
+
+Pool the two sets of $2^6$ orbit selections. Use only the values on
+$\MC,W,U_1,T_1$ as anchors. The routine \code{seven} finds 40 types,
+with 14 forced in, 19 forced out and seven undecided. These admit 27
+downsets. Exactly two satisfy~\eqref{eq:seven}, with the following values.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$D$ & $L$ & $x(U_2)$ & $x(T_2)$ & $x(U_3)$ & $x(\sigma)$\\
+\midrule
+0 & 0 & 0 & 0 & 1 & 0\\
+0 & 0 & 1 & 0 & 1 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Eight moving points and the parity of each branch}
+Keep the mark $89$. Take $\AGL_1(8)$ on the other vertices and allow
+the endpoints of $89$ to be interchanged independently. In this product
+group $H'$ the translations and the interchange form a normal $2$-group
+$N'$ of order 16 with cyclic quotient of order seven. On either branch
+the sums for $N'$ and $H'$ lie in $[-2,2]$ and are congruent modulo
+seven. They are equal. The sum for $N'$ is congruent to $t_i$, hence
+to $m_i$, modulo two.
+
+The group $H'$ has order $2\cdot8\cdot7=112$.
+The two free $H'$-orbits are the eight-clique and the cut $T_2$.
+Indeed the affine factor is doubly transitive and the independent swap
+joins the two stars into one orbit.
+All terms containing $T_2$ vanish. The clique embeds in $U_1$ and becomes
+$U_2$ on adjoining $89$. The empty graph and the single-edge graph are
+accepted. The absent sum is therefore zero and the present sum is
+$1-x(U_2)$. Hence $m_0$ is even. As $m$ is even, $m_1$ is even too,
+forcing $x(U_2)=1$. We have proved
+\begin{equation}\label{eq:allocation}
+       (m_0,m_1)\in\{(0,0),(0,2),(2,0)\},\qquad t_0=t_1=0 .
+\end{equation}
+Indeed at least one ordinary branch sum is zero and their difference is $T=0$.
+We record the following derived conditions as $\Ac$. The separate
+rejection of $T_2$ will no longer be needed.
+\begin{equation}\label{eq:A}
+ \Ac\colon\quad x(W)=x(U_1)=x(U_2)=x(U_3)=1,\qquad
+                            x(T_1)=x(\sigma)=0 .
+\end{equation}
+
+\key{Field models}
+The C++ routines \code{nine} and \code{eight} realize the affine groups
+over $\F_3[u]/(u^2+1)$ and $\F_2[u]/(u^3+u^2+1)$, respectively.
+The multiplicative generators are $1+u$ and $u$. The program checks
+closure, normality, the quotient cosets and the stated orbit partitions.
+
+\clearpage
+\section{Two marks in the same action}\label{sec:joint}
+Take the elementary abelian group of order eight
+\[
+         P=\langle(01)(23),\ (45)(67),\ (46)(57)\rangle.
+\]
+It is row 79 of the permutation catalogue of~\cite{WP1}, generated also by
+the first three entries of row 425. Its 16 edge orbits are listed below,
+ordered by least edge. Of the singleton orbits $01,23,89$, we mark $01$ and $89$.
+\begin{center}
+\small
+\begin{tabular}{@{}rl@{\qquad}rl@{}}
+\toprule
+Index & Edges & Index & Edges\\
+\midrule
+0 & \code{01} & 8 & \code{28 38}\\
+1 & \code{02 13} & 9 & \code{29 39}\\
+2 & \code{03 12} & 10 & \code{45 67}\\
+3 & \code{04 05 06 07 14 15 16 17} & 11 & \code{46 57}\\
+4 & \code{08 18} & 12 & \code{47 56}\\
+5 & \code{09 19} & 13 & \code{48 58 68 78}\\
+6 & \code{23} & 14 & \code{49 59 69 79}\\
+7 & \code{24 25 26 27 34 35 36 37} & 15 & \code{89}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $D_e,L_e$ for the sums and $\beta_e^-,\beta_e^+$ for the total
+reduced Betti numbers over $\F_2$ of the absent and present orbit
+complexes. Each has 15 free coordinates. By~\eqref{eq:split}, the same
+integer at the root has two descriptions,
+\begin{equation}\label{eq:same}
+                 Z_P=D_{01}-L_{01}=D_{89}-L_{89}.
+\end{equation}
+Here $Z_P$ need not equal the ordinary sum $T$. By
+Lemmas~\ref{lem:cong} and~\ref{lem:beta} and~\eqref{eq:allocation},
+\begin{equation}\label{eq:links}
+ L_e\equiv0\pmod2,\qquad
+ |L_e|\le\beta_e^+\le m_1,\qquad |D_e|\le\beta_e^-\le m_0 .
+\end{equation}
+
+\subsection{Present branches}
+For each mark $e$ use the $2^{15}$ graphs obtained by adjoining $e$
+to each union of free orbits. Impose only $\MC$ and $\Ac$ as anchors.
+The routine \code{Link} gives the following counts. The last column
+counts downsets with $L_e\in\{-2,0,2\}$.
+\begin{center}
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+$e$ & Types & Forced in & Forced out & Free & Downsets & Even, bounded\\
+\midrule
+$01$ & 4,826 & 1,336 & 3,443 & 47 & 5,414,112 & 796,806\\
+$89$ & 3,252 & 636 & 2,581 & 35 & 77,250 & 11,077\\
+\bottomrule
+\end{tabular}
+\end{center}
+After also imposing $\beta_e^+\le2$ we obtain the entire distribution
+below. Each column heading specifies $(L_e,\beta_e^+)$.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$e$ & $(-2,2)$ & $(0,0)$ & $(0,2)$ & $(2,2)$\\
+\midrule
+$01$ & 262 & 0 & 0 & 0\\
+$89$ & 264 & 744 & 0 & 456\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row forces $m_1=2$, hence $m_0=0$.
+It follows that $D_{01}=D_{89}=0$ and $Z_P=2$.
+Equation~\eqref{eq:same} now forces $L_{89}=L_{01}=-2$.
+Only the first column can occur at either mark.
+
+\newpagebar{Joining the two assignments}
+\subsection{Joining the present assignments}
+For $01$ the 262 orbit complexes have two-dimensional reduced homology,
+concentrated in degree four in 131 cases and in degree six in 131 cases.
+For $89$ all 264 with sum $-2$ have two-dimensional reduced homology in
+degree four alone.
+
+The two assignments must come from one function $x$. Let
+$\mathcal U,\mathcal V$ be the undecided types for $01,89$ present,
+respectively. For $f\in\mathcal U$ and $g\in\mathcal V$, test
+\begin{equation}\label{eq:compat}
+ f\preceq g\ \Longrightarrow\ x(f)\ge x(g),\qquad
+ g\preceq f\ \Longrightarrow\ x(g)\ge x(f).
+\end{equation}
+Both tests apply to a shared type. The common anchors take care of
+comparisons involving forced types. For example, if a forced positive
+contains an undecided type, the latter would already be positive by
+transitivity. The reverse argument applies above a forced negative.
+
+There are 236 comparable cross pairs, counting a pair only once when
+both directions hold. Of $262\cdot264=69{,}168$ pairs of assignments,
+\code{compatible} retains exactly 120. They use 16 distinct assignments
+for mark $01$ and 60 for mark $89$.
+
+\subsection{Completing both absent branches}
+Among all $2^{16}$ root orbit selections there are 6,208 graph types.
+After propagation from $\MC$ and $\Ac$, exactly 88 are undecided.
+The two present assignments together specify
+\[
+ |\mathcal U\cup\mathcal V|=47+35-17=65
+\]
+of them. Each of the other 23 occurs only when \emph{both} marked
+edges are absent. For each compatible pair, propagate its new values
+through the 88 types and enumerate the remaining downsets. The numbers
+of unassigned types after propagation have the following distribution.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Types remaining & 12 & 13 & 14 & 15 & 16\\
+Pairs of assignments & 20 & 20 & 20 & 20 & 40\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each completion now specifies both absent complexes, using the same
+value for every occurrence of a type. The routine \code{Deletion}
+computes both sums and both boundary ranks. The sums agree by
+\eqref{eq:same} since both present sums are $-2$. Of the 39,200
+completions, 2,500 have $D_{01}=D_{89}=0$. For these, the complete
+distribution of the two total Betti numbers is
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$(\beta^-_{01},\beta^-_{89})$ & $(8,8)$ & $(16,16)$ & $(24,24)$ & $(32,32)$\\
+Completions & 1,040 & 1,140 & 220 & 100\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two totals were computed separately. Either one contradicts
+$\beta^-_e\le m_0=0$ in~\eqref{eq:links}. This proves
+Theorem~\ref{th:main}. \hfill$\square$
+
+\key{Degree four}
+Among these 2,500 completions the minimum dimension of $\widetilde H_4$
+over $\F_2$ for the absent orbit complex is $2$ at $01$ and $4$ at $89$.
+Thus either fourth Betti number suffices. Although the totals agree,
+the graded Betti numbers differ in exactly 1,250 cases. In each such case
+the sequence for $01$ minus that for $89$ is $-2$ in degree four, $+2$
+in degree six and zero elsewhere. We use Smith's inequality only for totals.
+
+The count concerns the current orbit unions. We used common consequences
+of the five-cycle and seven-point calculations without requiring a joint
+extension of the earlier choices.
+
+\clearpage
+\section{Verification of the finite steps}\label{sec:verify}
+The C++20 program \code{verify.cpp} reads the graph table and two
+generator rows. After checking the format, distinctness and a three-cycle
+automorphism of each graph, it uses only the ten specified values as
+initial conditions. The two rows encode the simultaneous
+five-cycles and all four generators of $H_{425}$ as image strings.
+The program checks the groups and obtains $P$ by omitting the last
+generator of $H_{425}$. The following details describe how to reproduce the
+calculation without a graph library.
+
+\key{Types}
+The routine \code{canonical} starts with one vertex cell. It repeatedly
+splits each cell by vectors of neighbor counts into the ordered cells,
+ordering the new parts lexicographically. In the first stable cell where
+arbitrary permutations need not preserve the graph, individualize each
+vertex in turn and take the least returned edge mask. A cell can be
+left unsplit if transposing its first vertex with each other one preserves
+all edges. These transpositions generate the whole symmetric group
+on the cell. Thus any final ordering within such cells gives the same
+mask. Refinement and branching commute with relabeling and every output
+is an actual relabeling. Consequently the masks coincide exactly on
+isomorphism classes.
+
+\key{Containment and downsets}
+The routine \code{embed} tries injective images of the ten vertices.
+Besides preserving edges to earlier images, the host vertex must have
+sufficient degree and, for each threshold, enough neighbors of at least
+that degree. All these requirements are necessary for a non-induced
+embedding. Successful maps are checked edge by edge. The routine
+\code{Domain} visits undecided types in increasing edge count, breaking
+ties by canonical mask. It always tries rejection and tries acceptance
+precisely when all strictly lower undecided types have been accepted.
+Strict containment increases edge count, so this generates each downset
+exactly once.
+
+\key{Ranks}
+The routine \code{Chains} inserts all columns of a type upon acceptance.
+It checks that each codimension-one face is already present. All
+potential row positions are retained, with unused rows zero. Reduce a
+column against previous pivots from the highest nonzero row, using
+exclusive-or in characteristic two and signed coefficients with
+normalization in characteristic five. Earlier pivots never change, so
+undoing the new pivots restores the earlier column space. The images of
+different boundary maps lie in disjoint grades. Their total rank gives
+\eqref{eq:rank}. With $f_j$ faces of size $j$ and $r_j=\operatorname{rank}\partial_j$,
+the reduced Betti number in degree $j-1$ is $f_j-r_j-r_{j+1}$. The program
+computes ranks even when the sums already exclude a downset.
+
+\key{Independent check}
+The optional Python program \code{crosscheck.py} groups equal-edge-count
+graphs by exact embedding within invariant buckets. It enumerates
+\emph{all} antichains as sets of maximal elements of downsets.
+For large binary ranks it first screens by the sum and divides the
+augmented chains by the closed star of a selected vertex $v$. The star
+is a cone or void and has zero augmented homology. The star consists of faces $S$ such that
+$S\cup\{v\}$ is also a face. A quotient basis consists of $S\in K^P$ with $v\notin S$ and $S\cup\{v\}\notin K^P$,
+using the appropriate branch complex. Restricting both rows and columns
+to that basis computes the quotient differential. Both programs give
+the same ten pairs of graded Betti number sequences and the same
+multiplicities for the 2,500 completions in Section~\ref{sec:joint}.
+
+\clearpage
+\appendix
+\section{Finite tests on 21 observations}\label{app:tests}
+This appendix asks a separate question. How many values from a
+fixed signed table suffice to make particular finite systems infeasible?
+No assertion from the appendix is needed for Theorem~\ref{th:main}.
+
+The following eleven entries complete the table of Section~\ref{sec:statement}.
+The seven positive indices are $1$ through $7$. Every other index is negative.
+The file \code{truth21.tsv} includes a three-cycle automorphism of each graph.
+\begin{center}
+\begin{tabular}{@{}rrc@{\hspace{2.5em}}rrc@{}}
+\toprule
+$i$ & Mask of $a_i$ & $x(a_i)$ & $i$ & Mask of $a_i$ & $x(a_i)$\\
+\midrule
+2 & \code{1c07b9182a12} &1& 9  & \code{00003e060402} &0\\
+3 & \code{1c0f07e43425} &1& 11 & \code{0007b2060804} &0\\
+5 & \code{1fffc003f806} &1& 12 & \code{0007c1020802} &0\\
+6 & \code{1fffff01fc02} &1& 13 & \code{0061ca061004} &0\\
+7 & \code{1ffffffffa00} &1& 17 & \code{007845141004} &0\\
+8 & \code{00000001fe01} &0&    &                      & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\key{Why partial information matters}
+The table was selected in studying the downset $B_{33}$ of~\cite{Forced}.
+That specific downset already has root sum $4$ for catalogue row 103.
+In addition, the five-query bound of~\cite{Five} gives 804 full-depth
+inputs per output for agreement with $B_+$ on \emph{every} graph with a
+nonidentity automorphism. Here $B_+$ augments $B_{33}$ by types with
+12 through 16 edges.
+
+Let $x$ be the example in Section~\ref{sec:scope}. Of its nine generators
+only seven are maximal. Indeed $U_4\preceq a_1$ and $U_5\preceq W$, and
+\code{basics} checks that the other seven are pairwise incomparable.
+
+Both decreasing orientations fail the agreement hypothesis.
+The example rejects $a_2$, which has automorphism $(378)$ and is taken by
+$\eg{2094831567}$ to the $B_{33}$ generator \code{05bbe0838181}.
+Its dual $1-x(\overline G)$ accepts $G_{14}$ since the example rejects
+$G_{235}$. Yet $G_{14}$ has cyclic symmetry and 20 edges, and is
+rejected by $B_{33}$~\cite[Section 9]{Forced}, hence by $B_+$.
+These comparisons explain why an argument for arbitrary extensions
+of $\MC$ is useful.
+
+\subsection{The two levels}
+A sublist $J\subseteq\{1,\ldots,21\}$ is \emph{infeasible} for a system
+if no invariant decreasing property satisfying that system agrees with
+the signed table on $J$. Unselected entries impose no extra requirement.
+Write $H_j$ for catalogue row $j$ of~\cite{WP1}, with generators on the
+next page. Abbreviate $D_{H_j,e},L_{H_j,e}$ by $D_{j,e},L_{j,e}$ and put
+\[
+ S_0=D_{425,01},\qquad L=L_{425,01},\qquad R=D_{425,89},\qquad d=D_{173,45}.
+\]
+Here $45$ denotes one edge. The action is now the \emph{whole} group
+$H_{425}=\langle P,(567)\rangle$ of order 24, with 14 root orbits.
+Our two weaker systems are
+\[
+       \weak_0:\ \Ac,\ L=R=0,\qquad
+       \weak_1:\ \weak_0,\ d\equiv0\pmod2 .
+\]
+The values $\Ac$ from~\eqref{eq:A} are imposed in these systems.
+They do not follow from $\MC$ alone. For example, the downset generated
+by just $a_1,a_4$ rejects both $W$ and $U_1$.
+
+\newpagebar{The stronger systems}
+\subsection{The stronger systems}\label{sec:strong}
+Let $\strong_0$ impose all four conditions below. Let $\strong_1$
+also require $d=0$. Thus $\strong_i$ implies $\weak_i$ for $i=0,1$.
+
+\key{Graph values}
+Impose $\Ac$, acceptance of all $U_i$ and rejection of all $T_i$ for
+$1\le i\le5$. Also accept $G_{12}$ and reject $G_{13},G_{14},G_{15}$
+and the graphs obtained from $T_2,T_4$ by deleting one edge each.
+These are explicit choices inspired by the reductions in~\cite{WP1}.
+
+\key{Euler sums}
+Require zero root sums for the first nine actions below, and zero
+absent and present sums at every listed mark except $45$ for row 173.
+Since the root sum for 173 vanishes, its two marked sums agree.
+
+\key{Fixed complexes}
+Use the four tests in~\cite[Theorem 7]{WP1}. Require zero total
+reduced Betti number for the final four actions below, over $\F_2$
+for rows 76, 77 and 333 and over $\F_7$ for row 58. The last column
+specifies a present $(+)$ or absent $(-)$ edge or the root.
+The image strings use vertex order $0,\ldots,9$. The last four rows
+use the representatives in lines 2278, 2279, 1039 and 2380 of the
+stabilizer catalogue, respectively.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rrll@{}}
+\toprule
+Row & Order & Generators & Marks or node\\
+\midrule
+36  &5 & \code{1234067895} & ---\\
+43  &6 & \code{1032546789 2345017869} & ---\\
+51  &6 & \code{1204536789 0213547689} & $67,89$\\
+56  &6 & \code{1204537869 0213546879} & ---\\
+82  &8 & \code{1032456789 0123547689 0123675498} & $01,23,89$\\
+103 &8 & \code{1032456789 0123547698 2301458967} & $45$\\
+166 &12& \code{1032456789 0132546789 2345017869} & ---\\
+173 &12& \code{1032456789 2301546789 0123457869} & $45$\\
+425 &24& \code{1032456789 0123547689 0123674589 0123467589} & $01,23,89$\\
+\midrule
+76  &8 & \code{1023456789 0132547698 0145238967} & $01^+$\\
+77  &8 & \code{1023456789 0132547698 0145328976} & $01^+$\\
+333 &16& \code{1032456789 0123547689 2301674589 4567012398} & root\\
+58  &7 & \code{0134567829} & $01^-$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\key{Three lists}
+Require acceptance of at least one graph from each of the lists
+$\HH,\FF,\GG$ of~\cite[Sections 3--4]{Forced}. Here is a construction
+in which $+$ means edge union. Write $a,b$ for the triangles on
+$012,345$ and $A_i,B_i$ for all edges from $i$ to the first and
+second triple, respectively. Let $M_t$ join each $s\in\{0,1,2\}$
+to $3+((s+t)\bmod3)$. Below $J$ denotes the graph $R$ of~\cite[Section 4]{Forced}.
+\begin{align*}
+ H&=b+69+79+89+A_6+B_8+M_0,\\
+ C&=a+b+89+A_7+B_6+M_0,\qquad J=89+A_7+B_6+M_1 .
+\end{align*}
+The lists consist of $H+z$, $C+u+v$ and $J+w+M_t+y$, respectively, for
+\begin{align*}
+ z&\in\{a,68,78,A_7,A_8,A_9,B_6,B_7,B_9,M_1\},\\
+ u&\in\{69,78,A_8,B_9\},\quad v\in\{68,79,A_6,A_9,B_7,B_8,M_1,M_2\},\\
+ w&\in\{a,b,A_6,B_7\},\quad t\in\{0,2\},\quad
+ y\in\{68,69,78,79,A_8,A_9,B_8,B_9\}.
+\end{align*}
+There are 10, 12 and 8 distinct types after isomorphism reduction.
+
+\clearpage
+\section{Classification of all sublists}\label{app:classification}
+
+\begin{theorem}\label{th:systems}
+For each $i\in\{0,1\}$, a sublist is infeasible for $\weak_i$ if and only if it
+is infeasible for $\strong_i$. The inclusion-minimal infeasible sublists
+are exactly the unions of $\MC$ with one complete extra set in the
+corresponding part of the table below.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}clrrrr@{}}
+\toprule
+Level & Extra set & Free types & Downsets & $L=R=0$ & Pass $\weak_i$\\
+\midrule
+0 & $\{9,11,13\}$ &20 &5,250&0&0\\
+  & $\{9,11,17\}$ &16 &1,260&0&0\\
+  & $\{2,9,12,13\}$ &22 &9,800&0&0\\
+  & $\{2,9,12,17\}$ &18 &2,100&0&0\\
+  & $\{2,9,13,17\}$ &18 &1,834&0&0\\
+  & $\{2,12,13,17\}$ &21 &6,090&0&0\\
+  & $\{11,12,13,17\}$ &18 &2,450&0&0\\
+\midrule
+1 & $\{9,11\}$ &22 &15,750&59&0\\
+  & $\{2,9,12\}$ &24 &29,400&234&0\\
+  & $\{2,9,17\}$ &20 &5,502&63&0\\
+  & $\{2,12,17\}$ &23 &18,270&490&0\\
+  & $\{11,12,17\}$ &20 &7,350&210&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}
+We use the usual hitting-set duality for minimal conflicts and
+corrections~\cite[Section 3]{LS}. For a property $y$ let $\Delta(y)$ be
+the set of indices on which $y$ disagrees with the table. If $y$ satisfies
+$\strong_i$, every sublist disjoint from $\Delta(y)$ is feasible for
+$\strong_i$. The first 17 data rows of \code{witnesses.txt} define
+properties by giving all their maximal accepted types. Each graph
+embedding into at least one of a row's generators is accepted and
+every other graph is rejected. The routine
+\code{witness} in \code{systems.cpp} checks their discrepancies and all
+conditions of $\strong_0$. The value of $d$ determines which also pass
+$\strong_1$. The program computes
+the four total Betti numbers using full augmented boundaries
+modulo two or seven, and checks the graph values, sums and lists
+directly. Each listed set below has its own witness.
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+$d$ & Discrepancy sets\\
+\midrule
+0 & $\{j\}$ for each $j\in\MC$\\
+0 & $\{2,11\},\ \{9,12\},\ \{9,17\},\ \{11,12,17\}$\\
+$+1$ & $\{9,13\},\ \{11,12,13\}$\\
+$-1$ & $\{13,17\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every infeasible sublist must contain $\MC$ by the singleton rows.
+It must also meet each remaining discrepancy at its level. Testing all
+$2^{21}$ sublists against the 17 or 14 discrepancies, then deleting one
+selected entry at a time to check minimality, yields exactly the seven
+and five sets in the first table. Equivalently, after taking $\MC$,
+one need only try the $2^6$ choices on $2,9,11,12,13,17$.
+It remains to show that each minimal hitting set actually fails even
+the weaker system.
+
+\newpagebar{Classification of all sublists}
+For each minimal set use only its signed values and $\Ac$ as anchors.
+In the sums $S_0,L,R$ combine contributions from isomorphic graphs,
+each occurrence weighted by its free-orbit sign. Do the same for $d$
+modulo two at level 1. Keep the union of these supports, including
+$S_0$ for comparison, but impose no condition on $S_0$.
+For each forced type substitute its value into all sums.
+
+On the remaining types enumerate downsets in order of increasing edge
+count. The counts of free types and downsets refer to this projection.
+Dropping other types cannot lose a genuine solution.
+The auxiliary program uses exact equal-edge-count embedding to
+recognize isomorphism. The routine \code{test} evaluates $L,R$ and, at level 1, the parity
+of $d$. The last column is zero throughout. Hence every sublist
+containing a minimal hitting set fails $\weak_i$. Every other sublist
+has one of the explicit $\strong_i$ witnesses. Since $\strong_i$
+implies $\weak_i$, this proves both directions.
+\end{proof}
+
+The counts of infeasible sublists by size are as follows. Smaller sizes
+contribute zero.
+\begin{center}
+\small
+\begin{tabular}{@{}crrrrrrrrrrr@{}}
+\toprule
+Level & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 & 21 & Total\\
+\midrule
+0 & 0 & 2 &20 &76 &151 &175 &122 &50 &11 &1 &608\\
+1 & 1 &13 &62 &156&236 &226 &138 &52 &11 &1 &896\\
+\bottomrule
+\end{tabular}
+\end{center}
+The added check makes 288 more sublists infeasible. The shortest infeasible sublists
+have size 13 at level 0, attained twice, and size 12 at level 1, attained
+only by $\MC\cup\{9,11\}$. These minima refer to the specified finite
+tests. Theorem~\ref{th:main} applies to all $2^{11}=2{,}048$ sublists
+containing $\MC$, including every infeasible sublist at either level.
+
+The discrepancy sets at each level are pairwise incomparable.
+They therefore give all inclusion-minimal ways to drop observations
+from the full table to regain feasibility. Indeed the retained entries
+must miss one entire discrepancy set, and dropping that set suffices.
+
+\key{Omitting a test}
+The last three rows of \code{witnesses.txt} are further downsets. Each
+satisfies $\Ac$ and $\MC$ and agrees with all extra entries shown.
+Thus none of the sum tests in the stated weaker systems can simply be
+dropped while retaining the classification, even if $S_0=0$ is added.
+\begin{center}
+\begin{tabular}{@{}lccr@{}}
+\toprule
+Omit & Extra at level 0 & Extra at level 1 & $(S_0,L,R,d)$\\
+\midrule
+$L=0$ & $\{9,11,13\}$ & $\{9,11\}$ & $(0,-8,0,0)$\\
+$R=0$ & $\{2,12,13,17\}$ & $\{2,12,17\}$ & $(0,0,4,0)$\\
+$d$ even & --- & $\{9,11\}$ & $(0,0,0,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\key{A surviving example}
+The 16-generator witness with discrepancy $\{2,11\}$ satisfies $\MC$
+and $\strong_1$. Both four-block tables are zero and row 103 has zero
+root sum. It accepts three, five and two types in $\HH,\FF,\GG$,
+respectively. Thus the four-input conclusion for rejection of all of
+$\HH$ in~\cite[Section 3]{Forced} does not apply directly.
+Theorem~\ref{th:main} still applies. Passing a finite system supplies no
+tree saving a query. We draw no conclusion about the larger suites of
+tests in~\cite{WP1,WP2} from these witnesses.
+
+\newpagebar{References}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{.75em}
+\raggedright
+\bibitem{Eng}
+A. Engstr\"om.
+\href{https://arxiv.org/abs/math/0512421}{Transitive graphs in counterexamples to Karp's conjecture}.
+arXiv:math/0512421, 2005.
+
+\bibitem{Ganz}
+D. Ganz.
+\href{https://hexagonmath.org/pdf/2612.05903v1}{Detecting a cycle of prescribed length requires every adjacency query}.
+Hexagon 2612.05903v1, 2026. See Theorem 4.1, Proposition 5.1 and Lemmas 6.1--6.2,
+pp.~9, 11, 13 and 15.
+
+\bibitem{Hom}
+D. Ganz.
+\href{https://hexagonmath.org/pdf/2612.05897v1}{Evasiveness at every order for graph properties increasing under homomorphisms}.
+Hexagon 2612.05897v1, 2026.
+
+\bibitem{Jonsson}
+J. Jonsson.
+\href{https://doi.org/10.37236/1900}{Optimal decision trees on simplicial complexes}.
+\emph{Electronic Journal of Combinatorics} \textbf{12} (2005), R3.
+
+\bibitem{KSS}
+J. Kahn, M. Saks and D. Sturtevant.
+\href{https://doi.org/10.1007/BF02579140}{A topological approach to evasiveness}.
+\emph{Combinatorica} \textbf{4} (1984), 297--306.
+
+\bibitem{LS}
+M. H. Liffiton and K. A. Sakallah.
+\href{https://doi.org/10.1007/s10817-007-9084-z}{Algorithms for computing minimal unsatisfiable subsets of constraints}.
+\emph{Journal of Automated Reasoning} \textbf{40} (2008), 1--33.
+
+\bibitem{Naik}
+V. Naik, \emph{ARK conjecture} repository.
+\href{\naikpath/small-degree-computation.md}{Small-degree computation: exact evasiveness at $n=10$ and $n=12$}.
+Working notes, Sections 3 and 5. Revision \code{59c22c947c}, 2026.
+
+\bibitem{Orb}
+V. Naik, \emph{ARK conjecture} repository.
+\href{\naikpath/orbital-evasiveness-notes.md}{The minimum-orbital function $\mu^*(n)$: limits and arithmetic content of the group-theoretic approach to sparse evasiveness}.
+Working notes, revision \code{59c22c947c}, 2026.
+
+\bibitem{Oliver}
+R. Oliver.
+\href{https://doi.org/10.1007/BF02565743}{Fixed-point sets of group actions on finite acyclic complexes}.
+\emph{Commentarii Mathematici Helvetici} \textbf{50} (1975), 155--177.
+
+\bibitem{WP1}
+P. Wu and Q. Peng.
+\href{\wpone/graph-evasiveness.pdf}{Fixed-point restrictions and homology obstructions for graph evasiveness on ten vertices and composite orders}.
+Preprint and \href{\wpone/data/groups10.tsv}{group} and
+\href{\wpone/data/stabilizers10.tsv}{stabilizer} catalogues,
+revision \code{d22958328e}, 2026.
+
+\bibitem{WP2}
+P. Wu and Q. Peng.
+\href{\wptwo/paper/main.pdf}{Seven-connectivity, triple-three-cycle mapping cones, depth-two acyclicity squares, and homological barriers for monotone graph evasiveness on ten vertices}.
+Preprint, revision \code{41e234febf}, 2026.
+
+\bibitem{Path}
+\href{\paperpath/ten-vertices/four-blocks.pdf}{Four-block paths and edge queries on ten vertices}.
+\emph{Graph query bounds}, preprint, revision \code{e0fdfdf604}, 2026.
+
+\bibitem{Forced}
+\href{\paperpath/ten-vertex-witnesses/forced-graphs.pdf}{Forced graphs and Hamming distance in ten-vertex evasiveness}.
+\emph{Graph query bounds}, preprint, revision \code{e0fdfdf604}, 2026.
+
+\bibitem{Five}
+\href{\paperpath/five-queries/README.md}{Five queries after changing only asymmetric graphs}.
+\emph{Graph query bounds}, online supplement, revision \code{e0fdfdf604}, 2026.
+\end{thebibliography}
+
+\medskip
+\noindent\small
+\textbf{Data and verification.}
+The permutation data from Wu and Peng are distributed with their MIT
+license in \code{LICENSE-Wu-Peng.txt}. The accompanying \code{README.md}
+gives offline commands for the two main checks and the independent
+finite comparison, with output in \code{expected.txt}.
+\end{document}

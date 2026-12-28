@@ -67,3 +67,7 @@ Six examples span degrees 24 through 28 and differ pairwise on **80,640 inputs**
 Fix just the nonrigid values of any decreasing property of real degree 24. Among all invariant Boolean completions, including nonmonotone ones, degrees modulo 16 split evenly between 24 and 25. Modulo 32, degrees 24, 25 and 26 occur in the ratio $1:31:32$.
 
 [Results and reproduction instructions](eight-vertices/README.md) · [LaTeX source](eight-vertices/eight.tex) · [Offline verifier](eight-vertices/verify.py)
+
+## Ten graph values force four full-depth inputs of each output
+
+For a graph property on ten vertices invariant under relabeling and closed under edge deletion, two specified acceptances and eight specified rejections force every correct deterministic tree to read all 45 edges on at least four labeled graphs of each output. The [paper](ten-full-depth/full-depth.pdf) compares two choices of first edge in one group action. In the final step, degree-four homology alone rules out all 2,500 remaining assignments. A separate appendix classifies all sublists of 21 observations for two levels of finite tests. The [LaTeX source](ten-full-depth/full-depth.tex), [offline verification instructions](ten-full-depth/README.md) and [expected output](ten-full-depth/expected.txt) accompany the paper.
