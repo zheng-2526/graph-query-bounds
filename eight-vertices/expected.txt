@@ -1,0 +1,63 @@
+four-vertex chain [1, 6, 3, 3, 6, 1] all 28 threshold checks passed
+types / rigid / covers 12346 3696 125066
+accept 4K2 and 2K4, reject their complements
+maximal / accepted types 171 5056
+F [1, 28, 378, 3276, 20475, 98280, 376740, 1184040, 3108105, 6906900, 13123110, 19416180, 20674927, 16792384, 11864520, 6717536, 2204048, 253680, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+moments / accepted graphs [0, 0, 0, 0, 1641570] 102744608
+six properties, all 15 pairwise distances 80640
+f159009 alternate at degree 25, equal joint counts and signed path sum
+equal joint degree-sequence/triangle counts at degrees 24 and 25
+b719009 ('22223344', 2) profile (22, 2, 10, 36)
+  even / odd 51372304 51372304 M0 M1 0 0 signed P4 0
+  L [0, 0, 0, 0, 0, 0, 0, 0, 0] degree 24
+  coefficients [0, 0, 0, 0, 0, 0, 0, 0, 0] nonzero counts (28 to 24) [0, 0, 0, 0, 20475]
+7719009 ('22223344', 2) profile (22, 2, 10, 37)
+  even / odd 51372304 51372304 M0 M1 0 0 signed P4 -40320
+  L [0, 0, 0, 0, 0, 0, -48, 48, -96] degree 25
+  coefficients [0, 0, 0, 0, 0, 0, -48, 48, -96] nonzero counts (28 to 24) [0, 0, 0, 2940, 20475]
+3719049 ('22233334', 3) profile (21, 3, 8, 29)
+  even / odd 51372304 51372304 M0 M1 0 0 signed P4 282240
+  L [0, 0, 240, -192, -720, 288, 336, -192, 0] degree 26
+  coefficients [0, 0, 240, -192, -1440, -432, 48, -48, 576] nonzero counts (28 to 24) [0, 0, 378, 3276, 20475]
+fa70c14 ('22233455', 5) profile (35, 5, 26, 73)
+  even / odd 51372304 51372304 M0 M1 0 -80640 signed P4 -1491840
+  L [0, -2880, -3120, -1920, -2160, -2304, -1776, -1344, -864] degree 27
+  coefficients [0, -2880, 2640, 3840, -1440, -1584, -2256, -3024, -3744] nonzero counts (28 to 24) [0, 28, 378, 3276, 20475]
+ee23224 ('22233345', 3) profile (28, 3, 17, 52)
+  even / odd 51412624 51331984 M0 M1 80640 927360 signed P4 3548160
+  L [80640, 33120, 12000, 13632, 3600, 3888, 4224, 4944, 5664] degree 28
+  coefficients [80640, -47520, 26400, 28032, -13680, -13392, -14688, -15600, -16512] nonzero counts (28 to 24) [1, 28, 378, 3276, 20475]
+automorphism orders for 0 to 3 edges [40320, 1440, 240, 192, 720, 144, 48, 24, 96]
+four edges: representative | automorphisms | coefficient | residue
+01 23 45 67 | 384 |  -438 | 330
+01 12 34 56 |  16 |   374 |   6
+01 12 23 45 |   8 |    85 |   5
+01 12 34 45 |  16 |  -324 |  12
+01 02 03 45 |  24 |   189 |  21
+01 12 23 34 |  12 |   -55 |   5
+01 02 03 34 |  12 |   330 |   6
+01 12 02 34 |  72 | -1015 |  65
+01 12 23 03 | 192 |  1432 |  88
+01 12 02 03 |  48 |   851 |  35
+01 02 03 04 | 144 | -1984 |  32
+all 20475 coefficients forced nonzero, degrees mod 4 and 8 both 24
+f171118 -> 79b1244: induced paths 19 -> 19, paths 55 -> 51
+  joint counts unchanged, signed paths -161280 degree 25
+dab0c18 -> f169244: equal nonrigid values, layers, triangles and signed paths
+  coefficients [0, 0, 240, -192, -720, 0, -288, 24, 576] degree 26
+  degrees mod 8, 16 24 25
+X25 degrees mod 16, 32 24 25
+rho for six rigid types dab0c18=11100 f169244=01003 f171118=00111 7719009=00010 3719049=11012 b719009=00002
+joint (d16, d32) counts in units of 2^3690 [((24, 24), 1), ((24, 25), 15), ((24, 26), 16), ((25, 25), 16), ((25, 26), 16)]
+mod 16 and mod 32 totals in the same units [32, 32] [1, 31, 32]
+quotas (edges, undecided, accept) [(11, 31, 5), (12, 56, 16), (13, 6, 0), (15, 2, 2), (16, 9, 5), (17, 2, 2)]
+fixed accept / reject 5035 7224
+prerequisite sizes [(0, 21), (1, 10), (2, 8), (3, 12), (4, 3), (5, 2)]
+reference vectors (109, 11, 48, 176) (448, 45, 270, 843)
+histogram of extra choices [53796, 32868, 22663, 34176, 13302, 6896, 4676, 967, 448, 111, 5, 3]
+first sets / lookups / properties 169911 1522920 238277829980
+degrees 24, 25, 26 (1724547, 2311433824, 235964671609)
+gap-two pairs 406932166529286123
+adjacent-pair coefficient / 240 [5, 9, 12, 14, 15, 16, 17, 16, 15, 16, 17, 18, 19, 18, 19, 19, 19, 18, 17, 15, 10]
+distances 80640 * k for 1 <= k <= 21, maximum 1693440
+PASS

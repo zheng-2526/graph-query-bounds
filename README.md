@@ -57,3 +57,13 @@ Every multiple of $p$ modulo $p^K$ occurs for $1\le K\le\log_p B-34$. The same p
 The [companion antichain theorem](prescribed-coefficients/prescribed-coefficients.pdf) extends this joint conclusion to $(p-1)/2$ missing edges for sufficiently large primes and $k\le(1/5-\varepsilon)(p-1)/2$, with fixed $0<\varepsilon<1/5$.
 
 [Results and reproduction instructions](top-valuation/README.md) · [LaTeX source](top-valuation/top-valuation.tex) · [Finite checks](top-valuation/verify.py)
+
+## Polynomial degree on eight vertices
+
+[Polynomial degree on eight vertices](eight-vertices/eight.pdf) proves that the least real multilinear degree of a nonconstant monotone graph property on eight vertices is **24**. For two decreasing properties accepting equally many labeled graphs at every edge count, the maximum degree gap is **two**. The gap persists when they agree on every graph with a nonidentity automorphism.
+
+Six examples span degrees 24 through 28 and differ pairwise on **80,640 inputs**. For one specified set of edge counts and nonrigid values, the paper counts all **238,277,829,980** decreasing properties and determines every distance attained by a pair with gap two.
+
+Fix just the nonrigid values of any decreasing property of real degree 24. Among all invariant Boolean completions, including nonmonotone ones, degrees modulo 16 split evenly between 24 and 25. Modulo 32, degrees 24, 25 and 26 occur in the ratio $1:31:32$.
+
+[Results and reproduction instructions](eight-vertices/README.md) · [LaTeX source](eight-vertices/eight.tex) · [Offline verifier](eight-vertices/verify.py)

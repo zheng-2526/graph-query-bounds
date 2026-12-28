@@ -1,0 +1,988 @@
+% Self-contained source. Run pdfLaTeX three times with shell escape disabled.
+% Map the scalable math glyphs left unmapped by some pdfTeX distributions.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenleftBigg}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{parenrightBigg}{0029}
+  \pdfglyphtounicode{bracketleftbig}{005B}
+  \pdfglyphtounicode{bracketleftBig}{005B}
+  \pdfglyphtounicode{bracketleftbigg}{005B}
+  \pdfglyphtounicode{bracketleftBigg}{005B}
+  \pdfglyphtounicode{bracketrightbig}{005D}
+  \pdfglyphtounicode{bracketrightBig}{005D}
+  \pdfglyphtounicode{bracketrightbigg}{005D}
+  \pdfglyphtounicode{bracketrightBigg}{005D}
+  \pdfglyphtounicode{radicalbig}{221A}
+  \pdfglyphtounicode{radicalBig}{221A}
+  \pdfglyphtounicode{radicalbigg}{221A}
+  \pdfglyphtounicode{radicalBigg}{221A}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{producttext}{220F}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{integraldisplay}{222B}
+\fi
+% Larger delimiter pieces use their Unicode operator or extension slots.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{braceleftBigg}{007B}
+  \pdfglyphtounicode{floorleftbigg}{230A}
+  \pdfglyphtounicode{floorrightbigg}{230B}
+  \pdfglyphtounicode{slashbigg}{002F}
+  \pdfglyphtounicode{vextendsingle}{23D0}
+  \pdfglyphtounicode{mapsto}{007C}
+  \pdfglyphtounicode{circleplustext}{2A01}
+  \pdfglyphtounicode{hatwide}{02C6}
+  \pdfglyphtounicode{tildewide}{02DC}
+  \pdfglyphtounicode{parenlefttp}{239B}
+  \pdfglyphtounicode{parenleftbt}{239D}
+  \pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{parenrightbt}{23A0}
+  \pdfglyphtounicode{bracelefttp}{23A7}
+  \pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{braceleftbt}{23A9}
+  \pdfglyphtounicode{braceex}{23AA}
+\fi
+% Extra Unicode delimiters for reproducible, searchable math.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{braceleftbig}{007B}
+  \pdfglyphtounicode{braceleftBig}{007B}
+  \pdfglyphtounicode{braceleftbigg}{007B}
+  \pdfglyphtounicode{braceleftBigg}{007B}
+  \pdfglyphtounicode{bracerightbig}{007D}
+  \pdfglyphtounicode{bracerightBig}{007D}
+  \pdfglyphtounicode{bracerightbigg}{007D}
+  \pdfglyphtounicode{bracerightBigg}{007D}
+  \pdfglyphtounicode{floorleftbig}{230A}
+  \pdfglyphtounicode{floorleftBig}{230A}
+  \pdfglyphtounicode{floorleftbigg}{230A}
+  \pdfglyphtounicode{floorleftBigg}{230A}
+  \pdfglyphtounicode{floorrightbig}{230B}
+  \pdfglyphtounicode{floorrightBig}{230B}
+  \pdfglyphtounicode{floorrightbigg}{230B}
+  \pdfglyphtounicode{floorrightBigg}{230B}
+  \pdfglyphtounicode{ceilingleftbig}{2308}
+  \pdfglyphtounicode{ceilingleftBig}{2308}
+  \pdfglyphtounicode{ceilingleftbigg}{2308}
+  \pdfglyphtounicode{ceilingleftBigg}{2308}
+  \pdfglyphtounicode{ceilingrightbig}{2309}
+  \pdfglyphtounicode{ceilingrightBig}{2309}
+  \pdfglyphtounicode{ceilingrightbigg}{2309}
+  \pdfglyphtounicode{ceilingrightBigg}{2309}
+  \pdfglyphtounicode{angbracketleftbig}{27E8}
+  \pdfglyphtounicode{angbracketleftBig}{27E8}
+  \pdfglyphtounicode{angbracketleftbigg}{27E8}
+  \pdfglyphtounicode{angbracketleftBigg}{27E8}
+  \pdfglyphtounicode{angbracketrightbig}{27E9}
+  \pdfglyphtounicode{angbracketrightBig}{27E9}
+  \pdfglyphtounicode{angbracketrightbigg}{27E9}
+  \pdfglyphtounicode{angbracketrightBigg}{27E9}
+  \pdfglyphtounicode{slashbig}{002F}
+  \pdfglyphtounicode{slashBig}{002F}
+  \pdfglyphtounicode{slashbigg}{002F}
+  \pdfglyphtounicode{slashBigg}{002F}
+  \pdfglyphtounicode{backslashbig}{005C}
+  \pdfglyphtounicode{backslashBig}{005C}
+  \pdfglyphtounicode{backslashbigg}{005C}
+  \pdfglyphtounicode{backslashBigg}{005C}
+\fi
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usepackage[width=159mm,top=25mm,bottom=25mm,headheight=14pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,titlesec,fancyhdr,tikz}
+\definecolor{ink}{HTML}{183249}
+\definecolor{accent}{HTML}{00665D}
+\definecolor{tint}{HTML}{E4F2EF}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ bookmarksnumbered=true,pdfdisplaydoctitle=true,pdfauthor={},pdfcreator={},pdfproducer={},
+ pdftitle={Polynomial degree on eight vertices},
+ pdfsubject={A sharp minimum and degree gaps for monotone graph properties}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Polynomial degree on eight vertices}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{2.3ex plus .6ex minus .4ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .6ex minus .3ex}{.8ex}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\classC}{\mathcal C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\notehead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\newsec}[1]{\clearpage\section{#1}}
+\newcommand{\optiongraph}[1]{%
+\begin{tikzpicture}[x=1cm,y=.95cm,
+  vertex/.style={circle,draw=ink,fill=white,inner sep=0pt,minimum size=13.8pt,font=\small},
+  high/.style={vertex,draw=accent,thick,fill=tint}]
+ \foreach \i/\x/\y in {0/0/1.55,1/.63/2.47,2/2.37/0,3/3.55/1.63,
+                         4/.53/.72,5/1.72/.72,6/3.02/.72,7/2.18/2.47}
+   \coordinate (p\i) at (\x,\y);
+ \foreach \i/\j in {0/1,0/4,1/7,2/5,2/6,3/6,3/7,4/5,4/7,5/6}
+   \draw[ink,line width=.55pt] (p\i)--(p\j);
+ \draw[accent,line width=1.8pt] (p#1)--(p7);
+ \foreach \i in {0,...,6} {
+   \ifnum\i=#1\relax \node[high] at (p\i) {\i};
+   \else \node[vertex] at (p\i) {\i};\fi}
+ \node[high] at (p7) {7};
+\end{tikzpicture}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Polynomial degree on eight vertices\par}
+\vspace{.45em}
+{\large A sharp minimum and degree gaps for monotone graph properties\par}
+\end{center}
+\begin{abstract}
+The smallest real multilinear degree of a nonconstant monotone graph
+property on eight vertices is \(24\). We prove the lower bound by
+rotating four pairs of vertices and counting modulo four.
+For sharpness we give six decreasing properties covering degrees \(24\)
+through \(28\). They agree on every graph with a nonidentity automorphism and
+accept equally many labeled graphs. Any two differ on just \(2\cdot8!\)
+inputs. Four share all edge counts, and three even share the joint
+distribution of vertex degrees and triangle counts. We determine the
+largest possible degree gaps under these constraints and count all
+properties with one specified set of edge counts and nonrigid values.
+Among all invariant Boolean functions agreeing with a minimizer on
+nonrigid graphs, degrees modulo \(16\) split equally between \(24\)
+and \(25\). Modulo \(32\), degrees \(24,25,26\) occur in the ratio
+\(1:31:32\).
+\end{abstract}
+
+\section{How much can the degree vary?}
+Let \(E=E(K_8)\) on vertices \(0,\ldots,7\). A graph is a subset \(G\) of
+these \(28\) undirected edges. A \emph{property} \(X\) is a Boolean function
+invariant under vertex permutations. We take it to be \emph{decreasing},
+so deleting edges preserves acceptance. Write \(d(X)\) for the degree of
+its unique real multilinear polynomial in the \(0,1\) edge indicators.
+Comparisons use nonconstant properties. A constant is already determined
+by its accepted total. Complementing outputs transfers the results to
+increasing properties.
+
+A graph is \emph{rigid} if its automorphism group is trivial. Write
+\(R_X\) for the restriction of \(X\) to all nonrigid graphs. The following summaries
+count \emph{labeled} accepted graphs. Let \(F_X(z)=\sum_G X(G)z^{|G|}\),
+and let \(J_X\) count graphs by the joint values of their sorted degree
+sequence and number of triangles. Finally set
+\[
+ P_X=\sum_G(-1)^{|G|}X(G)n_{P_4}(G),
+\]
+where \(n_{P_4}\) counts three-edge subsets forming a path on four vertices,
+once each, with extra edges allowed.
+
+\begin{theorem}\label{main}
+The minimum of \(d(X)\) over nonconstant decreasing properties is \(24\).
+For two distinct such properties sharing the indicated data, the maximum of the
+absolute degree difference is as follows. Each row includes equality of
+\(R_X\).
+\end{theorem}
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Additional data in common & Maximum & Witnesses\\
+\midrule
+Total accepted & \(4\) & \(X_{24},X_{28}\)\\
+Two totals, even and odd edge counts & \(3\) & \(X_{24},X_{27}\)\\
+All edge counts \(F_X\) & \(2\) & \(X_{24},X_{26}\)\\
+Joint counts \(J_X\) & \(1\) & \(X_{24},X_{25}\)\\
+\(J_X\) and the single integer \(P_X\) & \(0\) & \(X_{25},X'_{25}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+Each row determines those above it. All upper bounds hold even without
+\(R_X\). Sections~\ref{lower}--\ref{five} prove the theorem. The lower bound
+and the five upper bounds can be checked by hand. The witnesses use
+the finite certificate in Section~\ref{data}.
+
+Earlier examples \cite{old} gave degrees \(25,26\) at the same \(F_X,R_X\).
+Here \(X_{24},X_{25},X_{26}\) share a second choice of \(F_X,R_X\).
+Section~\ref{rigid}
+shows that their nonrigid values alone force all degree-\(24\)
+monomials. Section~\ref{sharp} gives sharp modular bounds and explains
+why induced paths cannot replace the paths in \(P_X\).
+Sections~\ref{class}--\ref{calculation} count all decreasing properties
+with the specified \(F_X,R_X\) and determine the distances realizing
+the maximum gap. Section~\ref{prior} discusses earlier work.
+
+\newsec{A lower bound from four pairs}\label{lower}
+Write \(a_S(X)\) for the coefficient of \(x^S=\prod_{e\in S}x_e\).
+Evaluating on \(G\) sums coefficients over subsets of \(G\). Boolean
+inversion therefore gives an integer \cite[Lemma 3.3]{CN},
+\[
+ a_S(X)=\sum_{G\subseteq S}(-1)^{|S|-|G|}X(G).
+\]
+
+\begin{proposition}\label{prop:four}
+For every nonconstant decreasing property and every perfect matching
+\(M\), some \(S\supseteq E\setminus M\) satisfies \(4\nmid a_S(X)\).
+In particular \(d(X)\ge24\).
+\end{proposition}
+\begin{proof}
+Let \(D=E\setminus M\). Fix the matching edges with exactly the set
+\(A\subseteq M\) present. The coefficient on all \(24\) free edges is
+\begin{equation}\label{restriction}
+ T(A)=\sum_{G\subseteq D}(-1)^{|G|}X(A\cup G)
+     =\sum_{I\subseteq A}a_{D\cup I}(X).
+\end{equation}
+The first expression uses inversion and the second uses substitution.
+If \(X(M)=1\), take \(A=M\). Otherwise take \(A=\varnothing\), since
+\(D\) contains a perfect matching and hence is rejected in this case.
+Either choice gives \(X(A)=1\) and \(X(A\cup D)=0\).
+
+Let \(U\) be the group of independent flips within the four pairs.
+Adjoin a cyclic rotation of the pairs, preserving the order chosen
+inside each pair. The resulting group \(W\) has order \(16\cdot4\),
+normalizes \(U\) and preserves \(A\). The summand is constant on
+each \(W\)-orbit.
+
+Consider a graph not fixed by \(U\). Its \(W\)-orbit has size divisible
+by four. Indeed, the size is a power of two greater than one. On an
+orbit of size two, some generating flip must exchange the two graphs.
+All four flips are conjugate in \(W\), so every one of them would
+exchange the graphs. For any edge in \(D\), a flip in a pair missing
+both endpoints fixes that edge. The two graphs would therefore agree
+on every edge, a contradiction.
+
+The graphs fixed by \(U\) have all or none of the four edges between
+each pair of blocks. They correspond to labeled graphs on four vertices,
+all with positive sign in \eqref{restriction}. Acceptance induces a
+nonconstant decreasing property there. Of the eleven types, those
+whose numbers of labelings survive modulo four form the chain
+\[
+\begin{array}{c|rrrrrr}
+ &\varnothing &K_2&2K_2&C_4&K_4-e&K_4\\ \hline
+ \text{labelings}&1&6&3&3&6&1
+\end{array}
+\]
+as in \cite[Fig.~11, p.~23]{RV74}. The text beside the figure prints
+modulo six, but the two labels \(6\equiv2\pmod4\) inside it and the
+types omitted agree with reduction modulo four.
+We omit isolates in type names and write
+\(P_j\) for the path on \(j\) vertices. The other types are
+\(P_3,K_3,K_{1,3},P_4\) and a triangle with a pendant edge.
+They have \(12,4,4,12,12\) labelings. The accepted
+chain elements form a nonempty proper prefix, of weight
+\(1,3,2,1\) or \(3\) modulo four. Thus \(4\nmid T(A)\), as required.
+\end{proof}
+
+\begin{corollary}\label{necessary}
+Let \(X\) be decreasing with \(d(X)=24\). If \(D=E\setminus M\)
+for a perfect matching \(M\),
+then \(X(M)=1\), \(X(D)=0\) and \(4\nmid a_D(X)\). Moreover \(a_D(X)\)
+is even exactly when \(X(2K_4)=1\) and \(X(K_{4,4})=0\).
+\end{corollary}
+\begin{proof}
+Now \(T(A)=a_D(X)\) for all \(A\). Rejecting \(M\) would make the
+restriction at \(A=M\) constant, and accepting \(D\) would do so at
+\(A=\varnothing\). Both would force \(a_D(X)=0\).
+
+Thus the chain calculation applies to both choices of \(A\).
+Only the prefix ending at \(2K_2\) has even weight. For \(A=M\)
+this chain element expands to \(2K_4\), and for \(A=\varnothing\)
+the next element \(C_4\) expands to \(K_{4,4}\). Hence even weight
+forces the stated values. Conversely those values force both prefixes
+to end at \(2K_2\), since adding \(M\) can only shorten a prefix.
+\end{proof}
+
+\newsec{What each count determines}\label{counts}
+Following \cite[Section~2]{old}, define the signed count of accepted
+graphs containing \(H\subseteq E\). Summing over a layer gives
+\[
+ L_H(X)=\sum_{G\supseteq H}(-1)^{|G|}X(G),\qquad
+ M_j(X)=\sum_{|H|=j}L_H(X)
+       =\frac{(-1)^j}{j!}F_X^{(j)}(-1).
+\]
+The last equality counts \(\binom{|G|}{j}\) choices of \(H\) inside \(G\).
+Inversion followed by inclusion--exclusion gives
+\begin{align}
+ a_{E\setminus H}(X)
+ &=(-1)^{|H|}\sum_{G\cap H=\varnothing}(-1)^{|G|}X(G)\notag\\
+ &=(-1)^{|H|}\sum_{I\subseteq H}(-1)^{|I|}L_I(X).\label{inclusion}
+\end{align}
+Thus if \(r\) is the least size with some \(L_H\ne0\), then
+\(d(X)=28-r\). On that first nonzero layer, \(a_{E\setminus H}=L_H\).
+On later layers one must use \eqref{inclusion}. For nonconstant
+decreasing properties, Proposition~\ref{prop:four} ensures \(r\le4\).
+
+A \emph{type} is an isomorphism class on all eight vertices, including
+isolates. Write \(w(H)=8!/|\Aut(H)|\), and let \(n_H(G)\) count edge
+subsets of \(G\) of type \(H\). Counting pairs of an accepted graph and
+a copy of \(H\) gives
+\begin{equation}\label{double}
+ w(H)L_H(X)=\sum_{[G]}(-1)^{|G|}w(G)X(G)n_H(G),
+\end{equation}
+where the sum uses one representative of each type.
+
+\subsection{The five upper bounds}
+The unrestricted difference is at most \(28-24=4\). The two parity
+counts determine \(M_0\), their difference. If \(M_0\ne0\), both degrees
+are \(28\). Otherwise both are at most \(27\), giving a gap of at most
+three. Equal \(F_X\) also fixes \(M_1\). All edges are equivalent, so
+\(L_{\{e\}}=M_1/28\). A difference of degrees now requires both degrees
+to be at most \(26\).
+
+For a graph of size \(m\) with vertex degrees \(d_i\), put
+\[
+ b=\sum_i\binom{d_i}{2},\qquad s=\sum_i\binom{d_i}{3},
+ \qquad t=n_{K_3}(G),\qquad p=n_{P_4}(G).
+\]
+The degree sequence gives \(2m=\sum_i d_i\) and both two-edge counts,
+\(b\) and \(\binom m2-b\). By \eqref{double}, the degree-sequence histogram
+alone fixes all \(L_H\) through size two. Any unequal degrees must then
+be \(24\) and \(25\).
+
+For three edges the counts of triangles, claws and paths are \(t,s,p\).
+Counting adjacent pairs inside triples gives the following identity
+of Gunderson and Bravo-Hermsdorff \cite[Sec.~S1.1, p.~32]{GB},
+\begin{equation}\label{wedges}
+ n_{P_3+K_2}(G)=(m-2)b-3t-3s-2p.
+\end{equation}
+Here \(+\) denotes disjoint union. Triangles and claws contribute
+three pairs each, paths two and matchings none. The remaining count, \(n_{3K_2}\),
+follows by subtraction from \(\binom m3\). Hence \(J_X\) and \(P_X\)
+fix the signed sums in \eqref{double} through size three. If all vanish,
+the degree is \(24\). This proves the upper bounds in Theorem~\ref{main}.
+
+\newsec{Six properties from one deletion}\label{five}
+Encode graphs in hexadecimal, using edges \(01,02,\ldots,07,12,\ldots,67\)
+in lexicographic order from the least significant bit. Take \(X_{24}\)
+to be the downward closure under deletion and relabeling of the \(171\)
+masks in Section~\ref{data}. Remove the entire type \code{b719009} to
+obtain \(Y\). Each row adds its single type to \(Y\).
+\begin{center}
+\begin{tabular}{@{}clcrrrrr@{}}
+\toprule
+ & Mask & Edges & Degrees & \(b\)& \(t\)& \(s\)& \(p\)\\
+\midrule
+\(X_{24}\)&\code{b719009}&11&\code{22223344}&22&2&10&36\\
+\(X_{25}\)&\code{7719009}&11&\code{22223344}&22&2&10&37\\
+\(X_{26}\)&\code{3719049}&11&\code{22233334}&21&3&8&29\\
+\(X_{27}\)&\code{fa70c14}&13&\code{22233455}&35&5&26&73\\
+\(X_{28}\)&\code{ee23224}&12&\code{22233345}&28&3&17&52\\
+\(X'_{25}\)&\code{f159009}&11&\code{22223344}&22&2&10&37\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The first three masks add a single edge to the same ten-edge graph
+\code{3719009}. The heavy edge shows the choice in each case.
+\begin{center}
+\begin{tabular}{@{}c@{\qquad}c@{\qquad}c@{}}
+\optiongraph{6} & \optiongraph{5} & \optiongraph{0}\\
+\small \(X_{24}\), add \(67\)&\small \(X_{25}\), add \(57\)&\small \(X_{26}\), add \(07\)
+\end{tabular}
+\end{center}
+
+\noindent
+The finite checks in Section~\ref{data} give three facts. The removed
+type is maximal in \(X_{24}\). All six types are distinct, rigid and
+outside \(Y\), and each of their one-edge deletions belongs to \(Y\).
+Finally, for \(X_{24}\) the \(L_H\) of sizes zero through three all vanish.
+These facts suffice to finish the proof.
+
+Indeed, all six properties are decreasing and agree on nonrigid graphs.
+Each accepts \(102\,744\,608\) inputs. Each pair differs on \(2\cdot8!\)
+inputs, the minimum possible positive distance at fixed \(R_X\) and total
+size. As in \cite{old}, changes affect whole rigid types. Equal
+numbers of accepted graphs then require both a gain and a loss.
+
+The first three properties have equal \(F_X\). For a change at size
+eleven, \eqref{double} gives \(\Delta L_H=-8!\,\Delta n_H/w(H)\).
+Here are all nine signed counts through size three.
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+\(H\)&\(\varnothing\)&\(K_2\)&\(P_3\)&\(2K_2\)&\(K_3\)&\(K_{1,3}\)&\(P_4\)&\(P_3+K_2\)&\(3K_2\)\\
+\midrule
+\(w(H)\)&1&28&168&210&56&280&840&1680&420\\
+\(L_H(X_{24})\)&0&0&0&0&0&0&0&0&0\\
+\(L_H(X_{25})\)&0&0&0&0&0&0&\(-48\)&48&\(-96\)\\
+\(L_H(X_{26})\)&0&0&240&\(-192\)&\(-720\)&288&336&\(-192\)&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+By Proposition~\ref{prop:four} and \eqref{inclusion} these give degrees
+\(24,25,26\). Even \(J_X\) is unchanged between \(X_{24}\) and \(X_{25}\).
+The single extra path in the exchanged type changes \(P_X\) from zero to
+\(-8!\). The drop in \(b\) for \(X_{26}\) gives \(L_{P_3}=8!/168=240\).
+
+The exchange for \(X_{27}\) stays in odd sizes, so \(M_0=0\) and
+\(M_1=(11-13)8!=-80\,640\). For \(X_{28}\) it changes parity,
+giving \(M_0=2\cdot8!\). This proves \(d(X_i)=i\) throughout. Finally, the type for \(X'_{25}\) has
+the same sorted degrees, triangle count and path count as the type for
+\(X_{25}\). They therefore give distinct properties with identical \(J_X,P_X\)
+and degree \(25\), completing Theorem~\ref{main}.
+
+\newsec{What the nonrigid inputs force}\label{rigid}
+For a modulus \(q\), define \(d_q(X)\) by reducing the integer
+coefficients modulo \(q\) and taking the largest size with nonzero
+coefficient. This computes the original Boolean values in
+\(\mathbb Z/q\mathbb Z\) exactly. Inversion still gives uniqueness.
+
+For a ten-vertex example, Lemma~11 of \cite{Ten} counts copies in
+complements under agreement on graphs with an automorphism of order three.
+For changes confined to rigid types, Appendix~A of \cite{Ten} uses
+divisibility of signed count differences to show that all \(14\,190\)
+degree-\(42\) coefficients stay nonzero. It also gives a swap raising
+the degree to \(43\).
+
+\begin{lemma}\label{congruence}
+If invariant Boolean functions \(X,Z\) agree on nonrigid graphs, then
+\[
+ a_{E\setminus H}(Z)\equiv a_{E\setminus H}(X)\pmod{|\Aut(H)|}
+ \qquad(H\subseteq E).
+\]
+\end{lemma}
+\begin{proof}
+In the first line of \eqref{inclusion} for \(Z-X\), every nonzero term
+comes from a rigid graph avoiding \(H\). The group \(\Aut(H)\) preserves
+avoidance and the signed value. It acts freely on these graphs.
+\end{proof}
+
+\begin{theorem}\label{modular}
+Let \(X\) be a nonconstant decreasing property with \(d(X)=24\).
+Every invariant Boolean function \(Z\) with \(R_Z=R_X\) satisfies
+\(d_4(Z)=d_8(Z)=24\), without any monotonicity or count condition on \(Z\).
+For \(X=X_{24}\), all \(\binom{28}{4}=20\,475\) ordinary degree-\(24\)
+coefficients of every such \(Z\) are nonzero over \(\R\).
+\end{theorem}
+\begin{proof}
+For omissions of size at most three the automorphism orders, including
+the permutations of isolated vertices, are
+\[
+\begin{array}{c|rrrrrrrrr}
+ H&\varnothing&K_2&P_3&2K_2&K_3&K_{1,3}&P_4&P_3+K_2&3K_2\\ \hline
+ |\Aut(H)|&40\,320&1\,440&240&192&720&144&48&24&96 .
+\end{array}
+\]
+Each is divisible by eight. All coefficients above degree \(24\) thus
+vanish modulo eight for \(Z\). A perfect matching has \(384\)
+automorphisms, so Corollary~\ref{necessary} and Lemma~\ref{congruence}
+give the required nonvanishing modulo four.
+
+For the second assertion the table lists representatives of all
+four-edge types. Put \(a=a_{E\setminus H}(X_{24})\) and
+\(u=|\Aut(H)|\). Section~\ref{data} gives the computation.
+\begin{center}
+\begin{tabular}{@{}lrrr@{\qquad}lrrr@{}}
+\toprule
+\(H\)&\(u\)&\(a\)&\(a\bmod u\)&\(H\)&\(u\)&\(a\)&\(a\bmod u\)\\
+\midrule
+\code{01 23 45 67}&384&\(-438\)&330 &\code{01 02 03 34}&12&330&6\\
+\code{01 12 34 56}&16&374&6 &\code{01 12 02 34}&72&\(-1015\)&65\\
+\code{01 12 23 45}&8&85&5 &\code{01 12 23 03}&192&1432&88\\
+\code{01 12 34 45}&16&\(-324\)&12 &\code{01 12 02 03}&48&851&35\\
+\code{01 02 03 45}&24&189&21 &\code{01 02 03 04}&144&\(-1984\)&32\\
+\code{01 12 23 34}&12&\(-55\)&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every residue is nonzero. Apply Lemma~\ref{congruence} again.
+\end{proof}
+
+\noindent
+There are \(3\,696\) rigid types, so each assertion for a fixed \(R_X\)
+covers \(2^{3696}\) invariant Boolean functions. The second assertion
+concerns ordinary monomial support. Coefficient values may change.
+Indeed, toggle one rigid type with a representative disjoint from a
+given \(H\). Every nonzero contribution in the difference has the same
+sign. For example, \code{b719009} avoids the perfect matching
+\(02,13,46,57\).
+
+\smallskip\noindent
+Consequently the minimum of each of \(d_4,d_8\) over nonconstant
+decreasing properties is \(24\), by Proposition~\ref{prop:four}.
+For comparison, a nonconstant decreasing function depending only on
+edge count accepts sizes \(0,\ldots,k\) with \(k<28\). Its full
+coefficient is \((-1)^k\binom{27}k\) by Pascal's identity. The first half
+of row \(27\) modulo eight is \(1,3,7,5,6,2,2,6,3,1,5,7,4,4\).
+Symmetry gives \(d_8=28\) for every such function.
+
+\newsec{Path counts and sharp modular bounds}\label{sharp}
+Theorem~\ref{modular} guarantees degree \(24\) modulo eight when only
+the nonrigid values of a minimizer are prescribed. Specifying joint
+counts gives a stronger result.
+
+\begin{proposition}\label{mod16}
+Let \(X\) be decreasing with \(d(X)=24\), and let \(Z\) be an invariant
+Boolean function with \(R_Z=R_X\) and \(J_Z=J_X\). Then \(d_{16}(Z)=24\).
+More precisely, \(k=(P_Z-P_X)/8!\) is an integer, and for every
+integer \(h\ge2\),
+\[
+ d_{2^h}(Z)=
+ \begin{cases}
+ 24 & \text{if }2^h\mid48k,\\
+ 25 & \text{otherwise}.
+ \end{cases}
+\]
+The real degree is \(24\) if \(k=0\) and \(25\) otherwise.
+\end{proposition}
+\begin{proof}
+Only rigid types change, each of weight \(8!\), giving integrality.
+Write \(\Delta\) for the value on \(Z\) minus the value on \(X\).
+The joint counts fix the signed totals of \(b,t,s\) and \((m-2)b\),
+and all edge counts. The only possible changes among \(L_H\) with
+\(|H|\le3\) are therefore
+\begin{equation}\label{threechanges}
+ (\Delta L_{P_4},\Delta L_{P_3+K_2},\Delta L_{3K_2})
+ =\left(\frac{8!}{840},-\frac{2\cdot8!}{1680},\frac{8!}{420}\right)k
+ =(48,-48,96)k.
+\end{equation}
+Indeed, \eqref{wedges} and subtraction from the triple total give
+multipliers \(1,-2,1\) on \(\Delta P\) before the divisions in
+\eqref{double}. Since all these \(L_H(X)\) vanish, \eqref{inclusion}
+gives the same three numbers for the only possibly nonzero coefficients
+of \(Z\) above degree \(24\). The coefficient omitting a perfect
+matching stays nonzero modulo four by Corollary~\ref{necessary}
+and Lemma~\ref{congruence}. This proves both degree formulas.
+\end{proof}
+
+\subsection{Sharpness at both powers of two}
+For \(X=X_{24}\) and \(Z=X_{25}\), we have \(k=-1\). The coefficient
+\(-48\) omitting \(P_4\) gives \(d_{32}(Z)=25\) even with \(J_Z=J_X\).
+
+Fixing \(R_X,F_X\) alone cannot guarantee degree \(24\) modulo \(16\).
+In \(X_{24}\) exchange the rigid type \code{dab0c18} for the rigid type
+\code{f169244}. Both have twelve edges, three triangles and \(54\)
+three-edge paths, so even the joint counts by edges and triangles
+and the signed path total agree. Their sorted degrees are
+\code{22223445} and \code{22233336}, so \(J_X\) changes.
+The new property is decreasing.
+Its ordinary coefficients for the nine omissions in the order of
+Section~\ref{five} are
+\[
+ (0,0,240,-192,-720,0,-288,24,576).
+\]
+Its real degree is \(26\). Modulo \(16\) the highest surviving terms
+are exactly the \(1\,680\) terms omitting \(P_3+K_2\), of degree \(25\).
+
+\subsection{Induced paths do not suffice}
+For a separate exchange, in \(X_{24}\) replace \code{f171118} by
+\code{79b1244}. Both
+rigid types have twelve edges, sorted degrees \code{22233345}, two
+triangles and \(19\) four-vertex sets inducing \(P_4\). Thus even the
+joint histogram of sorted degrees, triangles and induced paths is
+unchanged. The ordinary path counts are \(55\) and \(51\). The layer
+has positive sign, so \(\Delta P=-4\cdot8!\) and \(k=-4\).
+Equation~\eqref{threechanges} gives \(L_{P_4}=-192\) for the new
+property, of real degree \(25\). It too is decreasing. Thus the upper
+bound of one from Theorem~\ref{main} is sharp even with these finer data.
+
+The verifier checks rigidity, deletion closure and the coefficients for
+both exchanges. It counts induced paths by testing for internal degrees
+\(1,1,2,2\) on each of the \(70\) four-vertex sets.
+
+\clearpage
+\subsection{Exact distributions modulo sixteen and thirty-two}\label{bothmod}
+Here we fix only the nonrigid values of a decreasing property \(X\)
+with \(d(X)=24\). Each of the \(3\,696\) rigid types can independently
+be accepted or rejected. We impose no monotonicity or count condition
+on the resulting invariant Boolean function \(Z\).
+
+For a type \(g\) with \(m\) edges use \(b,t,s,p\) from
+Section~\ref{counts} and \(u=n_{P_3+K_2}(g)\) from \eqref{wedges}.
+Set
+\[
+ A=(\mathbb Z/2\mathbb Z)^4\times\mathbb Z/4\mathbb Z,\qquad
+ \rho(g)=(b,t,s,p,(-1)^m u)\in A .
+\]
+Use one representative of each rigid type to form
+\[
+ (B,T,S,P,U)=\sum_{[g]\ \mathrm{rigid}}(Z(g)-X(g))\rho(g).
+\]
+
+\begin{proposition}\label{moddist}
+For every such \(Z\),
+\[
+ d_{16}(Z)=24+(U\bmod 2),\qquad
+ d_{32}(Z)=
+ \begin{cases}
+ 26 & \text{if }B=1,\\
+ 24 & \text{if }(B,T,S,P,U)=0,\\
+ 25 & \text{otherwise}.
+ \end{cases}
+\]
+When \(U\) is odd, the highest terms modulo \(16\) are the \(1\,680\)
+terms omitting \(P_3+K_2\). Each has coefficient \(8\) modulo \(16\).
+The table counts all \(2^{3696}\) choices of \(Z\) in units of \(2^{3690}\).
+\begin{center}
+\normalfont
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \(d_{32}=24\) & \(d_{32}=25\) & \(d_{32}=26\) & \textup{Total}\\
+\midrule
+\(d_{16}=24\)&1&15&16&32\\
+\(d_{16}=25\)&0&16&16&32\\
+\midrule
+\textup{Total}&1&31&32&64\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+\begin{proof}
+By \eqref{double}, since each rigid type has \(8!\) labelings,
+\[
+ L_H(Z)-L_H(X)=|\Aut(H)|
+ \sum_{[g]\ \mathrm{rigid}}(Z(g)-X(g))(-1)^{|g|}n_H(g).
+\]
+For \(|H|\le3\) all \(L_H(X)\) vanish. By the automorphism orders in
+Section~\ref{rigid}, the only possibly nonzero residues are
+\[
+\begin{array}{c|rrrrr}
+ H&P_3&K_3&K_{1,3}&P_4&P_3+K_2\\ \hline
+ L_H(Z)\bmod32&16B&16T&16S&16P&24U
+\end{array}
+\]
+with entries read modulo \(32\). Only the last entry can survive
+modulo \(16\). At the first nonzero layer for each modulus,
+\eqref{inclusion} gives the same ordinary coefficients. The coefficient
+omitting a perfect matching survives modulo four by
+Corollary~\ref{necessary} and Lemma~\ref{congruence}. This proves the
+degree tests.
+
+Consider six distinct rigid types from the exchanges above. The five
+digits under each mask give the coordinates of \(\rho(g)\) in order.
+\begin{center}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\(g\)&\code{dab0c18}&\code{f169244}&\code{f171118}&\code{7719009}&\code{3719049}&\code{b719009}\\
+\(\rho(g)\)&\code{11100}&\code{01003}&\code{00111}&\code{00010}&\code{11012}&\code{00002}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Fix all other values of \(Z\). Reducing the last coordinate modulo two
+makes the first five columns a basis of \(\mathbb F_2^5\). Their binary
+choices therefore give each reduced vector once, up to a fixed
+translation. Adding the last column interchanges the two lifts of
+each reduced vector.
+Thus each element of \(A\) occurs once in the \(64\) choices. The degree
+tests give the table for each of the \(2^{3690}\) assignments outside
+these six types.
+\end{proof}
+
+\newsec{All properties with one specified set of data}\label{class}
+Let \(\classC\) consist of all decreasing properties with
+\(R_X=R_{X_{24}}\) and \(F_X=F_{X_{24}}\). The latter polynomial has
+coefficients \(\binom{28}{m}\) through size ten and zero from size
+eighteen on. Its remaining coefficients are
+\begin{center}
+\small
+\begin{tabular}{@{}crrrrrrr@{}}
+\toprule
+ \(m\)&11&12&13&14&15&16&17\\
+\midrule
+ \([z^m]F_X\)&19416180&20674927&16792384&11864520&6717536&2204048&253680\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+Thus \((M_0,\ldots,M_4)=(0,0,0,0,1\,641\,570)\). In particular \(F_X\)
+has a root of multiplicity four at \(-1\) even for \(X_{26}\).
+
+\begin{theorem}\label{distribution}
+The class \(\classC\) has exactly \(238\,277\,829\,980\) members, with
+the following distribution.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\(d(X)\)&24&25&26\\
+\midrule
+\textup{Number}&\(1\,724\,547\)&\(2\,311\,433\,824\)&\(235\,964\,671\,609\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \(406\,932\,166\,529\,286\,123\) unordered pairs with degree gap two
+realize exactly the distances \(80\,640k\) for \(1\le k\le21\).
+These are also all positive Hamming distances in \(\classC\).
+\end{theorem}
+
+\subsection{Two layers suffice}
+Propagate accepted nonrigid types downwards and rejected nonrigid types
+upwards in the one-edge inclusion order. All undecided types are rigid,
+so their common weight \(8!\) turns each remaining layer total into a quota
+of types to accept. The only layers still undecided are as follows.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Size&11&12&13&15&16&17\\
+\midrule
+Undecided types&31&56&6&2&9&2\\
+Quota&5&16&0&2&5&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two types of size \(17\) must both be accepted. Their deletions
+force exactly five of the nine undecided types at size \(16\), filling
+that quota. The quotas at sizes \(13,15\) leave no choice.
+
+Let \(C\) be the \(5\,035\) fixed accepted types and let \(P,Q\) be the
+remaining \(31,56\) types of sizes \(11,12\), respectively. The certificate
+checks that every single deletion from \(C\cup P\) lands in \(C\), and
+every single deletion from \(Q\) lands in \(C\cup P\). Write \(R(g)\)
+for the deletions of \(g\in Q\) that lie in \(P\). Hence the members of
+\(\classC\), viewed as sets of types, are exactly
+\begin{equation}\label{classdesc}
+ C\cup A\cup B,\qquad A\subseteq P,\quad |A|=5,\quad
+ B\subseteq\{g\in Q:R(g)\subseteq A\},\quad |B|=16 .
+\end{equation}
+Indeed, the conditions impose every required deletion and change only
+rigid types, with the prescribed quotas. They also make the representation
+unique. The numbers of types \(g\in Q\) with \(|R(g)|=0,1,\ldots,5\)
+are respectively \(21,10,8,12,3,2\).
+
+\smallskip\noindent
+The bound of two on the gap holds at \emph{every} fixed \(F_X\),
+even if \(R_X\) varies. The distribution and distances above concern
+only the specified \(\classC\). We do not maximize its size over
+possible data.
+
+\newsec{Counting by degree and realizing the distances}\label{calculation}
+For a set \(S\) of types let \(v(S)=\sum_{g\in S}(b,t,s,p)(g)\), and
+write \(b(S)\) for its first coordinate. For \(X_{24}\) the two selected
+sets \(A_0,B_0\) in \eqref{classdesc} give
+\[
+ v(A_0)=(109,11,48,176),\qquad v(B_0)=(448,45,270,843).
+\]
+Since sizes \(11,12\) have opposite signs and all moving types have
+weight \(8!\), the tests for \(X=C\cup A\cup B\) are
+\begin{align}
+ d(X)\le25 &\iff b(B)-b(A)=339,\label{d25}\\
+ d(X)=24 &\iff b(A)=109\ \text{ and }\
+             v(B)-v(A)=(339,34,222,667).\label{d24}
+\end{align}
+Indeed, the two-edge counts sum to \(\binom m2\) on size \(m\), giving
+\eqref{d25} by \eqref{double}. For \eqref{d24}, vanishing through size
+three also fixes the signed totals of \(t,s,p\). Weighting each triple
+by its number of adjacent pairs gives
+\[
+ 10\bigl(b(B)-448\bigr)=9\bigl(b(A)-109\bigr).
+\]
+Together with \eqref{d25} this fixes \(b(A),b(B)\) separately.
+Conversely these equalities and \eqref{wedges} recover the two remaining
+three-edge counts in the signed sums. This proves both tests.
+
+\subsection{Counting the choices}
+Put \(Q_0=\{g:R(g)=\varnothing\}\subseteq Q\), of size \(21\).
+For each \(A\), let \(Q_A\) consist of the additional eligible types,
+those with \(\varnothing\ne R(g)\subseteq A\). Among the
+\(\binom{31}{5}=169\,911\) choices, the numbers \(c_j\) with \(|Q_A|=j\)
+are, for \(j=0,\ldots,11\),
+\[
+ (53796,32868,22663,34176,13302,6896,4676,967,448,111,5,3).
+\]
+Thus \(|\classC|=\sum_j c_j\binom{21+j}{16}\).
+For \(Q_0\), tabulate the number of subsets by cardinality and \(v\),
+and separately by cardinality and \(b\). Start with the empty subset.
+On processing a type \(g\), each count for \((k,u)\) contributes
+once to \((k,u)\) and once to \((k+1,u+v(\{g\}))\) in the new table.
+
+Each eligible \(B\) splits uniquely into \(S=B\cap Q_A\) and
+\(B\setminus S\subseteq Q_0\). For each \(A\) and \(S\subseteq Q_A\),
+look up subsets of \(Q_0\) of size \(16-|S|\). For \eqref{d25} require
+first coordinate \(339+b(A)-b(S)\). For \eqref{d24} require \(b(A)=109\)
+and the full vector
+\[
+ (339,34,222,667)+v(A)-v(S).
+\]
+These \(\sum_j2^j c_j=1\,522\,920\) choices give \(2\,313\,158\,371\)
+members of degree at most \(25\), including \(1\,724\,547\) of degree
+\(24\). Subtraction gives the distribution in Theorem~\ref{distribution}.
+The gap-two pair count is the product of the two extreme entries.
+
+\subsection{A path through the class}
+By \eqref{classdesc}, two members differ on at most \(2(5+16)=42\)
+types and always on an even number. Section~\ref{data} lists \(21\)
+swaps on \(42\) distinct types. Add all left entries to \(C\) for a
+degree-\(24\) start. After each swap \eqref{classdesc} still holds and
+the left side of the equality in \eqref{d25} exceeds \(339\), successively by
+\[
+ 5,9,12,14,15,16,17,16,15,16,17,18,19,18,19,19,19,18,17,15,10 .
+\]
+Thus each new member has degree \(26\), and step \(k\) has distance
+\(2k\cdot8!\) from the start. This proves the distance assertion.
+
+\newsec{The finite certificate}\label{data}
+The lists below and Sections~\ref{five}--\ref{calculation} specify all
+inputs and calculations. The accompanying \code{verify.py} uses only
+the Python standard library. Run \code{python -I -B verify.py} with
+Python 3.10 or later. Neither a graph atlas nor a search solver is needed.
+
+\subsection{How to check the numbers}
+Starting from the empty type, add each absent edge to a representative
+of each type in turn. This finds every type and every cover, since a
+one-edge deletion can be relabeled to the chosen representative.
+To identify types, color vertices by degree and refine by the current
+color and multiset of neighbor colors until the partition stabilizes.
+Order colors lexicographically and maximize the mask over all within-cell
+orders. Isomorphisms preserve the refinement. The orders attaining
+the maximum form a coset of the automorphism group, giving its order.
+
+This gives \(12\,346\) types, \(3\,696\) rigid types and \(125\,066\)
+distinct covers. Check \(\sum_{|g|=m}w(g)=\binom{28}{m}\) over types.
+If \(c(f,g)\) additions from \(f\) yield \(g\), double counting gives
+\(d(g,f)=w(f)c(f,g)/w(g)\) deletions back to \(f\). At equal size,
+\(n_H(g)\) is the type indicator, and for \(|g|>|H|\),
+\[
+ n_H(g)=\frac{\sum_f d(g,f)n_H(f)}{|g|-|H|}.
+\]
+Each copy survives the deletion of any of the \(|g|-|H|\) edges outside it.
+Use \eqref{double} for \(L_H\). To check \(a_{E\setminus H}\) directly
+replace \(n_H(g)\) there by \((-1)^{|H|}n_H(\bar g)\).
+The closure below has \(5\,056\) types. For the swap path one may
+check every intermediate table by the same procedure.
+
+\subsection{The 171 maximal types of \texorpdfstring{\(X_{24}\)}{X24}}
+\begingroup\centering\small\ttfamily
+\begin{tabular}{@{}l@{}}
+b168211 78488c4 b164411 f046421 b622421 ba22411 a9610d0 d268821 ee07005\\
+b719009 7968085 f1a4809 f922211 ec2310c f12830c e155250 b730211 f822314\\
+6963250 d714811 b70c841 ec93041 f264421 cde1003 ee61003 f206330 e555041\\
+fc22105 d999041 ae22198 fe02103 d264c30 eda1003 ae69041 7d110c4 df80083\\
+b659424 ee3110c 7959250 f299228 78d5460 f560886 f8e0886 dd18544 f63090c\\
+dd99005 fab0109 f748803 f2b0628 fab0409 f171118 ff20103 f6068a4 ea70518\\
+fcd1003 dc930c4 f8c28c2 d5590c4 9e99424 f8b110c 7b0e841 deb0421 6e71844\\
+baa8c48 b730c48 7671824 baa9818 d558c44 d718c0c f523128 f730809 fb19011\\
+b730a50 f330a18 fb30211 9f19414 e8f1148 dab0c18 f0d4c48 7e31124 d758421\\
+fd23005 7af1021 beb1011 f9a8841 f268928 fb25011 f8f0211 fe23005 aea9848\\
+d730a30 dfa1003 2de10c3 7b30a50 7f31041 fb19041 7f30841 b731818 fb30411\\
+ff82203 ff91003 df98841 7f31814 fb06518 fcb0944 d779041 fb31860 d26ba70\\
+fea9860 dfa9830 faf1860 fe6a9a0 d7dd881 ff78181 9ff9c10 fb79640 ffa98c0\\
+ffa32c0 7ff18c0 fef18c0 ffb18c0 fff10a0 7fb9860 dfb9c20 dfb9c40 7ff1860\\
+eef7c01 fb787c0 dff8cc0 ffb3a10 d77be40 ffb8381 ff974c0 ffb9a10 fbed8c0\\
+ffe4cc0 ffb83c0 effd240 ffb7440 fff9840 fff90c0 fbfc640 fff82c0 ffb7420\\
+ff7a640 ffb9340 fffc840 fffc084 fffd040 9fb9c70 fff8380 dfbbe00 fffd100\\
+fffc180 ffafa20 ffb7604 fff9284 fff3620 ffb9388 ffb7c01 fbfd604 fff9a02\\
+fff9888 fff9302 cffde40 ff9f340 fbfdc08 fffd804 fff9c02 fbfde00 fffdc00
+\end{tabular}\par\endgroup
+
+\subsection{The swaps in order}
+Read down each column group. The entries are step, removed mask and
+inserted mask. Use the fixed set \(C\) from Section~\ref{class}.
+\begin{center}
+\small\ttfamily
+\begin{tabular}{@{}rll@{\qquad}rll@{\qquad}rll@{}}
+1&f6068a4&f325428&8&fa8d021&f63090c&15&9e99424&d5b1128\\
+2&b659424&f725021&9&eea5021&fab0109&16&f171118&f53110c\\
+3&fa0a624&d9a3250&10&f51108c&f522109&17&f0f1128&f8b110c\\
+4&d959414&f299228&11&f14c841&f507005&18&e8f1148&dd18544\\
+5&ee3110c&fab0409&12&d714811&d522330&19&79b1148&de91086\\
+6&ee23224&dab0c18&13&7b15011&e563009&20&fa95011&fe0a805\\
+7&fa24914&beb1011&14&ae23214&f30c809&21&fb25011&f560886
+\end{tabular}
+\end{center}
+
+\newsec{Relation to earlier work}\label{prior}
+Rivest and Vuillemin used the four-vertex orbit calculation
+\cite[Fig.~11]{RV74}, restrictions along a chain of unions of cliques
+\cite[pp.~218, 223--224]{RVA}, and the relation between the
+weight enumerator and Boolean inversion \cite[pp.~380--381]{RVT}.
+Kleitman and Kwiatkowski \cite[Theorem~3 and pp.~92--93]{KK} obtained
+a parity argument for a subcase at powers of two. In our convention,
+if \(X\) rejects \(2K_4\), their argument applied to \(1-X\) gives an odd
+coefficient on a restriction with at least \(24\) free edges.
+
+D\"oring, Marx and Wellnitz describe independent block actions and
+their fixed graphs \cite[Lemma~6.9]{DMW}. Their Theorem~7.18 together
+with the proof of Lemma~4.8 in \cite{DMW} gives, at eight vertices, an
+odd coefficient on a graph containing \(K_{4,4}\). See also Curticapean
+and Neuen \cite[Lemma~4.11]{CN}.
+The rotation in Proposition~\ref{prop:four} lets us count modulo four
+in the original edge variables, retaining all six sets of cross edges.
+For \(X_{24}\) the coefficient omitting a perfect matching is even.
+
+Wu and Peng use four blocks in a query lower bound \cite{WP4}.
+Query depth is a different parameter. The prime-power theorem of
+Kahn, Saks and Sturtevant \cite[Theorem~1]{KSS} already gives worst-case
+depth \(28\) for every nonconstant decreasing property here.
+
+Wu and Peng \cite[Barrier D3]{WP} observe that a rigid graph is absent
+from the fixed inputs of every nontrivial permutation group. An earlier
+paper \cite{old} exhibits degrees \(25,26\) at equal \(F_X,R_X\),
+establishes the minimum positive distance and proves that eight is the
+least order admitting different degrees at those data. The enumerator used in that construction has \(M_3=-2\,704\,156\),
+so it cannot support degree \(24\). We use a different enumerator to
+attain the minimum and the gap of two.
+
+\begingroup\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{.28em}
+\bibitem{CN}
+R.~Curticapean and D.~Neuen.
+\href{https://arxiv.org/pdf/2407.07051v3}{Counting small induced subgraphs:
+hardness via Fourier analysis}. arXiv:2407.07051v3 (2025).
+\bibitem{DMW}
+S.~D\"oring, D.~Marx and P.~Wellnitz.
+\href{https://arxiv.org/pdf/2311.08988v1}{Counting small induced subgraphs
+with edge-monotone properties}. arXiv:2311.08988v1 (2023).
+\bibitem{GB}
+L.~M. Gunderson and G.~Bravo-Hermsdorff.
+\href{https://arxiv.org/pdf/2002.03959v4}{Introducing graph cumulants:
+what is the variance of your social network?} arXiv:2002.03959v4 (2020).
+\bibitem{old}
+\href{https://github.com/zheng-2526/graph-query-bounds/blob/e0fdfdf604c855ba483744e50b593a53abd7f007/rigid-pairs/rigid-pairs.tex}{Fixed graphs and edge counts do not determine polynomial degree}.
+Companion preprint, revision \code{e0fdfdf6} (2026).
+\bibitem{Ten}
+\href{https://github.com/zheng-2526/graph-query-bounds/blob/fcac5f9cf119ccb1b41575ade4844a986e53d1ef/ten-vertex-witnesses/forced-graphs.tex}{Forced graphs and Hamming distance in ten-vertex evasiveness}.
+Companion preprint, revision \code{fcac5f9c} (2026).
+\bibitem{KSS}
+J.~Kahn, M.~Saks and D.~Sturtevant.
+\href{https://doi.org/10.1007/BF02579140}{A topological approach to
+evasiveness}. \emph{Combinatorica} \textbf{4} (1984), 297--306.
+\bibitem{KK}
+D.~J. Kleitman and D.~J. Kwiatkowski.
+\href{https://doi.org/10.1016/0095-8956(80)90057-X}{Further results on the
+Aanderaa--Rosenberg conjecture}. \emph{J. Combin. Theory Ser. B}
+\textbf{28} (1980), 85--95.
+\bibitem{RV74}
+R.~L. Rivest and J.~Vuillemin.
+\href{https://www2.eecs.berkeley.edu/Pubs/TechRpts/1974/Archive/ERL-m-472.pdf}{On the number of argument evaluations required to compute Boolean functions}.
+Berkeley Memorandum ERL-M472 (1974).
+\bibitem{RVA}
+R.~L. Rivest and J.~Vuillemin.
+\href{https://www.numdam.org/item/AST_1976__38-39__213_0.pdf}{On the time
+required to recognize properties of graphs from their adjacency matrices}.
+\emph{Ast\'erisque} \textbf{38--39} (1976), 213--227.
+\bibitem{RVT}
+R.~L. Rivest and J.~Vuillemin.
+\href{https://doi.org/10.1016/0304-3975(76)90053-0}{On recognizing graph
+properties from adjacency matrices}. \emph{Theoret. Comput. Sci.}
+\textbf{3} (1976), 371--384.
+\bibitem{WP}
+P.~Wu and Q.~Peng.
+\href{https://github.com/zxcipo753/akr-evasiveness-n10-homological-barriers/blob/41e234febf2b59da2c8ba248b01697156b927543/paper/main.tex}{Seven-connectivity,
+triple-three-cycle mapping cones, depth-two acyclicity squares, and
+homological barriers for monotone graph evasiveness on ten vertices}.
+Technical note, revision \code{41e234fe} (2026).
+\bibitem{WP4}
+P.~Wu and Q.~Peng.
+\href{https://github.com/zxcipo753/deterministic-graph-evasiveness-three-eighths-lower-bound/blob/7a02c3cc01c4a5f31870cd29df6c55c5ae6228ca/main.tex}{A three-eighths lower bound for monotone graph properties}.
+Preprint, revision \code{7a02c3cc} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
