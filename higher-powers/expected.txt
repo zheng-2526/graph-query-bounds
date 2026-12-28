@@ -1,0 +1,30 @@
+Types on 1 to 8 vertices [1, 2, 4, 11, 34, 156, 1044, 12346]
+Rigid types 3696
+d64 weights out of 8192 [1, 1023, 3072, 4096]
+Modulus 64 distinct subset sums 8192
+Doubles expressed on earlier columns 0000 0001 0000 0005 0001 0013 0005 0048 005a 011c 00f3 00f6 005a
+Modulus 128 distinct subset sums 65536
+Doubles expressed on earlier columns 0000 0000 0003 0005 0006 0018 0027 001d 00b7 010c 0128 00b7 098e 10f0 161c 4680
+X24 types / rigid / (N,J,B) 5056 1306 (654, 344, 404)
+X24 labelled / matching coefficient 102744608 -438
+X24 signed rigid sum (-371, -68, -37, -10, -179, -26, -676, -162)
+X24 quotient shift (2, 0, 0)
+Exchange weights (1,b,s,t,p) in units of 20160 [(2, 44, 20, 4, 72), (2, 44, 20, 6, 68), (4, 86, 36, 8, 139)]
+I,II,III (0, 0, 0) matching -438 N,J,B (654, 344, 404) sigma,tau (-1, -1)
+I,II,III (1, 0, 0) matching -54 N,J,B (653, 343, 404) sigma,tau (0, 0)
+I,II,III (0, 1, 0) matching -630 N,J,B (653, 343, 404) sigma,tau (0, 0)
+I,II,III (1, 1, 0) matching -246 N,J,B (652, 342, 404) sigma,tau (1, 1)
+I,II,III (0, 0, 1) matching -246 N,J,B (654, 344, 405) sigma,tau (-1, 0)
+I,II,III (1, 0, 1) matching 138 N,J,B (653, 343, 405) sigma,tau (0, 0)
+I,II,III (0, 1, 1) matching -438 N,J,B (653, 343, 405) sigma,tau (0, 0)
+I,II,III (1, 1, 1) matching -54 N,J,B (652, 342, 405) sigma,tau (1, 0)
+All eight bases: signed counts and ordinary coefficients above 24 vanish
+Common labelled counts from 11 through 17 [19416180, 20674927, 16792384, 11864520, 6717536, 2204048, 253680]
+Five distinct laws at the same labelled edge histogram
+Odd types by j and wedge parity [[135, 223], [135, 223], [223, 343], [223, 343]]
+Nontrivial frequencies with moment 2^-924 [(1, 0, 0), (1, 0, 1), (1, 2, 0), (1, 2, 1), (3, 0, 0), (3, 0, 1), (3, 2, 0), (3, 2, 1)]
+Quotient counts relative to 2^3691: 2 high, 2 low, 28 equal
+Total variation from uniformity: 2^-925
+Checked all 32 shifts and four d128 thresholds
+X24 d128 CDF: 2^-21(1-2^-921), 2^-6(1-2^-923), 1/4, 1
+PASS

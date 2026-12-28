@@ -79,3 +79,11 @@ For a graph property on ten vertices invariant under relabeling and closed under
 For each prime and each of three classes of weights, the paper also determines the minimum valuation of the difference between a weighted graph sum and its restriction to graphs fixed by independent block actions. Invariant weights, decreasing graph properties with empty block interiors and edge thresholds can give three different answers on the same twelve vertices.
 
 [Results and reproduction instructions](block-cancellation/README.md) · [LaTeX source](block-cancellation/block-cancellation.tex) · [Finite checks](block-cancellation/verify.py)
+
+## Modular degree on eight vertices
+
+[Modular degree on eight vertices](higher-powers/higher.pdf) counts invariant Boolean completions of the nonrigid values of a decreasing graph property of real degree 24. The completions need not be monotone. Modulo 64, degrees 24 through 27 occur in the ratio **1 to 1,023 to 3,072 to 4,096** for every such base.
+
+Modulo 128 there are **exactly five degree distributions** as the base varies. All five occur even among bases with identical counts of accepted labeled graphs at every edge count. Each base fixes its own nonrigid values. The underlying residue vector first departs from uniformity at 128, with maximum relative deviation $2^{-921}$.
+
+[Results and reproduction instructions](higher-powers/README.md) · [LaTeX source](higher-powers/higher.tex) · [Offline verifier](higher-powers/verify.py)

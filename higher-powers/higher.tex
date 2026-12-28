@@ -1,0 +1,461 @@
+% Build three times with pdflatex -no-shell-escape -halt-on-error higher.tex
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\input glyphtounicode
+\pdfgentounicode=1
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{mapsto}{007C}
+\pdfglyphtounicode{vextendsingle}{23D0}
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\usepackage[width=160mm,top=25mm,bottom=24mm,headheight=14pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,titlesec,fancyhdr}
+\definecolor{ink}{HTML}{1A354F}
+\definecolor{accent}{HTML}{00685F}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdfdisplaydoctitle=true,pdfauthor={},pdfcreator={},pdfproducer={},
+ pdftitle={Modular degree on eight vertices},
+ pdfsubject={Distributions of invariant Boolean completions modulo 64 and 128}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Modular degree on eight vertices}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.65em}{}
+\titlespacing*{\section}{0pt}{1.15em}{0.5em}
+\newcommand{\subhead}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\repo}{https://github.com/zheng-2526/graph-query-bounds/tree/94666e99ba19050402508ee5eb700c88ea9739e5/eight-vertices}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.18em}
+\setlength{\abovedisplayskip}{0.55em}
+\setlength{\belowdisplayskip}{0.55em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Modular degree on eight vertices\par}
+\vspace{0.35em}
+{\large Distributions of invariant Boolean completions modulo 64 and 128\par}
+\end{center}
+\begin{abstract}
+Fix the values of a decreasing graph property of real degree \(24\)
+on the nonrigid graphs. Among its \(2^{3696}\) invariant Boolean
+completions, the degrees \(24,25,26,27\) modulo \(64\) occur in the ratio
+\(1:1023:3072:4096\). The underlying vector of residues is uniform
+through modulus \(64\). At modulus \(128\), its largest relative deviation
+from uniformity is exactly \(2^{-921}\). We compute the degree law for
+every such choice of fixed values using a quotient of order \(32\).
+Exactly five degree laws occur modulo \(128\). All five occur even
+when the bases have the same labeled counts at each edge count.
+\end{abstract}
+
+\section{Two degree distributions}
+Let \(E\) be the set of \(28\) edges of the complete graph on \(0,\ldots,7\).
+A graph is a subset of \(E\). For a Boolean function \(F\) invariant under
+vertex permutations, write \(d(F)\) for the real degree of its unique
+multilinear polynomial in the edge indicators. Its coefficients are
+integers. Let \(d_q(F)\) be the largest degree with a coefficient
+nonzero modulo \(q\).
+
+A \emph{type} is an isomorphism class. It is \emph{rigid} if the
+automorphism group is trivial. Fix any decreasing invariant Boolean
+function \(X\) with \(d(X)=24\).
+Decreasing means that deleting edges preserves acceptance.
+On nonrigid types set \(Z=X\). On each of the \(3696\) rigid types
+choose \(Z\) by an independent fair coin. We impose no monotonicity
+or count conditions on \(Z\).
+
+For a type \(g\) let \(m\) be its edge count and \(b\) its number of
+unordered pairs of incident edges. Among the rigid types accepted by
+\(X\) with \(m\) odd, let \(N\) count all types, \(J\) those with
+\(m\equiv3\pmod4\), and \(B\) those with \(b\) odd. With \(\ind\) denoting an indicator, put
+\[
+ \sigma=\cos(\pi N/2),\qquad
+ \tau=\sigma\,\ind_{\{J\ \mathrm{even},\,B\ \mathrm{even}\}}.
+\]
+\subhead{Theorem.}
+Both degrees lie in \(\{24,25,26,27\}\). Their laws are given by
+the following point probabilities and cumulative probabilities.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\(h\)&\(24\)&\(25\)&\(26\)&\(27\)\\
+\midrule
+\(8192\,\Prob(d_{64}(Z)=h)\)&1&1023&3072&4096\\
+\(\Prob(d_{128}(Z)\le h)\)&\(2^{-21}(1+\tau\,2^{-921})\)&
+\(2^{-6}(1+\sigma\,2^{-923})\)&\(1/4\)&\(1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Multiplication by \(2^{3696}\) turns each probability into an exact
+count. For \(X_{24}\) of \cite[Section~4]{eight} the verifier finds
+\((N,J,B)=(654,344,404)\). Both corrections are negative. In particular
+the number of completions with \(d_{128}=24\) is \(2^{3675}-2^{2754}\).
+
+\subhead{Where uniformity fails.}
+Section~2 reduces degree tests to a vector of signed subgraph counts.
+Uniformity of this vector modulo \(64\) implies uniformity at smaller
+powers of two by projection. This recovers the ratios \(1:1\) and
+\(1:31:32\) for degrees starting at \(24\) modulo \(16\) and \(32\)
+respectively \cite[Section~6.3]{eight}. Modulo \(128\), the vector
+is nonuniform for every base \(X\). Whether a particular degree
+threshold detects the deviation depends on the translation in
+\eqref{law}. An odd \(N\) makes both corrections zero.
+
+\subhead{Five possible laws.}
+Exactly five distributions of \(d_{128}\) occur as \(X\) varies.
+Section~5 realizes all five by changing only the eleven-edge layer
+of \(X_{24}\), keeping the labeled count in that layer fixed.
+The nonrigid values vary between these bases.
+
+\clearpage
+\section{Which residues determine the degree?}
+We recall the count argument of \cite[Sections~2, 3 and 5]{eight}.
+For a labeled edge set \(H\) put
+\(L_H(F)=\sum_{G\supseteq H}(-1)^{|G|}F(G)\).
+Boolean inversion followed by inclusion and exclusion gives
+\[
+ a_S(F)=\sum_{G\subseteq S}(-1)^{|S|-|G|}F(G),\qquad
+ a_{E\setminus H}(F)=\sum_{I\subseteq H}(-1)^{|H|-|I|}L_I(F).
+\]
+Here \(a_S\) is the coefficient on the monomial indexed by \(S\).
+On the first nonzero layer of \(L\) by increasing \(|H|\),
+\(a_{E\setminus H}=L_H\), over the integers or modulo \(q\).
+In particular \(L_H(X)=0\) for \(|H|\le3\).
+
+Let \(n_H(g)\) count subsets of the edges of \(g\) isomorphic to \(H\).
+Extra edges are allowed. Automorphisms always include permutations
+of isolated vertices. Every rigid type has \(8!\) labelings, and \(H\)
+has \(8!/|\Aut(H)|\). Counting pairs of a labeling and a copy gives
+\begin{equation}\label{count}
+ L_H(Z)-L_H(X)=|\Aut(H)|\sum_{g\ \mathrm{rigid}}
+ (-1)^m\bigl(Z(g)-X(g)\bigr)n_H(g).
+\end{equation}
+\subhead{The lower endpoint.}
+For a perfect matching \(M\), put \(D=E\setminus M\). As in
+\cite[Section~2]{eight}, fix the matching edges to \(A=M\) if \(X(M)=1\)
+and to \(A=\varnothing\) otherwise. Then \(X(A)=1\) and \(X(A\cup D)=0\),
+since \(D\) contains a perfect matching. By \(d(X)=24\), the coefficient
+of the full monomial on \(D\) after this restriction is \(a_D(X)\).
+It equals the alternating sum of \(X(A\cup G)\) over \(G\subseteq D\).
+
+Flip each matched pair independently and rotate the four pairs
+cyclically. Orbits have power-of-two size. In a two-element orbit
+moved by a flip, all four conjugate flips would swap its two graphs.
+Every edge misses some pair, so the graphs would agree on every edge.
+Thus modulo four we need only the graphs fixed by all flips. They are
+blow-ups of four-vertex graphs, with four edges per selected edge and
+positive sign. Their induced acceptance rule is decreasing and
+nonconstant. Only \(\varnothing,K_2,2K_2,C_4,K_4-e,K_4\) have
+labeling counts nonzero modulo four. They form a chain with counts \(1,6,3,3,6,1\).
+Every nonempty proper prefix has nonzero sum modulo four.
+Hence \(4\nmid a_D(X)\), and likewise \(4\nmid a_D(Z)\) by
+\eqref{count} and inversion since \(4\mid|\Aut(I)|\) for \(I\subseteq M\).
+
+\subhead{Coordinates.}
+Write \(c=\binom m2\), \(r=\binom m3\), and let \(s,t,p,u\) count
+three-edge subsets forming a star, triangle, four-vertex path, or
+a two-edge path disjoint from one edge, respectively. Here \(P_j\)
+denotes the path on \(j\) vertices. For the nine relevant types we have
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\(H\)&\(\varnothing\)&\(K_2\)&\(P_3\)&\(2K_2\)&\(K_{1,3}\)&\(K_3\)&\(P_4\)&\(P_3+K_2\)&\(3K_2\)\\
+\midrule
+\(n_H\)&1&\(m\)&\(b\)&\(c-b\)&\(s\)&\(t\)&\(p\)&\(u\)&\(r-s-t-p-u\)\\
+\(|\Aut(H)|\)&40320&1440&240&192&144&720&48&24&96\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The empty set contributes zero modulo both \(64\) and \(128\).
+For \(q=2^k\) a multiplier divisible by exactly \(2^v\) requires
+the sum only modulo \(2^{\max(k-v,0)}\). Thus \(b\) is known precisely
+enough to replace \(c-b\) by \(c\) in the vanishing tests. Likewise
+the other triple counts allow us to use \(r\) for the last column.
+
+Define \(v_q(g)=(-1)^m(u,b,s,t,p,m,r,c)\) in the product \(A_q\)
+of cyclic groups with the indicated coordinate moduli.
+\[
+\begin{array}{c|rrrrrrrr|c}
+ &u&b&s&t&p&m&r&c&|A_q|\\ \hline
+64&8&4&4&4&4&2&2&1&2^{13}\\
+128&16&8&8&8&8&4&4&2&2^{21}
+\end{array}
+\]
+Put \(S_q(F)=\sum_{g\ \mathrm{rigid}}F(g)v_q(g)\)
+and \(D_q=S_q(Z)-S_q(X)\). In \(D_q\), the event \(d_q\le26\)
+requires precisely \(m=0\). For \(d_q\le25\) the test is \(m=b=c=0\).
+For \(d_q\le24\) it is \(D_q=0\). Always \(d_q\le27\).
+By \eqref{count}, two eligible bases with the same nonrigid values
+have the same \(S_q(X)\).
+
+
+
+\clearpage
+\section{Explicit columns for two uniform distributions}
+Write \(C_d=\mathbb Z/d\mathbb Z\) for a cyclic group in what follows.
+Use the surjection
+\[
+ \varphi:A_{128}\longrightarrow Q=C_4\times C_4\times C_2,
+ \qquad \varphi(u,b,s,t,p,m,r,c)=(m+2c,r,u+s+t),
+\]
+with each entry read in its target group. Write \(K=\ker\varphi\), of
+order \(2^{16}\). The following lists give \(13\) rigid types for
+\(A_{64}\) and \(16\) even-edge rigid types for \(K\).
+They are distinct within each list. A mask uses the bits of the edges
+in lexicographic order from \(01\) at the low end to \(67\) at the high
+end. The eight digits in \(v_q\) are separate hexadecimal coordinates
+in the order of Section~2. The hexadecimal integer \(d\) encodes a sum
+of earlier columns equal to twice the current column. Its low bit
+selects column \(1\) in the same list.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{}r@{\hspace{1.4em}}lll@{\hspace{2em}}lll@{}}
+\toprule
+&\multicolumn{3}{c}{\(A_{64}\)}&\multicolumn{3}{c}{\(K\subset A_{128}\)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\(j\)&Mask&\(v_{64}\)&\(d\)&Mask&\(v_{128}\)&\(d\)\\
+\midrule
+1&\code{00d7773}&\code{40220000}&\code{0000}&\code{006af3f}&\code{04000201}&\code{0000}\\
+2&\code{00d75eb}&\code{22330000}&\code{0001}&\code{0cab9ec}&\code{84440201}&\code{0000}\\
+3&\code{0016755}&\code{00222000}&\code{0000}&\code{00d7773}&\code{40660201}&\code{0003}\\
+4&\code{004abbb}&\code{62223000}&\code{0005}&\code{00d75eb}&\code{a2370201}&\code{0005}\\
+5&\code{000aa4d}&\code{60110000}&\code{0001}&\code{00f5d3e}&\code{66154201}&\code{0006}\\
+6&\code{00489bb}&\code{63332000}&\code{0013}&\code{0016755}&\code{04226201}&\code{0018}\\
+7&\code{0006d1f}&\code{60003000}&\code{0005}&\code{004abbb}&\code{62267000}&\code{0027}\\
+8&\code{0006539}&\code{61113000}&\code{0048}&\code{004f9bf}&\code{a6516201}&\code{001d}\\
+9&\code{00065af}&\code{62311000}&\code{005a}&\code{000aa4d}&\code{e4514000}&\code{00b7}\\
+10&\code{00026ae}&\code{52211000}&\code{011c}&\code{00489bb}&\code{67736201}&\code{010c}\\
+11&\code{00026af}&\code{73112100}&\code{00f3}&\code{004a8dd}&\code{c5511201}&\code{0128}\\
+12&\code{0004527}&\code{11331110}&\code{00f6}&\code{004abf3}&\code{e0154000}&\code{00b7}\\
+13&\code{000652f}&\code{60313100}&\code{005a}&\code{0006d1f}&\code{60047201}&\code{098e}\\
+14&&&&\code{0006539}&\code{e5517000}&\code{10f0}\\
+15&&&&\code{00065af}&\code{e2355201}&\code{161c}\\
+16&&&&\code{00026ae}&\code{d6611000}&\code{4680}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+For example, the third column on the right doubles to the sum
+of the first two. Every right-hand column maps to zero under \(\varphi\).
+The following rank checks show that both lists generate their groups.
+
+For \(A_{64}\), omit the trivial coordinate and reduce modulo two.
+The columns numbered \(2,4,6,10,11,12,13\) are independent. For \(K\)
+use the coordinates
+\[
+ ((u+s+t)/2,\ b,\ s,\ u,\ p,\ c)
+ \ \in\ C_4\times C_8\times C_8\times C_{16}\times C_8\times C_2.
+\]
+The half-sum is well defined modulo four. We recover \(t\) modulo eight
+by doubling the first coordinate and subtracting \(u+s\), while \(m=-2c\) and \(r=0\).
+Now columns \(1,4,7,10,14,16\) are independent modulo two. In either
+group \(G\) the generated subgroup \(L\) satisfies \(G=L+2G\), hence
+\(G=L\) by iteration.
+
+The doubling relations express every group element as a binary sum.
+Start with nonnegative multiplicities and replace pairs in descending
+column order. The number of binary sums equals the group order, so
+each element occurs exactly once. This is the usual index-two subgroup
+argument, as in \cite[Corollary~3.1]{mix}. Fixing all remaining coins
+therefore makes \(S_{64}(Z)\) uniform on \(A_{64}\) and \(S_{128}(Z)\)
+uniform on a coset of \(K\), using the respective lists.
+For \(64\) the cumulative probabilities at \(24,25,26\) are
+\(2^{-13},2^{-3},2^{-1}\) by the coordinate tests, proving the first law.
+\clearpage
+\section{The eight surviving frequencies}
+The identity \((m-2)b=3(s+t)+2p+u\) counts a pair of incident edges
+and a third edge. Hence \(u+s+t\equiv mb\pmod2\). Also \(m+2c=m^2\)
+and \(r\equiv0\pmod4\) for even \(m\), while \(r\equiv(m-1)/2\pmod4\)
+for odd \(m\), by the binomial formula. Thus even-edge types map to zero.
+For odd \(m\) put \(j=(m-1)/2\bmod4\) and \(h=b\bmod2\).
+The signed column maps to \((-1,-j,h)\). The counts of odd-edge rigid
+types are
+\[
+ \begin{array}{c|rrrr}
+ j&0&1&2&3\\ \hline
+ h=0&135&135&223&223\\
+ h=1&223&223&343&343
+ \end{array}
+\]
+For \(W=\varphi S_{128}(Z)\) use the characters
+\(\chi(x,y,z)=i^{\alpha x+\beta y+2\gamma z}\) indexed by
+\((\alpha,\beta,\gamma)\in Q\). Independence gives the standard
+subset-sum product \cite[Section~3.1]{subsets}
+\[
+ \EE\chi(W)=\prod_{g\ \mathrm{rigid}}
+ \frac{1+\chi(\varphi v_{128}(g))}{2}.
+\]
+A factor vanishes if \(\alpha+\beta j+2\gamma h\equiv2\pmod4\).
+Every pair \((j,h)\) occurs. Odd \(\beta\) always gives a zero.
+For even \(\beta\) and even \(\alpha\), only the trivial character
+escapes. Thus the eight surviving nontrivial characters have odd
+\(\alpha\) and even \(\beta\).
+
+Each of the \(1848\) odd-edge factors then equals \((1\pm i)/2\).
+The sign depends only on \(j\bmod2\) and \(h\). For each parity of
+\(j\) the counts are \(358,566\). A nonzero \(\beta\) balances the signs
+exactly. For \(\beta=0\) their count difference is \(\pm1848\) or
+\(\pm416\), divisible by eight. Hence the phase is always zero modulo
+\(2\pi\), and all eight moments equal \(2^{-924}\).
+
+\subhead{The translated law.}
+For \(a\in A_{128}\) let \((x,y,z)=\varphi(a+S_{128}(X))\).
+Summing the eight conjugate character values in Fourier inversion
+and dividing by \(|K|\) gives
+\begin{equation}\label{law}
+ \Prob(D_{128}=a)=2^{-21}
+ \left[1+2^{-921}\cos(\pi x/2)\,\ind_{\{y\ \mathrm{even},\ z=0\}}\right].
+\end{equation}
+Two quotient values have the positive correction and two the negative
+one. The other \(28\) give the uniform mass. In particular the total
+variation distance from uniformity is \(2^{-925}\).
+
+We have \(\varphi S_{128}(X)=(-N,-\sum j,B)\), where the sum over the
+\(N\) types of Section~1 satisfies \(\sum j\equiv J\pmod2\). Taking \(a=0\) gives
+the first threshold. Fixing \(m=b=c=0\) in \(a\) fixes \(x\) and
+leaves a quarter of the points with \(y\) even and \(z=0\).
+This gives the factor \(2^{-923}\) at the next threshold.
+Fixing only \(m=0\) leaves \(c\) free, cancelling the cosine.
+This proves the two probability formulas.
+
+\subhead{Finite checks.}
+The companion \code{verify.py} adds one vertex in all possible ways.
+It minimizes the mask over vertex orders sorted by the multiset of
+neighbor degrees. Such orders are preserved by isomorphisms, and
+the multiplicity of the minimum is the automorphism order. Deduplication
+gives \(12\,346\) types, \(3696\) rigid. The program checks every edge
+layer by orbit size, computes the table, verifies both lists, reconstructs
+\(X_{24}\) and checks \eqref{law} by integer addition on \(Q\).
+
+For the bases in Section~5 it also computes the coefficients directly.
+Let \(w(g)=8!/|\Aut(g)|\), and write \(\bar g\) for the complement.
+For any invariant \(F\), summing over all types gives
+\[
+ w(H)a_{E\setminus H}(F)=
+ (-1)^{|H|}\sum_g(-1)^m w(g)F(g)n_H(\bar g).
+\]
+Indeed, \(G\) avoids \(H\) precisely when its complement contains
+\(H\). Thus a separate count on complements checks all nine high
+coefficients and the coefficient omitting a perfect matching.
+In the latter case the program tests all \(105\) matchings per type.
+
+
+
+\clearpage
+\section{All five laws at one edge histogram}
+The five possible pairs \((\sigma,\tau)\) give distinct laws by
+the first two thresholds. We realize all five with one histogram
+for the bases. Each base fixes its own nonrigid values. Its completions
+have no histogram constraint.
+
+Start with \(X_{24}\) of \cite[Section~4]{eight}, the deletion closure
+up to isomorphism of the \(171\) masks embedded in \code{verify.py}.
+It accepts every graph with at most ten edges and none with at least
+eighteen. In layers \(11\) through \(17\) the counts are
+\[
+ 19\,416\,180,\quad 20\,674\,927,\quad 16\,792\,384,\quad
+ 11\,864\,520,\quad 6\,717\,536,\quad 2\,204\,048,\quad 253\,680.
+\]
+Exchange whole types as indicated. Write \(a\) for the automorphism order.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{5.1pt}
+\begin{tabular}{@{}clrrrrr@{\hspace{1.8em}}lrrrrr@{}}
+\toprule
+ &\multicolumn{6}{c}{Remove}&\multicolumn{6}{c}{Insert}\\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+ &Mask&\(a\)&\(b\)&\(s\)&\(t\)&\(p\)&Mask&\(a\)&\(b\)&\(s\)&\(t\)&\(p\)\\
+\midrule
+I&\code{00d52f1}&1&22&10&2&36&\code{004f974}&2&22&10&1&38\\
+ &&&&&&&\code{04d31e1}&2&22&10&3&34\\
+\addlinespace
+II&\code{04d3266}&1&22&10&3&34&\code{00cf86a}&2&22&10&3&35\\
+ &&&&&&&\code{04d1366}&2&22&10&3&33\\
+\addlinespace
+III&\code{00cf8e8}&2&21&8&2&33&\code{004f8f4}&2&22&10&1&36\\
+ &\code{00d5569}&1&22&10&2&36&\code{00d5770}&1&21&8&2&34\\
+ &\code{04d3664}&2&21&8&2&34&\code{04d3866}&2&22&10&3&35\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The twelve types are distinct and have eleven edges. The verifier checks
+acceptance on the left and rejection on the right. All one-edge deletions
+are accepted and all one-edge extensions rejected. Thus any subset of
+these exchanges preserves the decreasing property.
+
+In units of \(20\,160\) each type weighs \(2/a\).
+The totals of \((1,b,s,t,p)\) on either side are
+\[
+ (2,44,20,4,72),\qquad (2,44,20,6,68),\qquad (4,86,36,8,139).
+\]
+Thus the histogram is unchanged. Section~4 determines the total of
+\(u\), and \(m\) fixes \(c,r\). All nine totals of Section~2 agree,
+so all coefficients above degree \(24\) still vanish. With indicators
+\(i,j,k\) for I, II, III, the coefficient omitting a perfect matching
+is \(-438+384i-192j+192k\) by direct count. It never vanishes, so
+each base has real degree \(24\).
+
+Each of I and II removes one rigid type with \(b\) even.
+III replaces one such type by another with \(b\) odd. Thus
+\((N,J,B)=(654-i-j,344-i-j,404+k)\), giving all five possibilities.
+\[
+\begin{array}{c|ccccc}
+(i,j,k)&(0,0,0)&(1,0,0)&(1,1,0)&(0,0,1)&(1,1,1)\\ \hline
+(\sigma,\tau)&(-1,-1)&(0,0)&(1,1)&(-1,0)&(1,0)
+\end{array}
+\]
+\begingroup
+\small
+\begin{thebibliography}{3}
+\setlength{\itemsep}{0.25em}
+\bibitem{eight}
+\href{\repo}{\emph{Polynomial degree on eight vertices}}.
+\code{zheng-2526/graph-query-bounds}, directory
+\code{eight-vertices}, revision \code{94666e99ba19050402508ee5eb700c88ea9739e5}.
+\bibitem{mix}
+G.~Amir, G.~Blachar, S.~Ghosh and U.~Vishne.
+\href{https://arxiv.org/pdf/2501.17806v1}{\emph{Mixability of finite groups}}.
+arXiv:2501.17806v1 (2025).
+\bibitem{subsets}
+F.~Glaudo and N.~Kravitz.
+\href{https://arxiv.org/pdf/2305.11062v2}{\emph{Reconstructing a Set from its Subset Sums: 2-Torsion-Free Groups}}.
+Discrete Analysis 2024:14.
+\end{thebibliography}
+\endgroup
+\end{document}
