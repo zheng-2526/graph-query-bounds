@@ -39,3 +39,21 @@ Run `python -I -B five-queries/verification/verify.py` for the [additional check
 ## A first-moment refinement
 
 [A supplement to the ten-vertex distance bound](distance-moments/README.md) raises the general lower bound from 933,181,200 to **933,231,600 labeled inputs**. It uses the forced lists from the ten-vertex paper and a second signed sum to exclude changes just above the minimum. The local argument also assumes acceptance of $K_4\sqcup K_6$, which follows in the general case from [Wu and Peng’s reduction](https://doi.org/10.5281/zenodo.25068270). The ten-vertex conjecture remains open. A [standalone check](distance-moments/verification/verify.cpp) verifies the additional enumeration.
+
+## High-degree coefficients at prime order
+
+[Prescribing high-degree coefficients of graph properties at prime order](prescribed-coefficients/prescribed-coefficients.pdf) fixes three full multiplier orbits of two-distance circulants as the entire largest accepted layer, at $2p$ edges. For sufficiently large primes $p$, fixed $0<\varepsilon<1/5$ and $1\le k\le(1/5-\varepsilon)(p-1)/2$, each missing graph type with one through $(p-1)/2$ edges can be assigned an arbitrary multilinear coefficient modulo $p^k$. The full coefficient is nonzero over the integers and can have any residue divisible by $p$.
+
+For every nondecreasing sequence in the interval from $\binom p2-(p-1)/2$ through $\binom p2$ starting below full degree, there is one deletion-closed, relabeling-invariant property with those exact degrees over $\mathbb Z/p^j\mathbb Z$, $1\le j\le k$. A separate certificate on 17 vertices certifies all **6,975,757,441** legal residue tuples for the full coefficient modulo 4913 and the three coefficients omitting one or two edges modulo 289.
+
+[Results and reproduction instructions](prescribed-coefficients/README.md) · [LaTeX source](prescribed-coefficients/prescribed-coefficients.tex) · [Finite checks](prescribed-coefficients/verify.py)
+
+## The top coefficient at prime graph order
+
+[The top coefficient of a graph property with three prescribed circulant types](top-valuation/top-valuation.pdf) considers deletion-closed graph properties invariant under all vertex permutations. At their maximum accepted size of $2p$ edges, they accept exactly three prescribed circulant types from full multiplier orbits on pairs of distances. For every prime $p\ge53$, put $N=\binom p2$ and $B=\binom N{2p-1}$. The maximum $p$-adic valuation of a nonzero top coefficient lies between $\lfloor\log_p B\rfloor-34$ and $\log_p B$, with a strict upper bound.
+
+Every multiple of $p$ modulo $p^K$ occurs for $1\le K\le\log_p B-34$. The same property can have arbitrary prescribed coefficients modulo $p^k$ for all types missing one through $\lfloor(2p-5-4k)/11\rfloor$ edges when $1\le k\le(2p-71)/26$. Let $U=\binom{N-1}{2p-1}-3p!/(2p)$ be the maximum absolute value with just those three top types fixed. The same construction gives $0\le U-|a_E|<B/10^{12}$, with a gap of at most $Bp^{-6+o(1)}$ as $p$ grows.
+
+The [companion antichain theorem](prescribed-coefficients/prescribed-coefficients.pdf) extends this joint conclusion to $(p-1)/2$ missing edges for sufficiently large primes and $k\le(1/5-\varepsilon)(p-1)/2$, with fixed $0<\varepsilon<1/5$.
+
+[Results and reproduction instructions](top-valuation/README.md) · [LaTeX source](top-valuation/top-valuation.tex) · [Finite checks](top-valuation/verify.py)

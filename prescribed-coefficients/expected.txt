@@ -1,0 +1,18 @@
+witness graphs=1154 rigid distinct lower pairs=288 upper choices=578
+p=17 distance orbit sizes=8,8,8,4 automorphism orders=34,34,34,68
+top types=3 labeled=31384184832000 single-deletion types=6 labeled=1067062284288000
+upper shadow types=30240 rigid=29521 order-two=719 labeled=10628118195222528000
+base full=10325103619435317025420838831100 one-missing=-7877671650383964854241723686780
+reachable pairs=83521 verified prescriptions=83521
+joint antichain: rigid distinct types at 31,32,33 edges=864,1440,1154
+joint shadow types=90720 order-one=89247 order-two=1469 order-four=4
+joint base: 10325103619413734623658829743100 -7877671650367462171099882790780 5996436629383923704754565332540 5996436629384209277553705761340
+joint diagonal increments=-174356582400,-49816166400 residues per axis=289,289
+joint targets by Cartesian product=6975757441
+target: 0 1 2 3
+prefix lengths: U=96 L=116 adjacent=263 disjoint=60
+integers: 10325103619413700477665732527100 -7877671650367436007151127846780 5996436629383903664557697441340 5996436629384189264556464724540
+separate two-column test: choices=16 singular modulo 17=6
+changing bases in dimension 2: cyclic factor orders 2,4,3,9,25 verified
+integer size tests at four odd orders: delta=1/2,1/3,1/5,1/12 epsilon=1/10
+PASS

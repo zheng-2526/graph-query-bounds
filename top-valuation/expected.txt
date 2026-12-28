@@ -1,0 +1,25 @@
+p=53: D0, switch order, floor(A_p/w), K_max 8 29 2782 58
+Finite primes, (p,k) pairs, boundary equalities 154 5407 489
+First prime beyond C_23, new s, largest tested odd s 77535155627173 25 255
+Rigid graphs with exact automorphism counts 86
+Full circulant types, different-type comparisons 28 87
+p=53 marked graphs, edge subsets, ordered embedding tests 100 9632088 400
+Full switch example p, k, D, edges 53 1 8 96
+Full switch example p, k, D, edges 109 1 19 217
+Full switch example p, k, D, edges 113 5 18 222
+Full switch example p, k, D, edges 127 7 20 252
+Auxiliary p, s, q, r, a, beta, covered 10007 33 67 24 1 0 67
+Auxiliary p, s, q, r, a, beta, covered 10007 33 149 24 1 0 149
+Auxiliary p, s, q, r, a, beta, covered 149 31 11 28 2 0 121
+Auxiliary p, s, q, r, a, beta, covered 269 33 11 27 2 0 121
+Auxiliary p, s, q, r, a, beta, covered 1361 35 11 30 3 0 1331
+Auxiliary p, s, q, r, a, beta, covered 14669 41 11 28 4 1 161051
+Auxiliary p, s, q, r, a, beta, covered 29311 41 11 29 4 1 161051
+Two primes sharing r, combined coverage 24 9983
+Congruences checked on independently enumerated block sums 2160
+Disjoint stars p, h, ceil(10^15 * (10/9) * eta_*) 53 16 543
+Disjoint stars p, h, ceil(10^15 * (10/9) * eta_*) 59 18 1
+Disjoint stars p, h, ceil(10^15 * (10/9) * eta_*) 61 18 1
+For h >= 20 the star term is below B/10^15.
+The other two terms total less than 2*B/10^14. Deficit below B/10^12.
+All checks passed.

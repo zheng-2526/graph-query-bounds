@@ -1,0 +1,1169 @@
+% Reproducible, searchable math with pdfLaTeX.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{angbracketleftbig}{27E8}
+  \pdfglyphtounicode{angbracketleftBig}{27E8}
+  \pdfglyphtounicode{angbracketleftbigg}{27E8}
+  \pdfglyphtounicode{angbracketleftBigg}{27E8}
+  \pdfglyphtounicode{angbracketrightbig}{27E9}
+  \pdfglyphtounicode{angbracketrightBig}{27E9}
+  \pdfglyphtounicode{angbracketrightbigg}{27E9}
+  \pdfglyphtounicode{angbracketrightBigg}{27E9}
+  \pdfglyphtounicode{backslashbig}{005C}
+  \pdfglyphtounicode{backslashBig}{005C}
+  \pdfglyphtounicode{backslashbigg}{005C}
+  \pdfglyphtounicode{backslashBigg}{005C}
+  \pdfglyphtounicode{braceleftbig}{007B}
+  \pdfglyphtounicode{braceleftBig}{007B}
+  \pdfglyphtounicode{braceleftbigg}{007B}
+  \pdfglyphtounicode{braceleftBigg}{007B}
+  \pdfglyphtounicode{braceleftbt}{23A9}
+  \pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{bracelefttp}{23A7}
+  \pdfglyphtounicode{bracerightbig}{007D}
+  \pdfglyphtounicode{bracerightBig}{007D}
+  \pdfglyphtounicode{bracerightbigg}{007D}
+  \pdfglyphtounicode{bracerightBigg}{007D}
+  \pdfglyphtounicode{bracketleftbig}{005B}
+  \pdfglyphtounicode{bracketleftBig}{005B}
+  \pdfglyphtounicode{bracketleftbigg}{005B}
+  \pdfglyphtounicode{bracketleftBigg}{005B}
+  \pdfglyphtounicode{bracketrightbig}{005D}
+  \pdfglyphtounicode{bracketrightBig}{005D}
+  \pdfglyphtounicode{bracketrightbigg}{005D}
+  \pdfglyphtounicode{bracketrightBigg}{005D}
+  \pdfglyphtounicode{ceilingleftbig}{2308}
+  \pdfglyphtounicode{ceilingleftBig}{2308}
+  \pdfglyphtounicode{ceilingleftbigg}{2308}
+  \pdfglyphtounicode{ceilingleftBigg}{2308}
+  \pdfglyphtounicode{ceilingrightbig}{2309}
+  \pdfglyphtounicode{ceilingrightBig}{2309}
+  \pdfglyphtounicode{ceilingrightbigg}{2309}
+  \pdfglyphtounicode{ceilingrightBigg}{2309}
+  \pdfglyphtounicode{circleplustext}{2A01}
+  \pdfglyphtounicode{floorleftbig}{230A}
+  \pdfglyphtounicode{floorleftBig}{230A}
+  \pdfglyphtounicode{floorleftbigg}{230A}
+  \pdfglyphtounicode{floorleftBigg}{230A}
+  \pdfglyphtounicode{floorrightbig}{230B}
+  \pdfglyphtounicode{floorrightBig}{230B}
+  \pdfglyphtounicode{floorrightbigg}{230B}
+  \pdfglyphtounicode{floorrightBigg}{230B}
+  \pdfglyphtounicode{hatwide}{02C6}
+  \pdfglyphtounicode{integraldisplay}{222B}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{mapsto}{007C}
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenleftBigg}{0028}
+  \pdfglyphtounicode{parenleftbt}{239D}
+  \pdfglyphtounicode{parenlefttp}{239B}
+  \pdfglyphtounicode{parenleftex}{239C}
+  \pdfglyphtounicode{parenrightex}{239F}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{parenrightBigg}{0029}
+  \pdfglyphtounicode{parenrightbt}{23A0}
+  \pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{producttext}{220F}
+  \pdfglyphtounicode{radicalbig}{221A}
+  \pdfglyphtounicode{radicalBig}{221A}
+  \pdfglyphtounicode{radicalbigg}{221A}
+  \pdfglyphtounicode{radicalBigg}{221A}
+  \pdfglyphtounicode{slashbig}{002F}
+  \pdfglyphtounicode{slashBig}{002F}
+  \pdfglyphtounicode{slashbigg}{002F}
+  \pdfglyphtounicode{slashBigg}{002F}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{tildewide}{02DC}
+  \pdfglyphtounicode{vextendsingle}{23D0}
+\fi
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=158mm,top=26mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,titlesec,fancyhdr}
+\definecolor{ink}{HTML}{172F47}
+\definecolor{green}{HTML}{00605C}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=green,citecolor=green,
+  urlcolor=green,bookmarksnumbered=true,pdfdisplaydoctitle=true,pdfauthor={},
+  pdfcreator={},pdfproducer={},
+  pdftitle={Prescribing high-degree coefficients of graph properties at prime order}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Prescribing high-degree coefficients}
+\fancyhead[R]{\small\color{ink}Graph properties at prime order}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{2.7ex plus 0.8ex minus 0.5ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{2.0ex plus 0.6ex minus 0.4ex}{0.8ex}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Type}{\mathcal F}
+\newcommand{\Low}{\mathcal L}
+\newcommand{\Top}{\mathcal T}
+\newcommand{\Up}{\mathcal U}
+\newcommand{\Base}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\mcoef}[1]{a_{E\setminus E(#1)}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\inj}{inj}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\newcommand{\naik}[2]{\href{https://github.com/vipulnaik/ark-conjecture/blob/59c22c947cd8b4759c127b8ed66a3d8c3a68b67b/notes/rv-mismatched-endpoints.md\#L#1-L#2}{lines #1--#2}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.3em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Prescribing high-degree coefficients\\[3pt]
+of graph properties at prime order\par}
+\end{center}
+\vspace{0.6ex}
+\begin{abstract}
+Fix three full multiplier orbits of two-distance circulants on \(p\) vertices.
+We construct a relabeling-invariant, deletion-closed graph property whose largest accepted graphs have \(2p\) edges and exactly these three types.
+For \(D=(p-1)/2\), fixed \(0<\eps<1/5\), sufficiently large primes \(p\) and \(1\le k\le(1/5-\eps)D\), all ordinary multilinear coefficients with one through \(D\) missing edges can be assigned independently modulo \(p^k\), one residue per missing graph type.
+The full coefficient can be any multiple of \(p\) modulo \(p^k\) and stays nonzero over the integers.
+The proof constructs an antichain of graph types, chooses finite differences by averaging determinants, and uses additive bases over a prime-power ring.
+We also give a tradeoff for shorter ranges and finite certificates through two missing edges at \(p=17\).
+\end{abstract}
+
+\section{The prescription problem}\label{sec:theorems}
+
+Let \(p\) be an odd prime, \(E=\binom{\F}{2}\) and \(N=|E|\).
+We identify simple graphs on \(\F\) with their edge sets.
+A property \(X\colon 2^E\to\{0,1\}\) accepts \(G\) when \(X(G)=1\).
+We require invariance under all vertex permutations and closure of the accepted family under deleting edges.
+Write its exact polynomial on the Boolean cube as
+\[
+ P_X(x)=\sum_{S\subseteq E}a_S\prod_{e\in S}x_e,\qquad
+ a_S=\sum_{G\subseteq S}(-1)^{|S|-|G|}X(G).
+\]
+Evaluating on indicator vectors proves the formula by inclusion-exclusion.
+The triangular evaluation matrix has diagonal entries one, so the same formula gives the unique multilinear representation over any residue ring.
+
+For a coefficient near the top, record the omitted edges as a graph \(H\), discarding isolated vertices. Write \(v(H),e(H)\) for its numbers of vertices and edges.
+Every placement of \(H\) has the same coefficient \(\mcoef H\).
+Let \(\Type_q\) contain one representative of every graph isomorphism type without isolates and with \(1\le e(H)\le q\).
+The empty set of omitted edges gives the \emph{full coefficient} \(a_E\).
+
+A distance is an element of \(\F^\times/\{\pm1\}\). Each distance \(d\) gives the edges \(\{x,x+d\}\) for \(x\in\F\), using either representative.
+There are \(D=(p-1)/2\) distances.
+Multiplication acts on unordered pairs of distinct distances.
+An orbit is \emph{full} if it has size \(D\).
+Fix any three distinct full orbits. Let \(\Top\) consist of the three resulting isomorphism classes of two-distance graphs, with all relabelings.
+The assertion about three classes is justified in Section~\ref{sec:trace}.
+
+\begin{thm}[Up to \((p-1)/2\) missing edges]\label{thm:half}
+Fix \(0<\eps<1/5\). For every sufficiently large prime \(p\), every such choice of \(\Top\) and every integer
+\[
+                1\le k\le (1/5-\eps)D,\qquad D=(p-1)/2,
+\]
+choose arbitrarily \(z\in p\Z/p^k\Z\) and \(z_H\in\Z/p^k\Z\) for each \(H\in\Type_D\).
+There is a nonconstant property \(X\) with the stated invariance and closure such that
+\begin{enumerate}
+\item its maximum accepted edge count is \(2p\), with exactly \(\Top\) accepted at that size,
+\item its accepted translation-invariant graphs are the empty graph, all one-distance graphs and the three chosen orbits,
+\item over the integers \(a_E\ne0\), and simultaneously
+\[
+ a_E\equiv z\pmod{p^k},\qquad
+ \mcoef H\equiv z_H\pmod{p^k}\quad(H\in\Type_D).
+\]
+\end{enumerate}
+\end{thm}
+
+In particular the list includes a matching on \(p-1\) vertices. The \(p\)-divisibility condition on \(z\) is forced by the specified fixed graphs. We call the number of missing edges the rank of a prescription.
+A shorter range of ranks allows a larger modulus.
+
+\begin{thm}[Tradeoff]\label{thm:trade}
+Fix \(0<\delta\le1/2\) and \(0<\eps<1/5\). Set
+\begin{equation}\label{eq:params}
+ q=\lfloor\delta p\rfloor,\qquad n_*=2q+1,\qquad
+ w=2p-2-4q,\qquad 1\le k\le w+(1/5-\eps)q .
+\end{equation}
+For sufficiently large primes \(p\), Theorem~\ref{thm:half} holds for the indicated integers \(k\) with \(\Type_q\) in place of \(\Type_D\).
+In particular, for fixed \(\gamma>0\) with \((19/5)\delta+\gamma<2\), one may take every integer \(1\le k\le\gamma p\).
+\end{thm}
+
+Here \(n_*\le p\) and \(w\ge0\). At \(\delta=1/2\) we have \(q=D\) and \(w=0\).
+For the last assertion choose \(\eps\) with \((19/5+\eps)\delta+\gamma<2\) and use \(w+(1/5-\eps)q=2p-2-(19/5+\eps)q\).
+For example we can prescribe all ranks through \(\lfloor p/5\rfloor\) modulo \(p^p\).
+
+\begin{cor}[Degrees of a single property]\label{cor:degrees}
+For the parameters of Theorem~\ref{thm:trade}, every integer sequence
+\[
+ N-q\le d_1\le\cdots\le d_k\le N,\qquad d_1<N,
+\]
+occurs as the degrees of one \(P_X\) over \(\Z/p^j\Z\), \(1\le j\le k\), for the given \(\Top\). Its real degree is \(N\).
+\end{cor}
+\begin{proof}
+For every distinct value \(d\) in the list, let \(i(d)\) be its first index.
+Give the coefficient omitting a matching of size \(N-d\) the residue \(p^{i(d)-1}\).
+Such a matching fits since \(2q\le p-1\).
+Use the empty matching for \(d=N\), and set all remaining controlled coefficients, including the full one if unassigned, to zero modulo \(p^k\).
+The full residue is allowed since \(d_1<N\).
+Precisely the assigned values with \(i(d)\le j\) survive among the controlled degrees modulo \(p^j\). All uncontrolled degrees are smaller than \(N-q\).
+The nonzero integer full coefficient gives the real degree.
+\end{proof}
+
+
+If the sequence first reaches \(N\) at \(j\), the full coefficient has \(p\)-adic valuation exactly \(j-1\).
+The degree conditions in the corollary are necessary within the stated interval, since a coefficient surviving modulo \(p^j\) survives modulo \(p^{j+1}\).
+The constructions give sufficient ranges. We make no optimality claim for the tradeoff, the smallest prime to which it applies, or the minimum modular degree of a graph property.
+Full real degree forces every deterministic decision tree for these examples to have depth \(N\), since each leaf contributes a product of at most its depth in literals. The general evasiveness problem is outside the statement.
+
+\subsection{Context and method}
+
+The coefficient formula is the alternating enumerator, up to its overall sign \cite[Definition 2.1]{DMW}.
+Orbit counting for graph properties goes back to Rivest and Vuillemin \cite[Section 4]{RV}.
+For the fixed graphs we use Turner's multiplier criterion \cite[Theorem 3]{Turner} and the deletion-closed specialization of Naik's two-level computation \cite[\naik{204}{218}]{Naik}.
+Naik also uses asymmetric graphs padded with isolated vertices to produce repeated orbit sizes \cite[\naik{250}{259}]{Naik}. We adapt that argument to a weight divisible by \(p\) exactly once.
+
+Our incidence numbers are Kramer--Mesner entries \cite{KM}. We use Alltop's orbit double count \cite[p.~502]{Alltop} in the form given by Betten, Klin, Laue and Wassermann \cite[Lemmas 2 and 3]{BKLW}.
+Before taking relabelings, each rank-\(t\) difference is a minimum-volume nonuniform \([t-1]\)-trade on the edge set. Its two sides have \(2^{t-1}\) blocks each.
+See Frankl and Pach \cite[Theorem 1]{FP} for the support bound and Ghorbani et al.\ \cite[Lemma 4]{GKKK} for the product description.
+Graver and Jurkat \cite[Section 4.3]{GJ} give a related surjectivity theorem for integral null designs of fixed block size, with the image restricted to null designs.
+Here we need arbitrary coordinates at the next rank.
+Section~\ref{sec:differences} explains the role of varying block sizes.
+
+The main construction arranges that, after all relabelings, the blocks form an antichain under ordinary subgraph containment. We assign positions to all missing graph types, including disconnected ones, while leaving enough distinct edge sets to distinguish many copies of each type.
+By varying the orientation of edge pairs we obtain invertible matrices of increments, possibly different from copy to copy.
+We combine them using the additive-basis method of Alon, Linial and Meshulam \cite{ALM} and Gao \cite{Gao}.
+We prove all the estimates we need.
+
+\section{The fixed graphs and an antichain theorem}\label{sec:trace}
+
+A translation-invariant graph is a union of distance classes, each of size \(p\).
+Two such graphs are isomorphic precisely when their distance sets differ by a multiplier \cite[Theorem 3]{Turner}.
+Indeed, let \(P\) be the translation group and let \(\phi\) be an isomorphism.
+Both \(P\) and \(\phi P\phi^{-1}\) are Sylow \(p\)-subgroups of the target automorphism group, since \(p!\) has exactly one factor \(p\).
+After postcomposition with a target automorphism, \(\phi\) normalizes \(P\).
+It then sends \(x+1\) to \(\phi(x)+a\) for a fixed \(a\ne0\), so it is affine.
+Conversely multiplication by \(a\) gives the required isomorphism.
+
+Write \(M_\varnothing=\sum_{G\subseteq E}(-1)^{|G|}X(G)=(-1)^Na_E\).
+Under translations the nonfixed graphs occur in orbits of size \(p\).
+Reducing the sum modulo \(p\) thus leaves only fixed graphs, as in \cite[Corollary 4.7]{DMW}.
+Every member of \(\Top\) is 4-regular, and its relabeled subgraphs include all one-distance graphs.
+If the largest accepted layer is exactly \(\Top\), the multiplier criterion therefore gives the trace in Theorem~\ref{thm:half} and
+\begin{equation}\label{eq:trace}
+ M_\varnothing\equiv 1-D+3D=p\equiv0\pmod p .
+\end{equation}
+
+\begin{prop}[Two nonempty fixed levels]\label{prop:two}
+For \(p\ge17\), a nonconstant invariant deletion-closed property with \(p\mid a_E\) must accept some graph with at least \(2p\) edges.
+If its maximum accepted size is \(2p\), its fixed graphs at that size form exactly three full orbits.
+\end{prop}
+\begin{proof}
+This specializes Naik's computation \cite[\naik{204}{218}]{Naik}.
+There is just one orbit on single distances. Without an accepted pair, the residue through \(2p\) edges is either \(1\) or \(1-D\), both nonzero.
+An accepted pair forces all single distances.
+The effective multiplier group \(\F^\times/\{\pm1\}\) acts regularly and is cyclic of order \(D\). A pair has trivial stabilizer unless its two entries differ by the involution, which exists only for even \(D\).
+All exceptional pairs form one orbit of size \(D/2\).
+There are \(\lfloor(D-1)/2\rfloor\) full orbits, at least three.
+If \(s\) full orbits and \(y\in\{0,1\}\) short orbits are accepted then
+\[
+ 4M_\varnothing\equiv4(1-D+sD+yD/2)\equiv6-2s-y\pmod p.
+\]
+Since \(0\le2s+y\le D-1<p\), vanishing gives \(s=3,y=0\).
+The calculation leaves nonfixed types unrestricted at this level. In our construction we include only the three specified classes there.
+\end{proof}
+
+We now separate the two tasks of controlling the full coefficient and prescribing all the positive ranks. A graph type below means an isomorphism class on all \(p\) vertices, including any isolated vertices. Containment means an edge-preserving injection, which may send nonedges to edges.
+We use \(\log\) for the natural logarithm.
+
+\begin{thm}[Antichain theorem]\label{thm:antichain}
+With \eqref{eq:params} and sufficiently large \(p\), there is an antichain \(\Low\) of graph types, independent of the target residues, with these properties.
+\begin{enumerate}
+\item Each member has at most \(2p-2\) edges. One connected component contains both a vertex of degree at least \(c_\delta p/\log p\) and a matching of size at least \(c_\delta p\), where \(c_\delta>0\) depends only on \(\delta\).
+\item Form \(\Base\) from all graphs of at most \(2p-2\) edges containing no member of \(\Low\), together with \(\Top\) and all its edge-subgraphs.
+Let \(\Up\) consist of the \((2p-1)\)-edge types outside \(\Base\) containing no member of \(\Low\).
+Start with \(\Base\) and \emph{any} subcollection of \(\Up\), taking entire types.
+One can then add a subcollection of \(\Low\) to attain any residues \((z_H)_{H\in\Type_q}\) modulo \(p^k\), leaving the actual integer \(a_E\) unchanged.
+The resulting family has all the closure, symmetry and top-layer conditions of Theorem~\ref{thm:half}.
+\end{enumerate}
+\end{thm}
+
+Indeed, the geometric condition in part 1 rules out containment in a member of \(\Top\). The antichain condition puts every proper edge-subgraph of a member of \(\Low\) into \(\Base\), and the definition of \(\Up\) gives the same conclusion for that family.
+Thus arbitrary whole types from both lists may be added independently while retaining closure.
+The proof of the assertion about residues occupies Sections~\ref{sec:differences}--\ref{sec:compare}.
+
+Two useful consequences describe how many choices are available before prescribing the positive ranks.
+Every \((2p-1)\)-edge graph outside \(\Base\) in which each component has either maximum degree below \(c_\delta p/\log p\) or matching number below \(c_\delta p\) belongs to \(\Up\).
+Also the number of \emph{labeled} graphs in \(\Up\) is
+\begin{equation}\label{eq:available}
+               (1-o(1))\binom N{2p-1}.
+\end{equation}
+To see this, take \(h=\lceil c_\delta p/\log p\rceil\).
+The probability that a uniform \((2p-1)\)-edge graph has a vertex of degree at least \(h\) is at most
+\[
+ p\binom{p-1}h\left(\frac{2p-1}{N}\right)^h
+ \le p\left(\frac{4\ee}{h}\right)^h=o(1),
+\]
+by a union bound on sets of incident edges.
+The top types force at most \(6p\cdot p!\) graphs at size \(2p-1\), a negligible fraction since
+\(\binom N{2p-1}\ge (N/(2p-1))^{2p-1}\).
+This estimate does not depend on the cardinality of \(\Low\).
+
+
+\section{From graph choices to coefficients}\label{sec:differences}
+
+For a fixed placement of a graph \(H\) on at most \(p\) vertices, set
+\[
+ M_H(X)=\sum_{E(H)\subseteq G\subseteq E}(-1)^{|G|}X(G).
+\]
+These signed incidence counts include \(M_\varnothing\).
+Inclusion-exclusion on the missing edges gives
+\begin{equation}\label{eq:invert}
+ \mcoef H=(-1)^{N-e(H)}
+ \sum_{J\subseteq E(H)}(-1)^{|J|}M_J(X).
+\end{equation}
+Each \(G\) survives the inner inclusion-exclusion exactly when it avoids all of \(E(H)\).
+The sum retains all labeled subsets \(J\), with their multiplicities even when isomorphic. The diagonal coefficient of \(M_H\) is \((-1)^N\).
+Thus, after fixing the integer \(M_\varnothing\), we can work with targets for the nonempty \(M_H\) in increasing rank.
+
+To see the difficulty with using only one edge count \(j\) for a change \(\Delta\), fix a set \(J\) of \(t-1\) edges.
+Counting extensions in each modified graph gives
+\[
+ \sum_{\substack{S\supset J\\|S|=t}}\Delta M_S=(j-t+1)\Delta M_J.
+\]
+If \(\Delta M_J=0\), then for \(2\le t\le q\) even the all-ones change at rank \(t\) modulo \(p\) is impossible, because \(N-t+1\not\equiv0\pmod p\).
+When \(t=1\) and the empty count is unchanged over the integers, symmetry gives \(N\Delta M_{\{e\}}=0\), again precluding arbitrary changes.
+We use groups of types having several sizes.
+
+\subsection{A group of choices for one column}
+
+Put \(M=p^k,\ f=|\Type_q|\), and define
+\begin{equation}\label{eq:copies}
+        b=\lceil M\log(2fM)\rceil,\qquad L=3q+w .
+\end{equation}
+For every \(F\in\Type_q\) with \(t=e(F)\), we will have \(b\) copies indexed by \(j\).
+For each \((F,j)\), fix a placement of its edges \(f_1,\ldots,f_t\), a set of fixed edges, and a list of \(c\ge t\) ordered pairs of potential edges.
+Call the set of these pairs the \emph{code}. No edge is reused among the fixed edges, placed edges and the \(2c\) potential edges.
+Shared endpoints are allowed. The fixed edge count is \(L-c\).
+
+Choose a direction \(\sigma\in\{0,1\}^t\) for the copy.
+For \(I\subseteq[t]=\{1,\ldots,t\}\), let \(G_I\) contain the fixed edges, the \(f_i\) with \(i\in I\), and one edge from each code pair.
+In pair \(i\le t\) take option
+\(\sigma_i\oplus\one_{\{i\in I\}}\), where \(\oplus\) is addition modulo two and options are numbered 0 and 1.
+In later pairs take option 0. Each graph has \(L+|I|\le4q+w=2p-2\) edges.
+The same direction is used for all \(I\) of a copy.
+
+The construction in Sections~\ref{sec:many} and \ref{sec:compare} will have two features for \emph{every} choice of one direction per copy.
+All types indexed by \((F,j,I)\) are distinct and incomparable, with the geometry in Theorem~\ref{thm:antichain}(1).
+Within a copy all automorphism orders are the same number \(\beta\), independent of \(I\) and \(\sigma\), with \(p\nmid\beta\).
+These two features suffice for the rest of the algebra.
+
+Selecting the copy means adding all its \(2^t\) types, with all relabelings.
+For any \(H\), its increment in \(M_H\) is
+\begin{equation}\label{eq:inc}
+ (-1)^L\frac{(p-v(H))!}{\beta}
+ \sum_{I\subseteq[t]}(-1)^{|I|}\inj(H,G_I).
+\end{equation}
+Here \(\inj\) counts injective maps of vertices preserving edges.
+Each injection extends to \((p-v(H))!\) bijections of all vertices, and every resulting labeled graph containing \(H\) occurs \(\beta\) times.
+This proves the count even if \(G_I\) has isolated vertices.
+The whole expression is integral. The factorial quotient alone need not be an integer, and modulo \(M\) we can use \(\beta^{-1}\).
+
+For a particular injection write \(x_i=\one_{\{i\in I\}}\).
+Its edge-preservation indicator is a product of \(e(H)\) factors from
+\(0,1,x_i,1-x_i\).
+If an index is absent then the alternating sum over that bit vanishes.
+Consequently a selected copy changes nothing at ranks below \(t\) over the integers, including rank zero.
+Equivalently, before relabeling, the signed family has the trade product described in \cite[Lemma 4]{GKKK}. Its common part consists of the fixed edges and the unchanging code edges. In factor \(i\) one alternative consists of one code edge, the other of its partner together with \(f_i\).
+
+\subsection{Choosing the directions}
+
+Fix a rank \(t\ge1\) and a copy index \(j\).
+Let \(n_t\) count all \(t\)-edge types in \(\Type_q\).
+Make the square \(n_t\times n_t\) matrix with rows \(H\), columns \(F\), and entries \eqref{eq:inc}.
+All \(t\)-edge types occur together, irrespective of how their graphs were built.
+At rank \(t\), a surviving injection uses exactly one variable factor for each index, leaving no room for a constant factor.
+If it uses an edge of a variable code pair, flipping that direction bit interchanges \(x_i\) and \(1-x_i\) in its sole occurrence. This negates its alternating sum.
+Averaging the column over all directions therefore eliminates every such injection.
+The remaining injections carry the edges precisely onto \(f_1,\ldots,f_t\). Since \(H,F\) have no isolates, these injections are isomorphisms onto the placed \(F\).
+
+The average is valid in \(\F\) because \(p\) is odd. The averaged matrix is diagonal with entry
+\begin{equation}\label{eq:diag}
+       (-1)^{L+t}(p-v(F))!\,|\Aut F|/\beta
+                 \not\equiv 0\pmod p .
+\end{equation}
+Indeed \(2\le v(F)\le2q\le p-1\) and \(|\Aut F|\) divides \(v(F)!\).
+By multilinearity, averaging the determinant over \emph{independently} chosen columns gives the determinant of the average matrix.
+Hence some actual directions give a nonzero determinant modulo \(p\), a unit modulo \(M\).
+Fix such directions for every \(t,j\) before forming \(\Base\).
+Different copy indices may yield different matrices. The argument requires neither a common matrix nor invertibility for every orientation.
+
+\subsection{Using different bases modulo a prime power}
+
+For covering by subset sums of bases, see Alon, Linial and Meshulam \cite[Sections 2--3]{ALM} over prime fields and Gao \cite{Gao} for abelian \(p\)-groups.
+Gao's bound for \(n\) cyclic factors of order \(M\) is of order \(M(1+\log n)\).
+
+For any nontrivial finite abelian group \(A\) of exponent \(M\), Lev, Muzychuk and Pinchasi \cite[Theorem 1]{LMP} show that more than \(2M\ln(\log_2|A|)\) generating sets suffice, counting occurrences separately.
+For \(A=(\Z/M\Z)^n\) and \(M=p^k\), Zhou's preprint \cite[Theorem 2 and Corollary 3]{Zhou} gives a dimension-independent bound of \(2M+M/p-3\) module bases, even after deleting up to \(M-1\) columns in total.
+We include a self-contained group-ring proof of the weaker estimate used here.
+
+\begin{lem}\label{lem:bases}
+Let \(M=p^k\), \(n\ge1\). Given \(b\ge\lceil M\log(2nM)\rceil\) invertible \(n\times n\) matrices modulo \(M\), every vector in \(A=(\Z/M\Z)^n\) is a sum of a subcollection of their columns. A column is labeled by its matrix and its position and may be used at most once.
+\end{lem}
+\begin{proof}
+Write \([v]\) for the basis element of \(\F[A]\) corresponding to \(v\), with \([v][u]=[v+u]\) and \([0]=1\).
+Taking \(x_i=[e_i]-1\) for the standard vectors gives
+\[
+       \F[A]\simeq \F[x_1,\ldots,x_n]/(x_1^M,\ldots,x_n^M).
+\]
+In fact \(x_i^M=0\) by Frobenius, these elements generate the group algebra and both dimensions are \(M^n\).
+The linear part of \([v]-1=\prod_i(1+x_i)^{v_i}-1\) is \(\ell_v=\sum_i(v_i\bmod p)x_i\), using nonnegative representatives.
+Each matrix gives a new linear coordinate system \(y_1,\ldots,y_n\) made of the \(\ell_v\) of its columns. The matrix modulo \(p\) is invertible, and Frobenius shows that both substitutions respect the truncation.
+
+Starting with \(P=1\), build a nonzero homogeneous product of selected linear forms.
+Let \(T=n(M-1)\) and \(d=\deg P\).
+For the next matrix, write \(P\) in its coordinates and take a surviving monomial \(y^\alpha\) with nonzero coefficient and all \(\alpha_i<M\).
+Multiply \(P\) by the product of all \(y_i\) with \(\alpha_i<M-1\), each once.
+The chosen monomial survives, and distinct surviving monomials still have distinct exponents.
+We have selected at least
+\[
+             \frac{\sum_i(M-1-\alpha_i)}{M-1}
+             =\frac{T-d}{M-1}
+\]
+columns. Thus the remaining degree deficit contracts by a factor at most \(1-1/(M-1)\). For \(M=2\) one round suffices.
+Otherwise the final deficit is at most \(n(M-1)\exp(-b/(M-1))<1\) and is integral.
+
+The resulting product of \(T\) factors is a nonzero multiple of \(\prod_i x_i^{M-1}\).
+Replacing each \(\ell_v\) by \([v]-1\) leaves this product unchanged because all higher corrections have degree greater than \(T\). For some \(a\in\F^\times\) we obtain
+\[
+ \prod_{v\ \mathrm{selected}}([v]-1)
+   =a\prod_i([e_i]-1)^{M-1}
+   =a\prod_i\sum_{h=0}^{M-1}[he_i]
+   =a\sum_{u\in A}[u].
+\]
+The middle equality uses the polynomial identity \((X-1)^{M-1}=\sum_{h=0}^{M-1}X^h\) in characteristic \(p\).
+Expansion of the left side must produce each \([u]\) at least once, as required.
+\end{proof}
+
+With \(\Low\) now oriented, form \(\Base\), choose any allowed upper types, and record the actual integer \(M_\varnothing\).
+Translate the coefficient targets by \eqref{eq:invert}.
+Process ranks \(t=1,\ldots,q\) in order, accounting for all changes already made.
+Since \(n_t\le f\), Lemma~\ref{lem:bases} supplies the required difference vector at rank \(t\) using the \(b\) matrices and selecting whole copies.
+Every earlier \(M_H\) stays exactly unchanged.
+This proves Theorem~\ref{thm:antichain}(2) once the promised graph construction is verified.
+
+
+\section{Coding graphs with many nonisolated vertices}\label{sec:many}
+
+The graph construction uses the parameters in \eqref{eq:params} and \eqref{eq:copies}.
+In particular \(q\sim\delta p\), \(w=O_\delta(q)\), and \(\log p=\log q+O_\delta(1)\).
+All estimates below are uniform in the indicated graph types and integers \(k\) once \(\delta,\eps\) are fixed.
+Put \(\theta=\eps/10\).
+Split \(\Type_q\) into classes A and B according as \(v(F)\ge 2q/5\) or \(v(F)<2q/5\).
+The split is only for placing graphs and counting codes. A column in one class may contribute to a row in the other.
+
+\subsection{How many codes are needed?}
+
+Let \(f_{\rm A}\) and \(f_{\rm B}\) count the two classes.
+For \(F\) on \(v\) vertices choose a spanning forest of \(r\) edges.
+Root and order its trees and join their roots to a new common root.
+This gives a plane rooted tree with \(v\) edges, encoded by at most \(4^v\) possibilities via its up and down traversal.
+That traversal numbers the original vertices.
+At most \(q-r\) further edges are drawn from at most \(2q^2\) pairs, giving at most
+\[
+ \sum_{i=0}^{q-r}\binom{2q^2}{i}
+       \le q^{q-r}(1+1/q)^{2q^2}
+\]
+choices by the binomial expansion.
+There are at most \(2q^2\) choices of \(v,r\), and \(v\le2q\).
+Since each component has at least two vertices, \(r\ge v/2\).
+Thus \(\log f\le q\log q+O(q)\), while for class A we have \(r\ge q/5\) and \(\log f_{\rm A}\le (4q/5)\log q+O(q)\).
+
+The choice of \(b\) in \eqref{eq:copies} gives \(\log b\le k\log p+O_\delta(\log q)\), since \(k=O_\delta(q)\).
+Consequently the numbers of required codes satisfy
+\begin{align}
+  \log(f_{\rm A}b)&\le\bigl((1-\eps)q+w\bigr)\log q+O_\delta(q),\label{eq:Aneed}\\
+  \log(f_{\rm B}b)&\le\bigl((6/5-\eps)q+w\bigr)\log q+O_\delta(q).\label{eq:Bneed}
+\end{align}
+Each copy needs only one code, as its direction and subset \(I\) determine the choices within the pairs.
+We use a common pool of pairs wherever positions are compared.
+It is crucial that this pool avoid all possible placed edges in that comparison, even those of a different \(F\).
+
+\subsection{Dividing the vertices in class A}
+
+Every class A construction has support of size \(n_*=2q+1\), where support means all nonisolated vertices.
+Append \(p-n_*\) isolated vertices.
+There will be \(2q\) fixed edges and \(q+w\) code pairs selected per copy, for the required base count \(L\).
+We first decide how to allocate the components of \(F\).
+
+Let \(J=128\). Initially the first part consists of components on more than \(J\) vertices, with \(a_0\) edges in total. The second part consists of the remaining components.
+If \(q-a_0>q/128\), keep this division and set \(a=a_0,\ d=q-a\).
+Otherwise move all components to the first part and set \(a=q,\ d=0\).
+Thus \(a\) is an edge budget and need not equal the actual number of edges of the first part.
+
+The first part has at most \(a\) edges and at most \(a+\lfloor a/32\rfloor\) vertices.
+Before moving any components, each component of the first part costs at least \(128\) edges and has at most one more vertex than edges.
+In the case of a move the total number of vertices is at most
+\[
+  a_0+\lfloor a_0/128\rfloor+2(q-a_0)\le q+q/64.
+\]
+Whenever \(a>0\) we have \(a\ge128\) for large \(q\).
+The second part has at most \(d\) edges and each component has at most \(J\) vertices.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Parameter & First part & Second part or remaining vertices\\
+\midrule
+\(a=0\) & none & rooted tree on \(n_*\) vertices\\
+\(0<a<q\) & path and chord on \(2a-1\) vertices & rooted tree on \(2d+2\) vertices\\
+\(a=q\) & path and chord on \(2q-1\) vertices & one fixed \(K_2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table specifies the fixed edges on the support. Each row has exactly \(2q\) of them.
+No edge is added between different components.
+All fixed positions and all potential code edges depend only on the parameters and \(a\).
+We describe the placements and the recognition of positions under spanning edge-preserving maps.
+
+\subsection{A tree whose levels can be filled exactly}\label{sec:tree}
+
+Assume \(d>0\) and let \(n\) be the indicated tree order.
+Thus \(n=n_*\) or \(n=2d+2>n_*/128\).
+Let \(R\) be the largest power of two satisfying
+\[
+       C R\log_2 R\le n,
+       \qquad C=2^{20}\ \text{if }a=0,\quad C=128\ \text{otherwise}.
+\]
+Write \(R_0\) for the value at \(a=0\). Uniformly for large \(q\), \(R\ge1024\) and \(R=\Theta(n/\log n)\), by testing the next power of two.
+For \(0<a<q\) we have \(R\ge2R_0\) since
+\[
+ 128(2R_0)\log_2(2R_0)\le512R_0\log_2 R_0\le n_*/2048<n .
+\]
+Put \(\ell=\log_2 R\). Let \(\xi=0\) for odd \(n\) and \(\xi=1\) for even \(n\).
+Define \(H,\lambda\) by integer division,
+\[
+ n-1-\xi=R(H+4\ell+2)+\lambda,\qquad 0\le\lambda<R .
+\]
+Here \(n-1-\xi=2d\), so \(\lambda\) is even.
+We have \(H=\Theta(\log n)\) and \(RH\ge7n/8\), since \(n-RH<(4\ell+3)R+2\) and \(n\ge128R\ell\).
+
+\smallskip\noindent
+\textbf{Fixed tree.}
+Attach \(R\) branches to a root, indexed by all binary strings of length \(\ell\).
+Each branch begins as a path of length \(H+3\ell+2\) from the root.
+For bit \(i=0,\ldots,\ell-1\), attach one side leaf to the path vertex at depth \(H+3i+1\) if the bit is zero, and at depth \(H+3i+2\) otherwise.
+Extend the first \(\lambda\) paths by one edge each in string order and give the root \(\xi\) extra leaves.
+The tree has exactly \(n\) vertices.
+At each side leaf the continuing child is a nonleaf. Hence the paths and their distinct strings can be recovered, and the rooted tree has no nonidentity automorphism.
+
+Every level of positive depth has even size, except for level one when \(\xi=1\).
+Indeed the path vertices contribute \(R\) at each common depth, the side leaves at each of their depths number \(R/2\), and the last extension contributes \(\lambda\).
+Fix an order on each level, using string order on the first \(H\) levels and putting any extra root leaf last.
+
+\smallskip\noindent
+\textbf{Placing the second part.}
+First place its components on \(3,\ldots,J\) vertices.
+Place each in consecutive unused path positions of one of the first \(H\) levels, filling from the beginning of the level and going to the next when the component no longer fits.
+These components use at most \(3d/2\le3n/4\) vertices, since a connected graph on \(v\ge3\) vertices has at least \(2v/3\) edges.
+Exhausting the \(H\) levels with a component still unplaced would use more than
+\[
+         H(R-J)\ge (7/8)^2 n>3n/4
+\]
+positions.
+
+It remains to place the single-edge components.
+Let the placed components use \(v'\) vertices and \(e'\) edges, and let \(o\) count those of odd order.
+The unused positions in every positive level form a suffix.
+At most \(\xi+o\) suffixes have odd size.
+Pairing consecutive unused positions, the number of vertices in available pairs is at least
+\[
+    n-1-v'-\xi-o=2d-v'-o\ge2(d-e').
+\]
+The last inequality follows from \(2e_i-v_i\ge\one_{\{v_i\ {\rm odd}\}}\) for each placed component.
+Thus all remaining edges fit, even for a maximum matching at \(a=0\).
+All placed edges are horizontal, joining positions on the same level with index difference less than \(J\).
+
+\smallskip\noindent
+\textbf{Code pool.}
+In each of the first \(H\) levels take all potential edges among the first \(R/2\) positions with index difference at least \(J\).
+This gives \(H\binom{R/2-J+1}{2}=\Theta(n^2/\log n)\) edges, disjoint from all placements and fixed edges.
+Group them arbitrarily in ordered pairs, discarding at most one unused edge.
+The number \(P\) of available pairs is \(\Omega(q^2/\log q)\).
+Taking \(q+w\) pairs gives
+\begin{equation}\label{eq:treecap}
+ \log\binom P{q+w}
+ \ge(q+w)\log\frac{P}{q+w}
+ \ge(q+w)\log q-O_\delta(q\log\log q).
+\end{equation}
+Here and below \(\binom Pc\ge(P/c)^c\) follows term by term from the product formula.
+Because \(q+w=\Theta_\delta(q)\), the selection fits, and \eqref{eq:treecap} exceeds \eqref{eq:Aneed} for large \(q\).
+
+\smallskip\noindent
+\textbf{Recognition.}
+After any permitted additions the root has degree \(R+\xi\) and every other vertex has degree at most
+\(3+(J-1)+(R/2-1)<R\).
+A spanning injection between two such components of the same parameters must fix the root.
+Horizontal edges leave the distances from the root equal to the original depths.
+An edge-preserving map can only decrease these distances, but the two multisets are equal, so each depth is preserved.
+The edges between consecutive levels are exactly the fixed tree edges, which must therefore map onto themselves.
+Rooted rigidity fixes every position.
+The root component contains a matching of size at least \(R\lfloor H/2\rfloor\ge n/3\), using the first \(H\) path vertices on each branch.
+
+
+\subsection{A path with some separators removed}\label{sec:path}
+
+Assume \(a>0\). Put \(l=\lfloor a/32\rfloor,\ u=l+4,\ r=a+l+3\).
+Start with the path
+\[
+                 x_0,w_1,x_1,w_2,x_2,\ldots,w_r,x_r .
+\]
+For \(i=0,\ldots,2u-1\), remove \(x_{3+2i}\) and join its two neighbors directly.
+The \(2u\) new edges form a matching on
+\(A=\{w_3,\ldots,w_{4u+2}\}\).
+There are \(2r+1-2u=2a-1\) vertices left.
+Insert the fixed chord \(w_1w_2\). The path component now has \(2a-1\) fixed edges.
+
+Keep \(w_1,w_2,w_r\) free of placed edges. There are \(a+l\) positions \(w_3,\ldots,w_{r-1}\).
+For \(a=q\) let \(B_0\) consist of the \(\lfloor\theta q\rfloor\) positions immediately after \(A\), and otherwise let \(B_0\) be empty.
+These sets fit since \(\theta<1/16,\ a\ge128\) and
+\[
+       |A|+|B_0|\le 3a/16+16\le a/3.
+\]
+In particular the separators at the two ends, including \(x_1,x_{r-1}\), are intact.
+
+Pad the first part by unused vertices to \(a+l\) vertices.
+In a random ordering, the vertices preceding all their neighbors form an independent set of expected size
+\[
+      \sum_v\frac1{\deg(v)+1}\ge
+      \frac{(a+l)^2}{3a+l}\ge a/3
+\]
+by Cauchy--Schwarz and the edge budget \(a\).
+Use an independent set to fill \(A\cup B_0\), and place the remaining vertices arbitrarily.
+In particular no placed edge joins two positions in \(A\), and none lies within \(B_0\). Edges from \(A\) to positions outside the independent set are allowed.
+
+\smallskip\noindent
+\textbf{Code pool when \(a=q\).}
+In this case the path holds the code.
+Put \(s=R_0=O(q/\log q)\). For sufficiently large \(q\) we can fix distinct positions \(b_1,\ldots,b_{2s}\) in \(B_0\).
+Require each code to include the \(s\) pairs
+\[
+             (w_1b_{2i-1},\,w_1b_{2i}),\qquad 1\le i\le s .
+\]
+Pair the edges inside \(B_0\) arbitrarily, omitting at most one.
+This gives \(P=\Omega_\eps(q^2)\) additional pairs, disjoint as edges from all other uses. Select \(q+w-s\) of them, with
+\begin{equation}\label{eq:pathcap}
+ \log\binom P{q+w-s}\ge
+ (q+w-s)\log\frac{P}{q+w-s}
+ \ge(q+w)\log q-O_{\delta,\eps}(q).
+\end{equation}
+Here \(q+w-s=\Theta_\delta(q)\), and the \(s\) compulsory pairs cost \(O(q)\) in the logarithm.
+The bound exceeds \eqref{eq:Aneed}.
+The degree of \(w_1\) is \(3+s>R_0\).
+When \(a<q\) the entire code is already on the tree.
+
+\smallskip\noindent
+\textbf{Recognition.}
+In the path component, under any allowed choices, the original shortened path is the unique spanning path as an edge set.
+Its endpoints \(x_0,x_r\) have degree one, while each remaining internal \(x_i\) has degree two.
+Thus every edge of the path incident to an \(x_i\) is forced.
+Every \(w_i\) outside \(A\) already has two forced incident edges.
+Each vertex of \(A\) needs one more, which can only go to another vertex of \(A\).
+The only such edges are the prescribed matching. This proves uniqueness.
+
+A spanning injection between two path components of the same parameters must therefore either keep or reverse the path order.
+Reversal sends \(w_1w_2\) to \(w_rw_{r-1}\), absent because \(w_r\) receives no extra edges and \(x_{r-1}\) remains.
+So all positions are fixed.
+For \(a=q\) this component has a matching of size \(q-1\) and the high-degree vertex \(w_1\).
+
+\subsection{Comparison within class A}
+
+For each fixed \(a\), choose distinct codes for all \((F,j)\) having this parameter, using \eqref{eq:treecap} or \eqref{eq:pathcap}.
+The same code may be reused at a different \(a\).
+Fix the order of all pairs and their options before choosing directions.
+
+Any edge-preserving injection between class A graphs maps the support onto the support by equality of sizes.
+A connected support (\(a=0\)) cannot map onto a disconnected one.
+In the reverse direction the source has a vertex of degree \(>R_0\), by \(R\ge2R_0\) in the mixed case or by the compulsory pairs at \(a=q\).
+The connected support has maximum degree \(R_0\).
+Between two disconnected supports, the two nontrivial components must cover the two target components, one each, since a connected graph has connected image.
+The odd component of order \(2a-1\) fixes \(a\), including when the even component is just a \(K_2\).
+
+For equal \(a\), the recognition arguments fix every position involved in a placement or code.
+Both graphs have exactly \(q+w\) present edges from the same pool of potential edges, which is disjoint from the fixed edges and from all placements in this parameter class.
+Containment forces equality there.
+Every potential code edge belongs to just one pair, so the code determines \((F,j)\).
+The direction is fixed for this copy, and its first \(t\) choices recover \(I\).
+Hence no distinct candidates are comparable.
+The only free permutations act on the \(p-n_*\) isolated vertices and, at \(a=q\), the separate \(K_2\).
+The automorphism order is
+\[
+             \beta=(p-n_*)!\,2^{\one_{\{a=q\}}}.
+\]
+
+We also record a uniform upper bound for comparison with class B,
+\begin{equation}\label{eq:maxA}
+                  \Delta(G_I)\le (1+\theta)q+4 .
+\end{equation}
+The tree degrees are \(O(q/\log q)\).
+A path vertex has at most three fixed incident edges and at most \(q\) placed edges.
+Except for \(w_1\), it can have at most \(|B_0|\) incident code edges, counting the possible edge to \(w_1\).
+The degree of \(w_1\) is at most \(3+R_0\).
+The argument uses the positions of the code edges and thus also covers the extra \(w\) pairs.
+
+\section{Cones and completion of the antichain}\label{sec:compare}
+
+Class B has fewer than \(2q/5\) nonisolated vertices in the missing graph.
+Its larger code requirement in \eqref{eq:Bneed} is met by using fewer fixed edges.
+We spend some of these edges on a center of very high degree, to prevent embeddings into class A.
+
+Let
+\[
+ m=\lceil(1+2\theta)q\rceil,\qquad
+ u=\lceil2q/5\rceil,\qquad h=\lceil\theta q\rceil,\qquad r=u+h+3.
+\]
+Choose \(m<n_*\) support vertices. Join one center to the other \(m-1\) vertices.
+On \(2r+1\) of those vertices place the unshortened path
+\[
+              x_0,w_1,x_1,w_2,x_2,\ldots,w_r,x_r
+\]
+and the chord \(w_1w_2\).
+The remaining \(\lambda=m-1-(2r+1)=q/5+O(1)\) vertices of the support are leaves at the center.
+In particular \(\lambda>0\) for large \(q\), so the path fits.
+There are \(p-m\) isolated vertices.
+Reserve \(w_1,w_2,w_r\).
+Of the remaining \(u+h\) positions, use the first \(u\) to place \(F\) and the last \(h\) for the code.
+
+The number of fixed edges is \((m-1)+2r+1=m+2r\).
+Pair the edges among the \(h\) code positions to obtain \(P=\lfloor\binom h2/2\rfloor=\Omega_\eps(q^2)\) potential pairs.
+Select
+\begin{equation}\label{eq:Bc}
+               c=3q+w-m-2r=(6/5-4\theta)q+w+O(1)
+\end{equation}
+pairs for each code.
+Since \(4\theta<\eps<1/5\), we have \(q\le c\le P\) for large \(q\), hence enough pairs to use the first \(t\).
+The capacity bound
+\[
+ \log\binom Pc\ge c\log(P/c)
+ \ge \bigl((6/5-4\theta)q+w\bigr)\log q-O_{\delta,\eps}(q)
+\]
+exceeds \eqref{eq:Bneed}. Assign distinct codes to all class B copies.
+As in class A the total edge count before inserting \(f_i\) for \(i\in I\) is exactly \(L=3q+w\).
+
+A map between two class B candidates must fill their supports.
+The center has degree \(m-1\), larger than the degree of every other vertex, since at least one leaf is present and a noncentral vertex has degree at most \(2r+1\).
+The center is therefore fixed.
+After removing it, exactly the \(2r+1\) path vertices are nonisolated and must again be mapped onto themselves.
+The endpoints of degree one and internal \(x_i\) of degree two force every edge of the spanning path.
+The chord rules out reversal just as in Section~\ref{sec:path}.
+With all path positions fixed, the same number \(c\) of present code edges forces equality in the pool and recovers \((F,j,I)\).
+The leaves and the isolated vertices can be freely permuted in their respective sets. The automorphism order is exactly
+\[
+                           \beta=\lambda!\,(p-m)! .
+\]
+In both classes all factorial arguments are strictly smaller than \(p\), so \(\beta\) is a unit modulo \(M\).
+
+No class A candidate can embed into class B because \(n_*>m\).
+No class B candidate can embed into class A because \(m-1>(1+\theta)q+4\) for sufficiently large \(q\), by \eqref{eq:maxA}.
+This proves incomparability for the entire collection, for arbitrary fixed directions per copy.
+
+Finally, every class B support contains a matching of size \(r\) on its path and the center of degree \(m-1\) in the same component.
+In class A the corresponding bounds are \(n/3\) and \(R_0\) in the tree case and \(q-1\) and \(3+R_0\) for the path with a separate \(K_2\).
+Since \(n>n_*/128\) in the tree case and \(R_0=\Theta(q/\log q)\), a constant \(c_\delta>0\) suffices uniformly in \(\eps\) once \(p\) is sufficiently large.
+This verifies both geometric requirements used in Section~\ref{sec:differences}, completing the proof of Theorem~\ref{thm:antichain}.
+
+
+\section{Prescribing the full coefficient}\label{sec:full}
+
+We finish Theorems~\ref{thm:half} and \ref{thm:trade} with an explicit supply of types from \(\Up\).
+The idea of using many asymmetric graphs of equal order and size and adjoining isolated vertices comes from Naik \cite[\naik{250}{259}]{Naik}.
+When \(p\nmid n(n-1)\) and \(r=n\bmod p\), Naik uses at least \(p-1\) such types on \(s\le r\) nonisolated vertices. Each has \(n!/(n-s)!\) labelings, a unit modulo \(p\).
+Here \(n=p\), so we first divide a congruence by \(p\) over the integers.
+
+Take \(m_*=2r_*+1\) to be the largest odd integer at most \(p^{1-\delta/2}\).
+On those vertices take the unshortened path of Section~\ref{sec:compare}, with \(r_*\) in place of \(r\) and no center.
+Use the three chords \(w_1w_2,w_1w_3,w_1w_4\), forbid \(w_{r_*-1}w_{r_*}\), and otherwise add any
+\[
+              j_*=2p-m_*-3
+       \quad\text{of the}\quad P_*=\binom{r_*}2-4
+\]
+remaining edges among the \(w_i\).
+Pad with \(p-m_*\) isolates.
+The edge count is \((m_*-1)+3+j_*=2p-1\).
+The degree of \(w_1\) is at least five, excluding subgraphs of \(\Top\).
+All degrees are at most \(m_*-1=o(p/\log p)\), excluding containment of a member of \(\Low\).
+Thus these types belong to \(\Up\).
+
+The unshortened path is forced exactly as before, and the forbidden chord prevents reversal.
+Every choice is rigid on its support and distinct choices are nonisomorphic.
+We have \(P_*\sim p^{2-\delta}/8\), \(j_*\sim 2p\), so \(0<j_*<P_*\) for large \(p\).
+The number \(A_*\) of types satisfies
+\[
+ \log A_*=\log\binom{P_*}{j_*}\ge j_*\log(P_*/j_*)
+     =(2-2\delta+o(1))p\log p .
+\]
+Here \eqref{eq:params} gives
+\(k\le(2-(19/5+\eps)\delta)p+O(1)\).
+Since \(\delta>0\) is fixed, \(A_*>p^k\) for sufficiently large \(p\).
+This comparison allows \(k\) to grow linearly with \(p\).
+
+Each type has exactly \(W_*=p!/(p-m_*)!\) labelings, with \(p\mid W_*\) and \(p^2\nmid W_*\).
+Start with the family \(\Base\) determined by the already chosen directions and put \(T=M_\varnothing(\Base)\), identifying a family with its indicator.
+By \eqref{eq:trace}, \(p\mid T\).
+Adding \(b_*\) of the upper types changes this signed count to \(T-b_* W_*\).
+Solve
+\[
+        T-b_* W_*\equiv(-1)^N z\pmod{p^k}
+\]
+by dividing by \(p\) and inverting \(W_*/p\) modulo \(p^{k-1}\).
+Take a representative \(0\le b_*<p^{k-1}\), using zero for \(k=1\).
+Both \(b_*\) and \(b_*+p^{k-1}\) are available, as \(2p^{k-1}-1<A_*\).
+They give distinct integers, so one choice keeps the signed count nonzero.
+Now Theorem~\ref{thm:antichain} attains every positive-rank target without altering that integer.
+The family accepts the empty graph and rejects the complete graph.
+This proves Theorem~\ref{thm:trade} and hence Theorem~\ref{thm:half}.
+\hfill\(\square\)
+
+\appendix
+\section{A finite certificate on seventeen vertices}\label{sec:finite}
+
+The following separate example has just one positive rank.
+It illustrates how an entire isomorphism class changes the two coefficients and how to audit the downward closure.
+
+\begin{prop}\label{prop:17}
+For \(p=17\) use the full orbits of \(\{1,2\},\{1,3\},\{1,5\}\) as distance pairs.
+For each \(z\in17\Z/17^3\Z\) and \(a\in\Z/17^2\Z\), an invariant deletion-closed property with the top layer and trace of Theorem~\ref{thm:half} satisfies
+\[
+  a_E\ne0,\qquad a_E\equiv z\pmod{4913},\qquad
+  a_{E\setminus\{e\}}\equiv a\pmod{289}\quad(e\in E).
+\]
+\end{prop}
+
+\noindent
+\textit{Certificate and proof.}
+Here \(N=136\) and \(W=17!\).
+The accompanying file \texttt{witness-p17.txt} specifies \(288\) rows marked \texttt{L} and \(578\) rows marked \texttt{U}.
+Each graph is given by 34 hexadecimal digits.
+Number the edges \((i,j)\), \(0\le i<j<17\), in lexicographic order starting at bit zero, the least significant bit.
+An \texttt{L} row gives two graphs \(A_i,B_i\) with \(31,32\) edges. A \texttt{U} row gives one graph \(U_i\) with 33 edges.
+All choices are made by taking every relabeling of each chosen graph.
+
+The verifier \texttt{verify.py} computes a canonical form and automorphism order for each graph as follows.
+Start with one ordered cell of vertices.
+Refine each cell by the vector of neighbor counts in the current cells, sorting the new parts lexicographically within the old cell.
+At a stable nondiscrete partition, take the first nonsingleton cell and branch over every way to extract one vertex as its first singleton.
+Refine again and continue to a discrete partition.
+Use the minimum complete adjacency encoding over the resulting orders.
+An isomorphism transports the entire search tree. Equal complete encodings give an isomorphism, so the minimum characterizes the type.
+Different branches give distinct orders because the extracted vertex holds a fixed position in every descendant.
+Automorphisms act freely on orders, and any two orders giving the same encoding differ by an automorphism.
+Thus the number of leaves attaining the minimum is the automorphism order.
+
+The following finite counts use this procedure. All 1,154 supplied graphs are rigid and pairwise nonisomorphic.
+Each \(A_i,B_i\) has a vertex of degree ten. The maximum degree of each \(U_i\) lies from five through eight.
+Consequently none is forced by the top layer and no \(U_i\) contains an \(A_j\) or \(B_j\).
+Add each possible edge to each \(A_i\).
+The \(288\cdot105=30{,}240\) resulting graphs are pairwise nonisomorphic and none is a \(B_j\), ruling out all remaining containments.
+Their automorphism orders are one for \(29{,}521\) types and two for \(719\) types.
+The number of labeled 32-edge graphs containing an \(A_i\) up to relabeling is therefore
+\[
+            S=W(29521+719/2)=10\,628\,118\,195\,222\,528\,000 .
+\]
+This counts the union of all such upper neighbors, including graphs that allow two deletions back to a listed type.
+
+The four distance-pair orbits have sizes \(8,8,8,4\).
+The three specified orbits are the full ones, and their representatives each have automorphism order \(34\), as verified by the same search.
+Thus the top layer contains \(T=3W/34\) labeled graphs.
+Deleting an edge from a 4-regular graph leaves exactly two vertices of degree three, which recover the deleted edge.
+There are \(34T=3W\) forced labeled graphs at size 33.
+
+Start with all graphs of size at most 32 avoiding every \(A_i,B_i\) as a subgraph, and include the top layer and its subgraphs.
+The preceding checks imply that all proper edge-subgraphs of every listed type are present.
+If \(C_j\) denotes the number of accepted labeled graphs with \(j\) edges, then
+\begin{align*}
+ C_j&=\binom{136}j\quad(0\le j\le30),&
+ C_{31}&=\binom{136}{31}-288W,\\
+ C_{32}&=\binom{136}{32}-S-288W,&
+ (C_{33},C_{34})&=(34T,T).
+\end{align*}
+All larger counts vanish.
+A fraction \((136-j)/136\) of a relabeling-invariant \(j\)-edge layer avoids a specified edge by transitivity.
+The two initial coefficients are therefore
+\begin{align*}
+ T_0&=\sum_{j=0}^{34}(-1)^{136-j}C_j
+      =10\,325\,103\,619\,435\,317\,025\,420\,838\,831\,100,\\
+ C_0'&=\sum_{j=0}^{34}(-1)^{135-j}\frac{136-j}{136}C_j
+      =-7\,877\,671\,650\,383\,964\,854\,241\,723\,686\,780 .
+\end{align*}
+
+Take the first \(c\) rows of type \texttt{U} and the first \(h\) rows of type \texttt{L}, taking both graphs of each selected pair.
+With \(u=W/136\) the coefficients become
+\[
+       a_E=T_0-cW,\qquad a_{E\setminus\{e\}}=C_0'+(103c+h)u.
+\]
+Indeed the two sizes in a pair cancel in the full coefficient and contribute \((105-104)u\) in the second one.
+Solve \(T_0-cW\equiv z\pmod{4913}\) after dividing by 17, initially with \(0\le c<289\).
+If this gives integer zero, replace \(c\) by \(c+289\le577\).
+Since \(17\nmid u\), take \(0\le h<289\) representing
+\[
+                    (a-C_0'-103cu)u^{-1}\pmod{289}.
+\]
+Both choices lie within the supplied lists.
+As a second check the verifier enumerates the reachable residue pairs for \(0\le c\le578,\ 0\le h\le288\), excluding integer zero, and obtains all \(289^2=83{,}521\) possibilities.
+\hfill\(\square\)
+
+
+\clearpage
+\section{Both kinds of missing pairs on seventeen vertices}\label{sec:two17}
+
+We enlarge the certificate in Appendix~\ref{sec:finite} to control the next rank.
+The initial family changes because its forbidden subgraphs now form a larger antichain.
+
+\begin{prop}\label{prop:two17}
+With the top types in Proposition~\ref{prop:17}, prescribe \(a_E\) to be any multiple of \(17\) modulo \(4913\).
+Independently prescribe the three coefficients omitting an edge, two adjacent edges and two disjoint edges to be any residues modulo \(289\).
+A single invariant deletion-closed property with the same largest layer and trace attains all four prescriptions with \(a_E\ne0\) in the integers.
+\end{prop}
+
+\noindent
+\textit{Certificate and proof.}
+We use all the rows of Appendix~\ref{sec:finite} as candidates.
+In addition, \texttt{two-edge-bases.txt} gives 288 rows of kind 0 and 288 of kind 1.
+Each row has a kind and a 29-edge mask \(B\) in the previous encoding.
+For kind 0 let \(f_1=\{0,1\}, f_2=\{1,2\}\). For kind 1 let \(f_1=\{0,1\}, f_2=\{2,3\}\).
+For each \(x,y\in\{0,1\}\), take
+\begin{equation}\label{eq:finitegroup}
+ B\ \cup\ \bigl\{\{4,5+x\},\{7,8+y\}\bigr\}\
+ \cup\ \{f_i\mid i\in I\},\qquad
+ I=\{i\in\{1,2\}\mid (x,y)_i=1\}.
+\end{equation}
+The mask avoids both \(f_i\) and all four possible extra edges.
+Each row gives four graphs of sizes \(31,32,32,33\), selected together.
+For reproducibility \texttt{generated\_bases} in the verifier regenerates the fixed masks, using a path on vertices 0 through 15, three more edges there, and eleven edges incident with vertex 16.
+The checks below depend only on the actual masks.
+
+\smallskip\noindent
+\textbf{Checking all inclusions.}
+Using the canonical search of Appendix~\ref{sec:finite}, the verifier checks that all \(3{,}458\) listed types are distinct, rigid and of maximum degree greater than four.
+The following are the numbers of types, before any selection.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Source & 31 edges & 32 edges & 33 edges\\
+\midrule
+Original rows & 288 & 288 & 578\\
+Additional rows & 576 & 1,152 & 576\\
+\midrule
+Total & 864 & 1,440 & 1,154\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Extend each listed 31-edge graph by one edge.
+The \(864\cdot105=90{,}720\) results are pairwise nonisomorphic and disjoint in type from the listed 32-edge graphs.
+Their automorphism orders are \(1,2,4\) with multiplicities \(89{,}247,1{,}469,4\), respectively.
+Call this set of extension types the shadow.
+Delete each edge from each listed 33-edge graph.
+No resulting type is in the shadow or the 32-edge list.
+Any inclusion of a 31-edge type in a 33-edge one would pass through the shadow, so these checks prove the full antichain condition.
+
+\smallskip\noindent
+\textbf{The starting vector.}
+Accept all graphs through size 32 except the listed types and the shadow.
+Add the top layer and its single deletions.
+This gives exactly the required initial closure, since the omitted types and the shadow all have maximum degree greater than four.
+All listed types can now be added independently.
+
+Here are details for computing each contribution directly, with coordinates in the order of the proposition.
+For a graph \(G\) with \(j\) edges write
+\[
+  \alpha=\frac{17!}{|\Aut G|},\qquad
+  d=\sum_v \binom{16-\deg_G(v)}{2}.
+\]
+The complement of \(G\) has \(u_1=d\) adjacent edge pairs and \(u_2=\binom{136-j}2-d\) disjoint pairs.
+In \(K_{17}\) the respective totals are \(n_1=2040\) and \(n_2=7140\).
+Apply Alltop's double count \cite[p.~502]{Alltop} to the complement. A fixed pair of kind \(i\) occurs in \(\lambda_i\) of its \(b=\alpha\) copies, with \(n_i\lambda_i=b u_i\).
+Counting single edges likewise, we get the contribution of the whole type
+\begin{equation}\label{eq:vector}
+ V(G)=(-1)^j\alpha
+ \left(1,\;-\frac{136-j}{136},\;\frac{d}{2040},\;
+                 \frac{\binom{136-j}2-d}{7140}\right).
+\end{equation}
+Indeed a coefficient omitting \(H\) counts exactly the labelings avoiding all of \(E(H)\), with sign \((-1)^{136-e(H)-j}\).
+
+For all graphs through size 32 the rank-\(t\) coordinate is
+\(\sum_{j=0}^{32}(-1)^{136-t-j}\binom{136-t}j\).
+Subtract \eqref{eq:vector} for the listed 31- and 32-edge types and the entire shadow, then add it for the three top types and their six single-deletion types.
+This gives the initial coordinates
+\begin{align*}
+ b_\varnothing &= 10\,325\,103\,619\,413\,734\,623\,658\,829\,743\,100,\\
+ b_1           &=-7\,877\,671\,650\,367\,462\,171\,099\,882\,790\,780,\\
+ b_{\rm adj}   &=  5\,996\,436\,629\,383\,923\,704\,754\,565\,332\,540,\\
+ b_{\rm dis}   &=  5\,996\,436\,629\,384\,209\,277\,553\,705\,761\,340.
+\end{align*}
+
+\smallskip\noindent
+\textbf{Independent corrections.}
+As in Appendix~\ref{sec:finite}, choose prefixes of the \texttt{U} and \texttt{L} lists to attain the first two coordinates, now using the new starting values.
+Compute all four actual coordinates after these additions by \eqref{eq:vector}.
+One entire new row has increment
+\[
+ \begin{array}{ll}
+    (0,0,-W/2040,0) &\text{for kind 0},\\[2pt]
+    (0,0,0,-W/7140) &\text{for kind 1}.
+ \end{array}
+\]
+To see this, take the mixed difference in \(x,y\), with common sign \((-1)^{31}\).
+Constants and functions of just one bit disappear.
+In the count of adjacent edge pairs in the complement, a contribution involving both bits must come from adjacent edges, one controlled by each bit.
+The two variable code pairs are vertex-disjoint from each other and from the placed edges.
+Only \(f_1,f_2\) in kind 0 contribute, with factor \((1-x)(1-y)\) of mixed difference one.
+For the total count \(\binom{105-x-y}{2}\) the mixed difference is one for either kind.
+Subtraction gives the asserted disjoint-pair coordinate.
+
+The two nonzero increments are \(-174\,356\,582\,400\) and \(-49\,816\,166\,400\).
+They are units modulo \(289\), since \(W\) and each denominator contain exactly one factor 17.
+Thus prefixes of length 0 through 288 in the two new lists correct the last two coordinates independently without changing the first two integers.
+The verifier checks the \(289^2\) initial residue pairs and the two independent periods of length 289, certifying \(289^4=6{,}975{,}757{,}441\) tuples by their Cartesian product.
+For example, the target \((0,1,2,3)\) is attained with prefix lengths \(96,116,263,60\) in the order \texttt{U}, \texttt{L}, kind 0, kind 1.
+\hfill\(\square\)
+
+
+\subsection*{A separate check on the choice of directions}
+
+The pairs in \eqref{eq:finitegroup} avoid the placed vertices.
+With shared vertices the matrix may depend on the directions, even when all graphs are rigid.
+Here is a small calculation illustrating Section~\ref{sec:differences}.
+Use the same 17 vertices and edge numbering as in Appendix~\ref{sec:finite}.
+Each row below gives 26 fixed edges as a hexadecimal mask, two placed edge numbers, and two ordered pairs of code edge numbers.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Fixed mask & Placed edges & Code pairs\\
+\midrule
+\texttt{08802050700212200040480805e2040288} & \(0,16\) & \((13,5),(67,76)\)\\
+\texttt{0b42a18049030010040a80400040118030} & \(0,31\) & \((101,73),(10,120)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each column take its four directions in the order \(00,10,01,11\).
+The verifier checks rigidity and adds the four contributions \eqref{eq:vector} for each direction.
+The first two coordinates vanish.
+Divide the adjacent-pair coordinate by \(W/2040\) and the disjoint-pair coordinate by \(W/7140\).
+The normalized column has form \((x,1-x)^\top\), with respective lists of \(x\)-values
+\[
+                    (2,0,0,2),\qquad (-2,0,2,0).
+\]
+Thus six of the sixteen direction combinations give equal columns modulo 17.
+The mean of the first column is \((1,0)^\top\) and that of the second is \((0,1)^\top\).
+This is a calculation of individual columns, independent of the two certificates.
+
+\clearpage
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{0.5ex plus 0.15ex}
+\bibitem{Alltop}
+W.~O. Alltop.
+On the construction of block designs.
+\emph{J. Combin. Theory} \textbf{1} (1966), 501--502.
+\doi{10.1016/S0021-9800(66)80021-2}.
+
+\bibitem{ALM}
+N.~Alon, N.~Linial and R.~Meshulam.
+Additive bases of vector spaces over prime fields.
+\emph{J. Combin. Theory Ser. A} \textbf{57} (1991), 203--210.
+\doi{10.1016/0097-3165(91)90045-I}.
+
+\bibitem{BKLW}
+A.~Betten, M.~Klin, R.~Laue and A.~Wassermann.
+Graphical \(t\)-designs via polynomial Kramer--Mesner matrices.
+\emph{Discrete Math.} \textbf{197--198} (1999), 83--109.
+\doi{10.1016/S0012-365X(99)90045-6}.
+
+\bibitem{DMW}
+S.~D\"oring, D.~Marx and P.~Wellnitz.
+Counting small induced subgraphs with edge-monotone properties.
+Preprint (2023), \arxiv{2311.08988v1}.
+
+\bibitem{FP}
+P.~Frankl and J.~Pach.
+\href{https://www.renyi.hu/~pfrankl/1983-4.pdf}{On the number of sets in a null \(t\)-design}.
+\emph{European J. Combin.} \textbf{4} (1983), 21--23.
+
+\bibitem{Gao}
+W.~D. Gao.
+Addition theorems and group rings.
+\emph{J. Combin. Theory Ser. A} \textbf{77} (1997), 98--109.
+\doi{10.1006/jcta.1996.2731}.
+
+\bibitem{GKKK}
+E.~Ghorbani, S.~Kamali, G.~B. Khosrovshahi and D.~S. Krotov.
+On the volumes and affine types of trades.
+Preprint (2020), \arxiv{1810.02296v2}.
+
+\bibitem{GJ}
+J.~E. Graver and W.~B. Jurkat.
+The module structure of integral designs.
+\emph{J. Combin. Theory Ser. A} \textbf{15} (1973), 75--90.
+\doi{10.1016/0097-3165(73)90037-X}.
+
+\bibitem{KM}
+E.~S. Kramer and D.~M. Mesner.
+\(t\)-designs on hypergraphs.
+\emph{Discrete Math.} \textbf{15} (1976), 263--296.
+\doi{10.1016/0012-365X(76)90030-3}.
+
+\bibitem{LMP}
+V.~F. Lev, M.~E. Muzychuk and R.~Pinchasi.
+Additive bases in abelian groups.
+Preprint (2008), \arxiv{0812.2613v1}.
+
+\bibitem{Naik}
+V.~Naik.
+\href{https://github.com/vipulnaik/ark-conjecture/blob/59c22c947cd8b4759c127b8ed66a3d8c3a68b67b/notes/rv-mismatched-endpoints.md}{Rivest--Vuillemin's question: mismatched endpoints without monotonicity}.
+Public research notes, \texttt{ark-conjecture}, revision \texttt{59c22c947} (2026).
+See \naik{204}{218} and \naik{250}{259}.
+
+\bibitem{RV}
+R.~L. Rivest and J.~Vuillemin.
+On recognizing graph properties from adjacency matrices.
+\emph{Theoret. Comput. Sci.} \textbf{3} (1976), 371--384.
+\doi{10.1016/0304-3975(76)90053-0}.
+
+\bibitem{Turner}
+J.~Turner.
+Point-symmetric graphs with a prime number of points.
+\emph{J. Combin. Theory} \textbf{3} (1967), 136--145.
+\doi{10.1016/S0021-9800(67)80003-6}.
+
+\bibitem{Zhou}
+Z.~Zhou.
+Additive bases in finite abelian \(p\)-groups via weighted Koszul complexes.
+Preprint (2026), \href{https://hexagonmath.org/pdf/2612.03157v2}{Hexagon 2612.03157v2}.
+\end{thebibliography}
+\end{document}
+

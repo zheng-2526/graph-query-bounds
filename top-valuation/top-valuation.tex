@@ -1,0 +1,1442 @@
+% Map the scalable math glyphs left unmapped by some pdfTeX distributions.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenleftBigg}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{parenrightBigg}{0029}
+  \pdfglyphtounicode{bracketleftbig}{005B}
+  \pdfglyphtounicode{bracketleftBig}{005B}
+  \pdfglyphtounicode{bracketleftbigg}{005B}
+  \pdfglyphtounicode{bracketleftBigg}{005B}
+  \pdfglyphtounicode{bracketrightbig}{005D}
+  \pdfglyphtounicode{bracketrightBig}{005D}
+  \pdfglyphtounicode{bracketrightbigg}{005D}
+  \pdfglyphtounicode{bracketrightBigg}{005D}
+  \pdfglyphtounicode{radicalbig}{221A}
+  \pdfglyphtounicode{radicalBig}{221A}
+  \pdfglyphtounicode{radicalbigg}{221A}
+  \pdfglyphtounicode{radicalBigg}{221A}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{producttext}{220F}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{integraldisplay}{222B}
+\fi
+% Larger delimiter pieces use their Unicode operator or extension slots.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{braceleftBigg}{007B}
+  \pdfglyphtounicode{floorleftbigg}{230A}
+  \pdfglyphtounicode{floorrightbigg}{230B}
+  \pdfglyphtounicode{slashbigg}{002F}
+  \pdfglyphtounicode{vextendsingle}{23D0}
+  \pdfglyphtounicode{mapsto}{007C}
+  \pdfglyphtounicode{circleplustext}{2A01}
+  \pdfglyphtounicode{hatwide}{02C6}
+  \pdfglyphtounicode{tildewide}{02DC}
+  \pdfglyphtounicode{parenlefttp}{239B}
+  \pdfglyphtounicode{parenleftbt}{239D}
+  \pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{parenrightbt}{23A0}
+  \pdfglyphtounicode{bracelefttp}{23A7}
+  \pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{braceleftbt}{23A9}
+\fi
+% Extra Unicode delimiters for reproducible, searchable math.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{braceleftbig}{007B}
+  \pdfglyphtounicode{braceleftBig}{007B}
+  \pdfglyphtounicode{braceleftbigg}{007B}
+  \pdfglyphtounicode{braceleftBigg}{007B}
+  \pdfglyphtounicode{bracerightbig}{007D}
+  \pdfglyphtounicode{bracerightBig}{007D}
+  \pdfglyphtounicode{bracerightbigg}{007D}
+  \pdfglyphtounicode{bracerightBigg}{007D}
+  \pdfglyphtounicode{floorleftbig}{230A}
+  \pdfglyphtounicode{floorleftBig}{230A}
+  \pdfglyphtounicode{floorleftbigg}{230A}
+  \pdfglyphtounicode{floorleftBigg}{230A}
+  \pdfglyphtounicode{floorrightbig}{230B}
+  \pdfglyphtounicode{floorrightBig}{230B}
+  \pdfglyphtounicode{floorrightbigg}{230B}
+  \pdfglyphtounicode{floorrightBigg}{230B}
+  \pdfglyphtounicode{ceilingleftbig}{2308}
+  \pdfglyphtounicode{ceilingleftBig}{2308}
+  \pdfglyphtounicode{ceilingleftbigg}{2308}
+  \pdfglyphtounicode{ceilingleftBigg}{2308}
+  \pdfglyphtounicode{ceilingrightbig}{2309}
+  \pdfglyphtounicode{ceilingrightBig}{2309}
+  \pdfglyphtounicode{ceilingrightbigg}{2309}
+  \pdfglyphtounicode{ceilingrightBigg}{2309}
+  \pdfglyphtounicode{angbracketleftbig}{27E8}
+  \pdfglyphtounicode{angbracketleftBig}{27E8}
+  \pdfglyphtounicode{angbracketleftbigg}{27E8}
+  \pdfglyphtounicode{angbracketleftBigg}{27E8}
+  \pdfglyphtounicode{angbracketrightbig}{27E9}
+  \pdfglyphtounicode{angbracketrightBig}{27E9}
+  \pdfglyphtounicode{angbracketrightbigg}{27E9}
+  \pdfglyphtounicode{angbracketrightBigg}{27E9}
+  \pdfglyphtounicode{slashbig}{002F}
+  \pdfglyphtounicode{slashBig}{002F}
+  \pdfglyphtounicode{slashbigg}{002F}
+  \pdfglyphtounicode{slashBigg}{002F}
+  \pdfglyphtounicode{backslashbig}{005C}
+  \pdfglyphtounicode{backslashBig}{005C}
+  \pdfglyphtounicode{backslashbigg}{005C}
+  \pdfglyphtounicode{backslashBigg}{005C}
+\fi
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=160mm,top=25mm,bottom=25mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,titlesec,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{183249}
+\definecolor{sea}{HTML}{00665D}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true,pdfauthor={},pdfcreator={},pdfproducer={},
+  pdftitle={The top coefficient of a graph property with three prescribed circulant types}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}The top coefficient of a graph property}
+\fancyhead[R]{\small\color{ink}Three prescribed circulant types}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{2.6ex plus 0.8ex minus 0.4ex}{1.3ex}
+\titlespacing*{\subsection}{0pt}{2.0ex plus 0.7ex minus 0.3ex}{0.85ex}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\X}{\mathcal X}
+\newcommand{\C}{\mathcal C}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\sm}{\smallskip\noindent}
+\newcommand{\term}[1]{\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\inj}{inj}
+\DeclareMathOperator{\lcm}{lcm}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0.75pt}
+\setlength{\emergencystretch}{1.3em}
+\clubpenalty=8000
+\widowpenalty=8000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}The top coefficient of a graph property\\[4pt]
+with three prescribed circulant types\par}
+\end{center}
+
+\begin{abstract}
+Let \(p\ge53\) be prime, \(N=\binom p2\) and \(B=\binom N{2p-1}\).
+We study deletion-closed graph properties on \(p\) vertices whose largest
+accepted graphs have \(2p\) edges and form exactly three prescribed
+types from full multiplier orbits on distance pairs. The maximum
+\(p\)-adic valuation of the nonzero top multilinear coefficient is
+\(\log_p B+O(1)\). Every multiple of \(p\) modulo \(p^K\) occurs for
+\(1\le K\le\log_p B-34\) with a top coefficient whose absolute value
+falls short of its maximum by less than \(B/10^{12}\). The gap is
+at most \(Bp^{-6+o(1)}\) as \(p\) grows.
+Independently one can prescribe all coefficients missing one through
+\(\lfloor(2p-5-4k)/11\rfloor\) edge variables modulo \(p^k\), up to
+isomorphism, for \(1\le k\le(2p-71)/26\). We build a long arithmetic
+progression of sums of graph orbit sizes. Auxiliary circulant components
+give a polynomial bound on its common difference. A separate
+antichain changes the other coefficients while preserving the integer
+top coefficient.
+\end{abstract}
+
+\section{Results}\label{sec:main}
+
+Write \(E=E(K_p)\) and identify a graph on the fixed vertex set \(\F_p\)
+with its edge set. All graphs are simple and undirected.
+A property \(\X\subseteq 2^E\) is invariant under all vertex permutations.
+We require \(\X\) to be closed under deleting edges. Its indicator has
+the unique multilinear representation
+\[
+  1_{\X}(x)=\sum_{S\subseteq E} a_S \prod_{e\in S}x_e
+  \qquad (x\in\{0,1\}^E).
+\]
+Boolean lattice inversion gives integer coefficients. We call \(a_E\)
+the top coefficient. The inverse and the expansion also work over
+\(\Z/p^j\Z\), by reduction. We use the original edge variables throughout.
+
+A distance is an element of \(\F_p^\times/\{\pm1\}\). Given a pair
+of distinct distances, join \(x\ne y\) when the class of \(x-y\)
+is one of them. Multiplication acts on unordered pairs of distinct
+distances. An orbit is \emph{full} if its length is \((p-1)/2\).
+It gives one isomorphism type of connected 4-regular graphs.
+Distinct orbits give distinct types, as recalled in Section~\ref{sec:fixed}.
+
+Fix any three distinct full orbits \(\tau\). Let \(\C_p(\tau)\) consist
+of the properties above with maximum accepted edge count \(2p\), accepting
+at that size exactly the three corresponding types, with all their
+labelings. Every such property is nonconstant. Set
+\[
+ N=\binom p2,\quad b=2p-1,\quad B=\binom Nb,\quad M=p!,\quad
+ U=\binom{N-1}{b}-\frac{3M}{2p}.
+\]
+Logs are natural unless marked. For a graph \(H\) without isolated
+vertices let \(e(H)\) and \(v(H)\) count its edges and vertices. Write
+\(a(H)=a_{E\setminus E(H)}\) using any placement of \(H\) on our vertex
+set. Let \(\mathcal H_D\) consist of one representative of each such
+type with \(1\le e(H)\le D\).
+
+\begin{theorem}[Simultaneous prescription]\label{th:finite}
+Let \(p\ge53\) be prime. Take positive integers \(k,K\) and set \(D\) by
+\begin{equation}\label{eq:finite}
+ k\le \left\lfloor\frac{2p-71}{26}\right\rfloor,\qquad
+ D=\left\lfloor\frac{2p-5-4k}{11}\right\rfloor,\qquad
+ K\le\log_p B-34 .
+\end{equation}
+For each \(\tau\), each \(\alpha\in p\Z/p^K\Z\) and every family
+\((z_H)_{H\in\mathcal H_D}\) in \(\Z/p^k\Z\), there is an
+\(\X\in\C_p(\tau)\) satisfying
+\begin{equation}\label{eq:prescribe}
+ a_E\ne0,\qquad a_E\equiv\alpha\pmod{p^K},\qquad
+ a(H)\equiv z_H\pmod{p^k}\quad(H\in\mathcal H_D).
+\end{equation}
+The integer top coefficient can simultaneously satisfy
+\begin{equation}\label{eq:near}
+  0\le U-\abs{a_E}< B/10^{12},\qquad
+  U-\abs{a_E}\le B p^{-6+o(1)}\quad (p\longrightarrow\infty).
+\end{equation}
+Here \(U\) is the exact maximum of \(\abs{a_E}\) in \(\C_p(\tau)\)
+without the congruence conditions. The error is uniform in all the choices.
+\end{theorem}
+
+The restriction \(p\mid\alpha\) is necessary. Either order of \(K,k\)
+is allowed. At \(p=53\) one can take \(k=1,\ D=8,\ K=58\).
+When only \(a_E\) is prescribed, one may accept everything through
+size \(b-1\) and vary just the \(b\)-edge layer.
+
+\begin{corollary}[Maximum valuation]\label{cor:max}
+Let \(V\) denote the maximum of \(v_p(a_E)\) over
+\(\X\in\C_p(\tau)\) with \(a_E\ne0\), either unrestricted or subject
+to any fixed family of the nonempty prescriptions in
+Theorem~\ref{th:finite}. Then
+\[
+ \lfloor\log_p B\rfloor-34\le V<\log_p B.
+\]
+In particular, uniformly in these data,
+\begin{equation}\label{eq:asy}
+ V=\log_p B+O(1)
+  =2p-2(\log 4-1)\frac{p}{\log p}+O(1).
+\end{equation}
+Every integer \(v\ge1\) with \(v+1\le\log_p B-34\) also occurs as
+the exact valuation under the same nonempty prescriptions.
+\end{corollary}
+
+Indeed, for the lower bound choose \(\alpha=0\) at the largest permitted
+\(K\). For an exact valuation take \(K=v+1,\ \alpha=p^v\). The upper
+bound follows from \(\abs{a_E}\le U<B\), and the expansion is proved
+in Section~\ref{sec:fixed}. We leave open whether fixing the nonempty prescriptions can
+change the exact maximum.
+
+\begin{corollary}[Larger ranges]\label{cor:large}
+Fix \(0<\delta\le1/2\) and \(0<\eps<1/5\).
+For every sufficiently large prime \(p\), Theorem~\ref{th:finite} and
+Corollary~\ref{cor:max} also hold with the parameter range
+\begin{equation}\label{eq:large}
+ D=\lfloor\delta p\rfloor,\qquad
+ 1\le k\le 2p-2-4D+(1/5-\eps)D,\qquad
+ 1\le K\le\log_p B-34 .
+\end{equation}
+In particular \(D=(p-1)/2\) permits \(k\le(1/5-\eps)D\).
+The starting prime and the asymptotic error may depend on \(\delta,\eps\).
+\end{corollary}
+
+Only Corollary~\ref{cor:large} uses the Antichain theorem of the
+companion paper~\cite{companion}. We prove the explicit range in full. Section~\ref{sec:interface}
+identifies the hypotheses needed for the larger range.
+
+\subsection{Why a long progression is useful}
+
+At size \(b\), an optional isomorphism type \(G\) contributes
+\(g(G)=M/\abs{\Aut G}\) labeled graphs. Each such choice subtracts
+\(g(G)\) from the signed count \(T=(-1)^Na_E\). Our task is to find
+many consecutive multiples of a common difference \(d\) among the
+subset sums of these weights. We need \(v_p(d)=1\) to solve the
+congruence, and \(d\le p^{O(1)}\) to keep the loss in the exponent
+bounded. The progression should reach almost the sum of all available
+weights so that we can also approach \(U\).
+
+The two-distance calculation and the use of many rigid graphs padded by
+isolated vertices to supply a repeated weight both occur in Naik's
+research notes~\cite{Naik}. In the latter argument the weight is a unit
+modulo the target prime under the hypotheses there. Here a repeated
+weight can be divided by \(p\), but a single weight may give too coarse
+a progression. We use several orders of rigid cores, first with common
+neighbors at the endpoints and then with isolated vertices. A third
+family uses components of auxiliary prime orders to supply the required
+residues modulo the initial difference. Controlling the factors left over
+is the quantitative step. For a general treatment of combining residue
+representatives and long intervals in dense subset sum, see
+Bringmann and Wellnitz~\cite[Theorems 4.1--4.3]{BW}.
+
+For the other coefficients we first reserve an antichain of graph
+types. Whole groups of these types will preserve \(T\) over the integers.
+The proof must leave all three families of weights available even when
+members of the antichain have as many as \(b\) edges. We give the details
+of that separation below. The bounds in~\eqref{eq:finite}
+and~\eqref{eq:large} are sufficient conditions. Their optimality is open.
+
+
+\section{Circulants, signs and the absolute maximum}\label{sec:fixed}
+
+For integer \(x\ge u\ge0\) put \((x)_u=x!/(x-u)!\).
+We use the same circulant facts at order \(p\) and at auxiliary primes.
+The isomorphism criterion is due to Turner~\cite[Theorem 3]{Turner}. The group
+order below follows from Alspach~\cite[Theorem 2]{Alspach}, also stated
+in~\cite[Theorem 4.1]{Morris}. We include proofs, using Turner's spectral argument for the
+eigenvalue comparison.
+
+\begin{lemma}\label{lem:circ}
+For prime \(q\ge11\), two graphs on \(\F_q\) defined by two distinct
+distances are isomorphic exactly when the distance pairs differ by a
+multiplier. There are \(\lfloor(q-3)/4\rfloor\) different full types,
+each connected with automorphism group of order \(2q\).
+\end{lemma}
+
+\begin{proof}
+A single distance gives a spanning cycle. Let \(P\) be the translation
+group. For an isomorphism \(\phi\) both \(P\) and \(\phi P\phi^{-1}\)
+are Sylow \(q\)-subgroups of the automorphism group of the target,
+since \(v_q(q!)=1\). After composition with an automorphism we may
+suppose that \(\phi\) normalizes \(P\). Then \(\phi(x+1)=\phi(x)+a\)
+for some \(a\ne0\), which proves the criterion, the converse being
+immediate. The distance group is cyclic of order \((q-1)/2\). Identify
+it with a cycle of that length. Pairs are classified by the shorter
+cyclic separation. Only antipodal pairs, when present, fail to have
+full orbit length. This gives the stated count, at least two.
+
+To control \emph{all} automorphisms of a full type, write its connection
+set as \(S=\{\pm a,\pm c\}\) and put \(\zeta=\exp(2\pi i/q)\).
+The adjacency eigenvalue at the character \(x\mapsto\zeta^{jx}\)
+equals \(\lambda_j=\sum_{s\in S}\zeta^{js}\).
+For \(j\ne0\), equality \(\lambda_j=\lambda_1\) gives a polynomial
+vanishing at \(\zeta\) by subtracting the sums for \(jS\) and \(S\),
+with exponents taken in \(\{1,\ldots,q-1\}\).
+It has degree at most \(q-1\) and constant term zero. Since the minimal
+polynomial is \(1+X+\cdots+X^{q-1}\), it vanishes identically.
+Thus \(jS=S\), forcing \(j=\pm1\) by fullness. Also
+\(\lambda_0=4>\lambda_1\).
+The orthogonal projection onto the \(\lambda_1\)-space has entries
+\[
+  \frac2q\cos\frac{2\pi(x-y)}q .
+\]
+Every automorphism preserves this projection, hence the cycle
+\(x-y=\pm1\) given by its largest off-diagonal entries. The cycle has
+only \(2q\) automorphisms and the translations and reflections already
+supply that many.
+\end{proof}
+
+\subsection{What the fixed graphs determine}
+
+Set \(T=T(\X)=\sum_{G\in\X}(-1)^{e(G)}\), with the sum over labeled
+graphs. Inversion gives \(a_E=(-1)^NT\). More generally
+\[
+ a_S=(-1)^{\abs S}\sum_{F\subseteq S}(-1)^{\abs F}1_{\X}(F).
+\]
+Grouping monomials by the isomorphism type of the spanning graph
+with edge set \(S\) gives the subgraph-count expansion of
+D\"oring, Marx and Wellnitz~\cite[Section~5.1, Theorem~5.1]{DMW24}.
+Indeed each copy, with isolated vertices retained, contributes one
+monomial. The reduction of the alternating enumerator to fixed
+graphs modulo \(p\) appears in~\cite[Corollary~4.7]{DMW}.
+
+Under translations the edge orbits are the distances, each with \(p\)
+edges. A fixed graph is a union of such orbits. Put \(l=(p-1)/2\).
+A property in \(\C_p(\tau)\) accepts the empty graph, all \(l\)
+one-distance cycles by deletion and relabeling, and exactly \(3l\)
+two-distance graphs by Lemma~\ref{lem:circ}. All other accepted graphs
+occur in translation orbits of length \(p\). Thus
+\begin{equation}\label{eq:trace}
+ T\equiv 1-l+3l=p\equiv0\pmod p.
+\end{equation}
+
+For context, this is the deletion-closed case of the first two nonempty
+levels in~\cite{Naik}. At maximum accepted size below \(2p\), the
+possible fixed sums for a nonconstant decreasing property are \(1\)
+and \(1-l\), both nonzero modulo \(p\) here. At maximum size \(2p\),
+a vanishing sum requires some two-distance graph. If the fixed graphs
+at this size comprise \(f\) full orbits and \(y\in\{0,1\}\) short ones,
+then \(1-l+fl+yl/2\equiv0\) implies \(2f+y\equiv6\pmod p\).
+Since \(0\le2f+y<p\), this forces \(f=3,\ y=0\).
+Our class additionally excludes every other isomorphism type at size
+\(2p\).
+
+\subsection{A sharp bound in absolute value}
+
+\begin{lemma}\label{lem:bound}
+For \(p\ge53\) one has \(B/M>p^{36}\), \(9B/10<U<B\), and
+\[
+ \min_{\X\in\C_p(\tau)}T(\X)=-U,\qquad
+ \max_{\X\in\C_p(\tau)}\abs{a_E}=U.
+\]
+\end{lemma}
+
+\begin{proof}
+The arithmetic-geometric mean inequality gives \(b!\le p^b\)
+and \(M\le(3p/5)^p\). Since \(N-b+1\ge9p^2/20\),
+\begin{equation}\label{eq:size}
+ \frac BM\ge\frac{(9p/20)^{2p-1}}{(3p/5)^p}
+  =\frac{20}{9p}\left(\frac{27p}{80}\right)^p
+  >\frac{p^{p-1}}{3^p}>p^{5p/7-1}>p^{36}.
+\end{equation}
+We used \(3^7<53^2\). In particular \(b/N<0.08\) and
+\(U=(1-b/N)B-3M/(2p)>9B/10\).
+
+Remove the \(2p\)-edge layer. It contributes exactly \(3M/(2p)\) to
+\(T\) by Lemma~\ref{lem:circ}. In a uniform random ordering of all \(N\)
+edges let \(J\le b\) be the last accepted prefix length in the remaining
+downset. Its signed count equals
+\[
+ \sum_{j=0}^{b}(-1)^j\binom Nj\Pr(J\ge j)
+  =\mathbf E\left[(-1)^J\binom{N-1}J\right],
+\]
+by the uniformity of prefixes and Pascal's identity. This signed sum
+is the negative reduced Euler characteristic of a simplicial complex
+on \(N\) edge variables of dimension at most \(b-1\). Its absolute
+bound \(\binom{N-1}{b}\) is classical. Bj\"orner and
+Kalai~\cite[pp.~301--302, Note added in proof, part~(2)]{BK}
+attribute the dimension-restricted Euler characteristic bound to
+Eckhoff~\cite{Eckhoff}. See also Sagan, Yeh and
+Ziegler~\cite[p.~296]{SYZ} and the downset discussion in~\cite{Tao}.
+
+We use the sign to account for the prescribed top layer.
+Since \(b\) is odd and below the middle rank,
+\[
+  -U\le T\le\binom{N-1}{b-1}+\frac{3M}{2p}
+  = B-U<U .
+\]
+Accepting all graphs through size \(b\) and just the prescribed types at
+size \(2p\) gives equality on the left.
+\end{proof}
+
+We call this last family the reference family. Also
+\(M\ge(p/2)^{(p-1)/2}>p^{(p-1)/4}\), so~\eqref{eq:size} shows
+\(\log_p B-34>2+(p-1)/4>k\) in~\eqref{eq:finite}.
+For the asymptotic expansion, \(b^2/N=O(1)\) gives
+\(\log (N)_b=b\log N+O(1)\). Stirling's formula yields
+\begin{align*}
+ \log B&=b(1+\log(N/b))-\tfrac12\log(2\pi b)+O(1)\\
+       &=(2p-\tfrac32)\log p-2(\log4-1)p+O(1).
+\end{align*}
+This proves the expansion in~\eqref{eq:asy}. It also implies that
+\(M/B=o(p^{-A})\) for every fixed \(A>0\), and that
+\(\log_p B-34\ge k\) in~\eqref{eq:large} for all sufficiently large
+\(p\) at fixed \(\delta,\eps\).
+
+
+\section{Reserving an antichain}\label{sec:interface}
+
+Containment of types means ordinary subgraph containment after
+relabeling. For graphs on \(p\) vertices it is equivalent to an
+edge-preserving bijection onto a spanning subgraph. Isolated vertices
+remain in the vertex set. A type that is added to a family always brings
+all its labelings.
+
+\subsection{The two conditions we use}
+
+Let \(\A\) be an antichain of types, each with at most \(b\) edges and
+maximum degree greater than four. Choose all its members before any
+residue adjustment. Form \(\X_0\) from
+\begin{itemize}
+\item all graphs with at most \(b-1\) edges containing no member of
+\(\A\), and
+\item all graphs of the three prescribed types and all their subgraphs.
+\end{itemize}
+Let \(\U\) consist of all \(b\)-edge types outside \(\X_0\) containing
+no member of \(\A\). Then \(\X_0\) is deletion-closed. No member of
+\(\A\) lies in \(\X_0\), since the three top types are 4-regular.
+Every proper subgraph of a member of \(\A\) or \(\U\) lies in \(\X_0\).
+The union \(\A\cup\U\) is an antichain. In particular a member of
+\(\U\) could embed in a member of \(\A\) only at equality of edge counts,
+which would force isomorphism. Thus any subcollection of the union may
+be added independently.
+
+The first condition specifies which coefficients \(\A\) can change.
+\begin{itemize}
+\item[(i)] After adding \emph{any} subcollection of \(\U\) to \(\X_0\),
+one can add a subcollection of \(\A\) to prescribe the \(a(H)\) for
+all \(H\in\mathcal H_D\) modulo \(p^k\), preserving the actual integer
+\(T\).
+\end{itemize}
+The second is a structural condition on every member of \(\A\).
+We will use one of the following two versions.
+\begin{itemize}
+\item[(ii-a)] Put
+\[
+ D_0=\left\lfloor\frac{2p+7}{13}\right\rfloor,\qquad h=2D_0 .
+\]
+Some vertex has degree at least \(h\) and its open neighborhood contains
+an edge.
+\item[(ii-b)] For fixed \(c>0\), set \(h=\lceil cp/\log p\rceil\).
+A single connected component contains both a vertex of degree at least
+\(h\) and a matching of size at least \(cp\).
+\end{itemize}
+
+Both structural conditions persist under edge-preserving embeddings.
+For (ii-b) the image of the indicated component lies in a single
+component of the host. Under~\eqref{eq:finite} we prove (i) and (ii-a)
+below.
+Under~\eqref{eq:large}, Theorem~5 (Antichain theorem)
+of~\cite{companion} gives (i) and (ii-b), with \(c\) depending only on
+\(\delta\) and all types of size at most \(b-1\). Its parameter \(q\)
+is our \(D\). The directions of its choices are fixed before forming
+\(\X_0\). We use that theorem solely for this antichain, without any
+assertion there about how to choose the \(b\)-edge types.
+If only the top coefficient is required, take \(\A=\varnothing\),
+omit (i), and use (ii-a) vacuously.
+
+\subsection{Signed containment counts}
+
+For a fixed placement of \(H\) write
+\[
+ M_H(\X)=\sum_{\substack{G\in\X\\E(H)\subseteq E(G)}}(-1)^{e(G)}.
+\]
+For an edge subset \(J\), we use \(M_J\) with the same meaning, omitting
+isolated vertices from its pattern. Then \(M_\varnothing=T\), and
+inclusion-exclusion gives
+\begin{equation}\label{eq:tri}
+ a(H)=(-1)^{N-e(H)}\sum_{J\subseteq E(H)}(-1)^{|J|}M_J .
+\end{equation}
+Indeed the sum keeps just the accepted graphs avoiding all edges of \(H\).
+At fixed \(T\) the conversion between the desired \(a(H)\) and \(M_H\)
+is triangular in \(e(H)\), with diagonal \((-1)^N\). It respects
+isomorphism, including the multiplicities of subpatterns in the sum.
+It is valid over \(\Z/p^k\Z\). One must use the actual \(T\) here, since
+\(a_E\bmod p^K\) alone can leave \(T\bmod p^k\) undetermined for \(K<k\).
+
+Let \(\inj(H,G)\) count edge-preserving injections. Adding \(G\)
+changes \(M_H\) by
+\begin{equation}\label{eq:KM}
+ (-1)^{e(G)}\frac{(p-v(H))!}{\abs{\Aut G}}\inj(H,G).
+\end{equation}
+Each injection extends to \((p-v(H))!\) identifications, and each
+labeled host is counted \(\abs{\Aut G}\) times. The full expression is
+an integer. Its unsigned value is a Kramer--Mesner entry
+\cite[Theorem 2.1]{KM}, with the orbit count as in
+\cite[Lemmas 2--3]{BKLW}. We do not divide by \(\abs{\Aut H}\).
+
+Using several edge counts matters here. If all changes were at one size
+\(j\), an edge set \(J\) of size \(t-1\) would satisfy
+\[
+ \sum_{\substack{H\supset J\\ |H|=t}}\Delta M_H
+  =(j-t+1)\Delta M_J
+\]
+with the sum over labeled edge sets. For \(2\le t\le D<p\), keeping the
+preceding rank fixed would rule out the all-ones increment modulo \(p\),
+since \(N-t+1\not\equiv0\pmod p\). For \(t=1\), preserving the integer
+\(T\) forces the common increment at every single edge to be zero.
+The related lifting theorem of Graver and Jurkat~\cite[Section 4.3]{GJ}
+maps fixed-size null designs onto null designs at the next rank in
+their parameter range. Here each type at the next rank needs its own
+arbitrary target.
+
+\subsection{An explicit antichain for all primes from 53}
+
+\begin{proposition}\label{prop:explicit}
+In the range~\eqref{eq:finite} there is an antichain satisfying (i)
+and (ii-a).
+\end{proposition}
+
+\begin{proof}
+The parameter bounds give
+\begin{equation}\label{eq:D}
+ D\ge 2k+6,\qquad D\ge D_0\ge8,\qquad
+ 11D+5+4k\le2p<11D+16+4k.
+\end{equation}
+For the second inequality use \(26k\le2p-71\) in the formula for \(D\).
+
+\term{Positions and marks}
+Take ordered lists \(P=(u_1,\ldots,u_{2D})\) and
+\(W=(w_1,\ldots,w_{2D})\), vertices \(A_1,A_2,C\) and \(5+2k\)
+leaves at \(C\), all disjoint. The remaining \(p-4D-8-2k\) vertices
+are isolated. This number is nonnegative by~\eqref{eq:D}.
+Join \(A_1\) to all of \(P\) and \(A_2\) to all of \(W\).
+Use the path
+\[
+ u_1,w_1,u_2,w_2,\ldots,u_{2D},w_{2D}
+\]
+for the edges between the lists.
+
+For each \(F\in\mathcal H_D\) fix a placement on \(P\) and order its
+edges \(f_1,\ldots,f_t\), where \(t=e(F)\). Allocate \(p^k-1\) copies
+to \(F\). Each copy has a distinct mark \(Q\), a set of \(D+2k\) edges
+within \(W\), different across all \(F\) and copies. For each
+\(I\subseteq\{1,\ldots,t\}\) use all edges of \(Q\), include the edges
+\(f_i\) with \(i\in I\), and join \(C\) to one vertex from each of the
+\(D\) pairs in \(W\). The vertex is \(w_{2i}\) for \(i\in I\) and
+\(w_{2i-1}\) otherwise, including \(i>t\). Use no other edges.
+The resulting graph \(G_I\) for that copy has
+\[
+ L_0+|I|\text{ edges},\qquad L_0=10D+4+4k,\qquad L_0+t\le b.
+\]
+Equality is possible. For \(p=109,\ k=1,\ D=19\) the maximum here
+is \(217=b\). Accepting everything through \(b-1\) at the outset would
+already include some of the optional types.
+
+\term{Supply of marks}
+Put \(R=\binom{2D}2\). Every \(F\) fits on \(2D\) vertices. The
+number of marks needed is at most
+\[
+ (p^k-1)\sum_{i=0}^D\binom Ri<2p^k\binom RD ,
+\]
+since the downward ratios are at most \(D/(R-D+1)<1/2\).
+For \(k=1\),
+\[
+ \frac{\binom R{D+2}}{\binom RD}
+ =\frac{(R-D)(R-D-1)}{(D+1)(D+2)}
+ \ge \frac{16D^2}{9}>11D+20>2p ,
+\]
+using \(R-D-1\ge4D(D+2)/3\) for \(D\ge8\).
+For \(k\ge2\) we have \(D\ge10\) and \(2k\le D-6\), so each of
+the \(2k\) successive upward ratios is at least
+\((R-D-2k+1)/(D+2k)\ge D\). Also \(2p<13D+4\), whence
+\[
+ D^2/p>2D^2/(13D+4)\ge200/134>\sqrt2 .
+\]
+Thus \(D^{2k}>2p^k\), giving enough marks in both cases.
+
+\term{Containment}
+The degrees of \(A_1,A_2,C\) are \(2D,2D,D+5+2k\), respectively.
+All other degrees are at most \(D+4+2k\), and \(D+5+2k<2D\).
+An embedding must send the two highest vertices to the two highest
+vertices and \(C\) to \(C\). Equality of their neighborhood sizes
+forces the lists to map onto the lists. They cannot be interchanged,
+as \(W\) contains \(D+2k>D\) internal edges and \(P\) contains at most
+\(D\). The path between the lists maps onto itself. Its reversal
+interchanges lists, so every position is fixed. The marks have equal
+size, forcing equality and hence the same \(F\) and copy. The neighbors
+of \(C\) in \(W\) recover \(I\). This proves incomparability of all the
+distinct choices. The only remaining permutations are those of the
+leaves and isolated vertices, independently. Thus
+\[
+ \abs{\Aut G_I}=c_0=(5+2k)!\,(p-4D-8-2k)!,\qquad p\nmid c_0.
+\]
+The vertex \(A_2\) witnesses (ii-a), since \(W\) contains the mark.
+
+\term{Adding a whole copy}
+Take all \(2^t\) types belonging to a chosen copy together.
+Before relabeling, this signed difference is the elementary product
+form of a nonuniform \([t-1]\)-trade
+\cite[Lemma 4]{GKKK}, with minimum support as in
+\cite[Theorem 1]{FP}. Its ground set is the edge set. Each switch
+replaces one edge at \(C\) by the other edge of its pair together with
+\(f_i\). These edge sets for different switches are disjoint, even
+though endpoints may be shared.
+
+The change of \(T\) is exactly \((-1)^{L_0}(M/c_0)(1-1)^t=0\).
+By~\eqref{eq:KM} the change in \(M_H\) is
+\[
+ (-1)^{L_0}\frac{(p-v(H))!}{c_0}
+  \sum_{I\subseteq\{1,\ldots,t\}}(-1)^{|I|}\inj(H,G_I).
+\]
+For a given injection, edge preservation is a product of \(e(H)\)
+factors in \(0,1,x_i,1-x_i\), where \(x_i=1_{\{i\in I\}}\).
+If any index is unused its two choices cancel. Hence the change
+vanishes for \(e(H)<t\). At \(e(H)=t\), every surviving injection
+must use exactly one variable edge for each index, and no fixed edge.
+
+If an image edge at \(C\) is used, take the least such index and move
+its endpoint in \(W\) to the other position in that pair. The other
+position is unused, since all image edges are variable, each index is
+used once and \(H\) has no isolated vertices. The moved endpoint has
+only this incident image edge. This involution on injections swaps
+\(x_i\) and \(1-x_i\), giving opposite signed sums. All remaining
+injections map the \(t\) edges bijectively onto those of \(F\), hence
+are isomorphisms onto \(F\). The increment at this rank is zero except
+at \(H=F\), where it is
+\begin{equation}\label{eq:diag}
+ (-1)^{L_0+t}\frac{(p-v(F))!}{c_0}\abs{\Aut F}.
+\end{equation}
+This integer is a unit modulo \(p^k\), as \(0<v(F)\le2D<p\).
+It is the same for every copy of \(F\).
+
+Now start with any allowed choices from \(\U\). Use their actual
+integer \(T\) in~\eqref{eq:tri}. In increasing order \(t=1,\ldots,D\),
+correct the signed counts at rank \(t\) by taking from \(0\) to
+\(p^k-1\) copies of each \(F\) with \(t\) edges. Equation~\eqref{eq:diag}
+makes every correction possible, including corrections for contributions
+at this rank from earlier choices. No preceding rank or the integer
+\(T\) changes. This proves (i).
+\end{proof}
+
+
+\section{An arithmetic progression of available weights}\label{sec:progress}
+
+Use either (ii-a) with \(p\ge53\) or (ii-b) with \(p\) sufficiently
+large for the fixed \(c\). Let \(W_{\rm tot}=\sum_{G\in\U}g(G)\).
+The central assertion concerns only the \(b\)-edge types. Condition (i)
+will be used once, after this assertion has fixed \(T\).
+
+\begin{proposition}\label{prop:progress}
+The subset sums of the weights from \(\U\) contain a progression of
+multiples of a positive integer \(d\), of common difference \(d\),
+with first term \(LM\) and last term \(Y\) satisfying
+\begin{align}
+ 0\le L\le2p^2,\qquad &d\mid M,\qquad v_p(d)=1,\qquad
+ d\le p^{34},\qquad d\le p^{29+o(1)},\label{eq:d}\\
+ &Y-LM\ \ge\ W_{\rm tot}-(2L+d-1)M>B/2.\label{eq:span}
+\end{align}
+The asymptotic estimate on \(d\) holds as \(p\) tends to infinity.
+\end{proposition}
+
+\subsection{How much weight remains}
+
+For a uniform labeled \(b\)-edge graph, the probability of maximum
+degree at least \(h\) is at most
+\begin{equation}\label{eq:bad}
+ \eta=p\left(\frac{4\ee}{h}\right)^h .
+\end{equation}
+Indeed a union bound over vertices and choices of incident edges gives
+\(p\binom{p-1}h(b)_h/(N)_h\le\eta\). This bounds the probability
+of containing any member of \(\A\). By taking uniform subsets of these
+\(b\) edges, the same bound holds at all sizes \(j\le b\).
+Either choice of \(h\) gives \(\eta=o(p^{-A})\) for every fixed \(A>0\).
+In (ii-a),
+\[
+ 13D_0-7\le2p\le13D_0+5,\qquad
+ h\ge16,\qquad p\le7h/2 .
+\]
+Using \(4\ee<11\) yields
+\[
+ \eta\le(7h/2)(11/h)^h
+       \le56(11/16)^{16}<1/6 .
+\]
+The middle expression decreases for integers \(h\ge16\), by taking
+successive ratios. In (ii-b) we also have \(\eta<1/6\) for sufficiently
+large \(p\). At most \(6pM\) labeled \(b\)-edge graphs are forced by
+deleting one edge from a labeled top graph, even using \(3M\) as a
+crude bound for the latter count. Consequently
+\begin{equation}\label{eq:W}
+ W_{\rm tot}\ge (1-\eta)B-6pM\ge(5/6)B-6pM .
+\end{equation}
+We must also check membership in \(\U\) separately for every special
+type used to build the progression.
+
+\subsection{A sufficient supply of types}
+
+\begin{lemma}\label{lem:splice}
+Suppose two disjoint families of types in \(\U\) have combined weight
+\(wZ\), and their subset sums contain every multiple of \(w\) from
+\(0\) to \(wZ\). A third, disjoint family of \(L\) types has subset
+sums representing every multiple of \(d\) modulo \(w\).
+Assume \(d\mid w\mid M\) and \(Z-LM\ge M\). Then the subset sums of
+all available weights contain a progression with first term \(LM\),
+difference \(d\), and span at least \(W_{\rm tot}-(2L+d-1)M\).
+\end{lemma}
+
+\begin{proof}
+Every multiple \(x\) of \(d\) in \([LM,wZ]\) has a representative
+\(y\equiv x\pmod w\) from the third family with \(0\le y\le LM\).
+Then \(x-y\) is supplied by the first two. The number of steps in this
+progression is \((wZ-LM)/d\ge Z-LM\ge M\).
+
+Set aside all three families, including every third-family type, since
+the representative may depend on \(x\). Whenever at least \(d\) other
+types remain, take \(d\) of their weights in any order. Among the
+\(d+1\) prefix sums starting with zero, two coincide modulo \(d\).
+Remove just the intervening nonempty block. This is the elementary cyclic
+case of the Davenport constant bound~\cite[Theorem 3.1]{GG}.
+Its weight \(du\) has \(1\le u\le M\). Taking the block or omitting it
+joins the current progression to its translate by \(u\) steps with no
+gap. This is the same finite interval argument as in Brown's completeness
+criterion~\cite[Section 1]{Brown}. At most \(d-1\) unused types remain.
+The span is therefore at least
+\[
+ (wZ-LM)+(W_{\rm tot}-wZ-LM)-(d-1)M
+   =W_{\rm tot}-(2L+d-1)M .\qedhere
+\]
+\end{proof}
+
+Sections~\ref{sec:cores} and~\ref{sec:aux} construct the three families.
+Section~\ref{sec:step} bounds \(d\).
+
+
+\section{Two families of rigid cores}\label{sec:cores}
+
+\subsection{An alternating path}
+
+For \(m\ge23\) put \(j=\lfloor(m-1)/2\rfloor\). Use the path
+\begin{equation}\label{eq:path}
+ x_0,w_1,x_1,w_2,\ldots,w_j,x_j
+\end{equation}
+with an extra vertex \(z\) prepended and joined to \(x_0\) when \(m\)
+is even. The two endpoints will be called anchors. Add edges only
+among the \(w\)'s. Require \(w_1w_2,w_1w_3,w_1w_4\) and forbid
+\(w_{j-1}w_j\).
+
+The original path is the unique spanning path as an edge set. Its two
+endpoints are the only vertices of degree one, and all path edges
+are forced by these endpoints and the internal \(x\)'s of degree two.
+For odd \(m\) the reversal takes \(w_1w_2\) to the forbidden edge.
+For even \(m\) it sends \(w_1\), of degree at least five, to
+\(x_{j-1}\), of degree two. Hence isomorphisms between such graphs
+preserve every position. In particular each graph is rigid.
+
+First take exactly \(m\) added edges. Write \(H_m\) for any such
+core, with \(2m-1\) edges. There are
+\[
+ C_m=\binom{R_m}{m-3},\qquad R_m=\binom j2-4
+\]
+different types. Since \(j\ge11,\ m\le2j+2\), we have
+\(R_m\ge2m-5\). Thus \(C_m\ge2^{m-3}\) by
+\(\binom nk\ge(n/k)^k\). The numbers \(C_m\) are nondecreasing even
+across consecutive odd and even orders, since
+\(\binom{R_m}{m-2}\ge\binom{R_m}{m-3}\) and \(R_{m+1}\ge R_m\).
+
+Define the starting order and weight by
+\begin{equation}\label{eq:s}
+ s=\min\{m\ge23:\ m\text{ odd},\ C_m\ge p\},\qquad
+ w_m=(p)_m,\qquad w=w_s .
+\end{equation}
+If \(s>23\), then \(p>C_{s-2}\ge2^{s-5}\), so
+\[
+ p>2^{20},\qquad s<5+\log_2p<p/4.
+\]
+The last inequality follows from \(2^x>4(x+5)\) for \(x\ge20\).
+In particular \(s=O(\log p)\).
+
+\subsection{The orders used in the two ranges}
+
+We switch families at the odd order \(m_0\) and stop at \(m_1\),
+as given in the table.
+\[
+\begin{array}{c@{\qquad}cc}
+\toprule
+ \text{condition}&m_0&m_1\\
+\midrule
+ \text{(ii-a)}&4D_0-3&p\\
+ \text{(ii-b)}&2\lceil3\sqrt p\rceil+1&
+    \text{largest odd integer at most }p^{4/5}\\
+\bottomrule
+\end{array}
+\]
+In (ii-a), \(p/2\le m_0<p\) follows from the bounds on \(2p\)
+in Section~\ref{sec:progress} and \(D_0\ge8\).
+If \(s=23\) then \(s<m_0\), since \(m_0\ge29\).
+Otherwise \(s<p/4\). In (ii-b), \(s<m_0<m_1<h\) for sufficiently
+large \(p\).
+
+\term{First family}
+Use every integer \(s\le m<m_0\), including even orders. To each \(H_m\)
+add \(p-m\) new vertices, each adjacent just to both anchors. The result
+is connected with \(2m-1+2(p-m)=b\) edges. The anchors have degree
+\(p-m+1\), their common neighbors are exactly the new vertices, and
+each anchor has independent open neighborhood. Indeed their original
+neighbors on the path are distinct and neither is the other anchor.
+Every other vertex has degree at most \(j+1\).
+
+In (ii-a) we have \(j+1\le2D_0-2<h\), whereas
+\[
+ p-m+1\ge p-4D_0+5\ge(5D_0+3)/2>h .
+\]
+Thus the required neighborhood in (ii-a) cannot occur.
+In (ii-b) the anchors again have strictly highest degree since
+\(m=O(\sqrt p)\). Every edge meets the original core, so any matching
+has size at most \(m<cp\). This excludes (ii-b).
+Each graph has degree at least five somewhere, so cannot be forced by
+a top graph. Hence all are in \(\U\).
+
+Recovering the anchors and deleting their common neighbors recovers
+\(m\) and the rigid core, even in the even-order case. The automorphism
+group has order \((p-m)!\). This gives \(C_m\ge p\) different types
+of weight \(w_m\) at each order.
+
+\term{Second family}
+Use odd \(m_0\le m\le m_1\). On~\eqref{eq:path} add \(2p-m\)
+edges among the \(w\)'s with the same three required edges and one
+forbidden edge. Add \(p-m\) isolated vertices, giving \(b\) edges in
+all. Again the weight is \(w_m\), by path rigidity. The number of
+isolates distinguishes different orders. Even if \(m=p\), the two
+degree-one vertices distinguish these graphs from the first family,
+which has none.
+
+In (ii-a), \(j=(m-1)/2\ge2D_0-2\ge14\). Allow added edges only at
+cyclic distances \(1,\ldots,6\) in the list \(w_1,\ldots,w_j\).
+These form a 12-regular graph with \(6j\) edges including the four
+specified pairs. The maximum degree of the result lies between 5 and
+14, so it belongs to \(\U\). The number of types at order \(m\) is
+\begin{equation}\label{eq:Am}
+ A_m=\binom{3m-7}{2p-m-3}.
+\end{equation}
+The upper entry is at least \(12D_0-16\ge p\), the lower entry is
+at least \(p-3\), and their difference is
+\[
+ 4m-4-2p\ge16D_0-16-2p\ge3D_0-21\ge3 .
+\]
+Thus \(A_m\ge\binom p3\ge p^2\).
+
+In (ii-b), allow all pairs among the \(w\)'s subject to the same four
+constraints. The maximum degree is at least five and below \(h\),
+so these types also belong to \(\U\). Now
+\[
+ A_m=\binom{\binom j2-4}{2p-m-3}\ge p^2 ,
+\]
+since \(j\ge3\sqrt p\) gives upper entry at least \(4p\) for all
+sufficiently large \(p\), and the lower entry lies in \([p-3,2p]\).
+At the last order,
+\begin{equation}\label{eq:last-asy}
+ \log A_{m_1}\ge (2p-m_1-3)
+     \log\frac{\binom{(m_1-1)/2}2-4}{2p-m_1-3}
+     =(6/5+o(1))p\log p .
+\end{equation}
+
+\subsection{Length of the initial progression}
+
+The consecutive weights in the first family have ratio \(p-m\le p\),
+including the passage from \(m_0-1\) to \(m_0\). In the second family
+the ratio is \((p-m)(p-m-1)\le p^2\).
+These ratios are integers. There are at least as many types at each
+order as the ratio to the next weight. After division by \(w\) we
+start with unit weights. Inductively, the available interval has length
+at least the next normalized weight, so adjoining its copies one at a
+time leaves no gaps. The combined subset sums are precisely
+\[
+ 0,w,2w,\ldots,wZ,\qquad
+ wZ=\text{total weight of the two families}.
+\]
+In particular \(Z\ge A_{m_1}w_{m_1}/w\).
+
+We verify \(Z-LM\ge M\) for the third family below, using only that
+\(L\le2p^2\) and \(L=0\) when \(s=23\). In (ii-b),
+\eqref{eq:last-asy} and \(w_{m_1}\ge w\) give \(Z>p^3M\) eventually.
+In (ii-a) one has \(w_{m_1}=M\). If \(s=23\), set
+\(f(p)=\binom{3p-7}{p-3}/(p)_{23}\). For integers \(p\ge53\),
+\[
+ \frac{f(p+1)}{f(p)}
+ =\frac{(3p-4)(3p-5)(3p-6)}{(p-2)(2p-2)(2p-3)}
+     \frac{p-22}{p+1}>1 .
+\]
+Indeed \((3p-6)/(p-2)=3\), the other two ratios in the first fraction
+exceed one, and the last ratio exceeds \(1/2\).
+Direct integer evaluation gives \(\lfloor f(53)\rfloor=2782\), so
+\(Z\ge M\).
+
+If \(s>23\), write \(x=\log_2 p>20\).
+The inequality \(2^x-3>x(x+8)\) holds at \(20\) and persists by
+differentiation. Since \(s<x+5\), this implies
+\(p-3>(s+3)\log_2 p\). Thus
+\[
+ A_p\ge\left(\frac{3p-7}{p-3}\right)^{p-3}
+       >2^{p-3}>p^{s+3}\ge w p^3 .
+\]
+Again \(Z>p^3M\), as needed.
+
+
+\section{Auxiliary components and residues}\label{sec:aux}
+
+We now supply weights with prescribed additive orders modulo \(w\).
+All objects will be actual, distinct \(b\)-edge types in \(\U\).
+
+\subsection{Selecting primes and building the third family}
+
+Use each prime \(q\ge11,\ q\ne p\) for which some integer
+\(23\le r<s\) satisfies
+\begin{equation}\label{eq:eligible}
+ a=v_q(p-r),\qquad n=q^a\ge2s,\qquad
+ \beta=v_q((s-r-1)!),\qquad
+ \beta=0\ \text{or}\ a\ge\beta+3.
+\end{equation}
+Such \(r\) is unique for a given \(q\), since the difference of two
+positions would be divisible by the smaller of their powers, which
+is at least \(2s\). Different primes may use the same position.
+Put
+\[
+ u=n/q=q^{a-1},\qquad t=p-r-n .
+\]
+As \(p-r\) is a positive multiple of \(n\), either \(t=0\) or
+\(t\ge n\). Take one core \(H_r\), add \(t\) vertices each adjacent
+just to both anchors, and take the disjoint union with \(u\) connected
+4-regular components on \(q\) vertices from Lemma~\ref{lem:circ}.
+The vertex and edge counts are
+\[
+ r+t+n=p,\qquad (2r-1)+2t+2n=b .
+\]
+The core component is distinguished by its average degree below four
+and has maximum degree at least five. If \(t>0\), the anchors have
+strictly highest degree since \(t\ge2s>r\). Their common neighborhood
+recovers the added vertices. If \(t=0\), the component is already
+rigid. In both cases its automorphism group has order \(t!\).
+
+All these types belong to \(\U\). They avoid the prescribed top types
+by the degree bound. In (ii-a), only the anchors can have degree at
+least \(h\), and their neighborhoods are independent. In (ii-b),
+only the core component can contain a vertex of degree at least \(h\),
+and every edge of that component meets the core of order \(r<s\).
+Its matching number is at most \(r<cp\). The graphs are disconnected
+and have no isolated vertices, distinguishing them from both earlier
+families. The order of the 4-regular components recovers \(q\), even
+when different primes use the same \(r\).
+
+Fix two different full types \(Q_1,Q_2\) of order \(q\). For a fixed
+core and each \(1\le i<u\), use \(i\) copies of \(Q_1\) and \(u-i\)
+copies of \(Q_2\). Also take \(q-1\) types in which the 4-regular
+components are all identical. For these last choices vary the core
+and the repeated type. There are at least
+\[
+ C_r\lfloor(q-3)/4\rfloor\ge8\lfloor(q-3)/4\rfloor\ge q-1
+\]
+possibilities. The recovery just proved and the component multiset
+show that no type is used twice. Since identical components can be
+permuted, their internal group orders being \(2q\), the weights are
+\begin{equation}\label{eq:gi}
+ g_i=\frac{M}{t!(2q)^u i!(u-i)!}=g_0\binom ui,\qquad 0\le i<u .
+\end{equation}
+Here \(g_0\) occurs \(q-1\) times. Each selected \(q\) uses \(u+q-2\) types.
+The total number \(L\) of types in this family is at most \(2p^2\),
+since \(u,q\le p\). For \(s=23\) there is no eligible position and
+\(L=0\).
+
+\subsection{Additive orders}
+
+For every prime \(\ell\ne q\) we have \(v_\ell(g_i)\ge v_\ell(w)\). Indeed
+\(p-s-t=n+r-s\ge n/2\ge2u\), so \((p-s)!/t!\) is divisible by
+\((2u)!\), hence by \(2^u u!\). Consequently the only possible prime
+in the reduced denominator of \(g_0/w\) is \(q\), and the same holds
+for \(g_i/w\).
+
+At \(q\), factor
+\[
+ g_0=(p)_r\binom{p-r}n\frac{n!}{(2q)^u u!}.
+\]
+The last factor has valuation zero because
+\(v_q(n!)=u+v_q(u!)\). The binomial coefficient is a unit at \(q\).
+In its product expansion, \((p-r)/n\) is a unit and both \(p-r-j\)
+and \(n-j\) have valuation \(v_q(j)\) for \(1\le j<n\). The same
+comparison for the \(s-r-1\) factors following \(p-r\) in \(w\) gives
+\[
+ v_q(g_0)=v_q((p)_r),\qquad
+ v_q(w)=v_q((p)_r)+a+\beta .
+\]
+Also \(v_q\binom ui=a-1-v_q(i)\) for \(1\le i<u\), by factoring out
+\(u/i\) and comparing \(u-j\) with \(j\) for \(1\le j<i\).
+Therefore the exact additive orders in \(\Z/w\Z\) are
+\begin{equation}\label{eq:orders}
+ \frac{w}{\gcd(w,g_0)}=q^{a+\beta},\qquad
+ \frac{w}{\gcd(w,g_i)}=q^{\beta+1+v_q(i)}\quad(1\le i<u).
+\end{equation}
+
+\subsection{Covering the subgroups}
+
+In a cyclic group of order \(m\), the subset sums of any \(m-1\)
+generators cover the group, even with repeated values. Begin with the
+empty sum. For any nonempty proper set, translation by a generator
+cannot preserve that set, so taking its union with the translate adds
+at least one element. If a subgroup has already been covered, we can
+apply the same argument to the next objects in a quotient and then
+fill the cosets using the earlier objects.
+
+For \(a=1\), condition~\eqref{eq:eligible} forces \(\beta=0\).
+The \(q-1\) objects of weight \(g_0\) suffice. Suppose \(a\ge2\).
+First use the \((q-1)q^{a-2}\) indices \(i\) prime to \(q\).
+They give generators of the unique subgroup of order \(q^{\beta+1}\).
+There are at least \(q^{\beta+1}-1\) such indices, by \(a\ge2\) if
+\(\beta=0\) and by \(a\ge\beta+3\) otherwise. Next, for each
+\(j=1,\ldots,a-2\) in order, the indices with \(v_q(i)=j\) give
+\((q-1)q^{a-2-j}\ge q-1\) generators modulo the preceding subgroup
+for the next quotient of order \(q\). The \(q-1\) objects of weight
+\(g_0\) give the last factor \(q\). This covers the subgroup of order
+\(q^{a+\beta}\).
+
+Different primes use disjoint objects and their subgroups have
+coprime orders. Thus the subset sums of this third family represent
+all multiples of
+\begin{equation}\label{eq:ddef}
+ d=\frac{w}{\prod_{q\ {\rm selected}}q^{a+\beta}}
+\end{equation}
+modulo \(w\), with the exponents taken for each selected prime.
+In particular \(d\mid w\mid M\) and \(v_p(d)=1\), since \(s<p\)
+and \(p\) was excluded.
+
+
+\section{Bounding the remaining difference}\label{sec:step}
+
+\begin{lemma}\label{lem:d}
+With \(s\) as in~\eqref{eq:s}, the integer in~\eqref{eq:ddef} satisfies
+\(d\le p^{34}\) and \(d\le p^{29+o(1)}\).
+\end{lemma}
+
+\begin{proof}
+For \(s\le34\) the finite bound follows from \(d\le w\le p^s\).
+Assume \(s\ge35\) and let
+\(\Lambda(v)=\lcm(1,\ldots,v)\). We claim
+\begin{equation}\label{eq:fact}
+ d\le p^{27}(s-1)!\,(s-24)!\,\Lambda(2s)\Lambda(s-24).
+\end{equation}
+For each prime \(q\mid w\), let \(a_q\) be the maximum of \(v_q(p-i)\)
+over \(0\le i<s\), attained at \(r\). For \(i\ne r\),
+\(v_q(p-i)\le v_q(|i-r|)\) by subtraction. Hence
+\[
+ v_q(w)\le a_q+v_q(r!(s-1-r)!)\le a_q+v_q((s-1)!).
+\]
+The last factorial covers the second terms simultaneously.
+
+For the highest powers \(q^{a_q}\) we bound what can remain in \(d\).
+The four primes at most seven cost at most \(p^4\). Among the others
+with \(r<23\), the product at each position divides \(p-r\), for a
+combined cost at most \(p^{23}\), including \(q=p\).
+Among the remaining primes, all powers below \(2s\) divide
+\(\Lambda(2s)\). For a power at least \(2s\), the position is unique.
+If selected, the power was fully removed. Otherwise~\eqref{eq:eligible}
+gives \(\beta>0\), hence \(q\le s-r-1\le s-24\), and
+\[
+ a_q\le\beta+2\le v_q((s-24)!)+2 .
+\]
+The two extra factors of \(q\) fit in \(\Lambda(2s)\Lambda(s-24)\).
+These primes are disjoint from the ones whose highest powers were
+below \(2s\). This proves~\eqref{eq:fact}.
+
+We use \(\Lambda(v)\le4^v\). For \(v\ge2\),
+\(\Lambda(v)/\Lambda(\lceil v/2\rceil)\) divides
+\(\binom v{\lfloor v/2\rfloor}\), since each prime power in
+\((\lceil v/2\rceil,v]\) contributes one to the binomial valuation
+and all other contributions are nonnegative. For \(v=2j\) this
+binomial is at most \(4^j\), and for \(v=2j+1\) the two equal
+central entries are each at most \(4^j\). Induction gives the claim.
+
+By the arithmetic-geometric mean inequality, the factors in
+\eqref{eq:fact} after \(p^{27}\) are bounded by
+\[
+ (s/2)^{2s-25}4^{3s-24}.
+\]
+On the other hand the minimality of \(s\) and \(s\ge35\) give
+\begin{equation}\label{eq:sest}
+ p>C_{s-2}\ge
+ \left(\frac{s-3}{8}-\frac4{s-5}\right)^{s-5}
+ \ge (s/10)^{s-5}.
+\end{equation}
+For an explicit comparison, divide the seventh power of the last
+expression by the preceding upper bound. The ratio is
+\[
+ 2^{15}10^{21}\left(\frac{s^5}{16\cdot10^7}\right)^{s-2}>1.
+\]
+The parenthesis exceeds one for \(s\ge44\). For \(35\le s\le43\) it
+exceeds \(1/4\), so the ratio is greater than \(10^{21}/2^{67}>1\).
+This gives \(d\le p^{34}\).
+
+Finally \(s\to\infty\) as \(p\to\infty\), and~\eqref{eq:sest} implies
+\(s\log s\le(1+o(1))\log p\) and \(s=o(\log p)\).
+Using~\eqref{eq:fact} again,
+\[
+ \log d\le27\log p+2s\log s+O(s)\le(29+o(1))\log p .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:progress}]
+Use the first two families from Section~\ref{sec:cores} and the third
+family from Section~\ref{sec:aux} in Lemma~\ref{lem:splice}.
+The length condition \(Z-LM\ge M\) was checked at the end of
+Section~\ref{sec:cores}. Equation~\eqref{eq:ddef} and Lemma~\ref{lem:d} give~\eqref{eq:d}. By~\eqref{eq:W} and
+\eqref{eq:size} the span is at least
+\[
+ (5/6)B-(6p+2L+d-1)M
+ \ge(5/6)B-2p^{34}M>B/2.
+\]
+This proves~\eqref{eq:span}.
+\end{proof}
+
+
+\section{Choosing the top coefficient}\label{sec:finish}
+
+\begin{proof}[Proof of Theorem~\ref{th:finite} and Corollary~\ref{cor:large}]
+Fix \(\A\) as in Section~\ref{sec:interface}, using
+Proposition~\ref{prop:explicit} for~\eqref{eq:finite} and
+\cite[Theorem 5]{companion} for~\eqref{eq:large}. Form \(\X_0,\U\)
+and put \(T_0=T(\X_0)\). By~\eqref{eq:trace}, \(p\mid T_0\).
+Adding types from \(\U\) of combined weight \(x\) changes \(T_0\)
+to \(T_0-x\), since \(b\) is odd. On the progression of
+Proposition~\ref{prop:progress}, write \(x=dz\). We need
+\begin{equation}\label{eq:congruence}
+ T_0-dz\equiv(-1)^N\alpha\pmod{p^K}.
+\end{equation}
+After dividing by \(p\) this determines one residue class of \(z\)
+modulo \(p^{K-1}\), because \(d/p\) is a unit. When \(K=1\) every
+\(z\) qualifies. The number of points in the progression exceeds
+\[
+ B/(2d)\ge2p^{K-1},
+\]
+since \(K\le\log_p B-34\) and \(4d\le p^{35}\).
+There are at least two possible values of \(x\) and at most one can
+give zero over the integers.
+
+To obtain the absolute value as well, take the \emph{largest} \(x\)
+in the proved progression satisfying~\eqref{eq:congruence}.
+Then \(Y-x<dp^{K-1}\), and~\eqref{eq:span} gives
+\begin{equation}\label{eq:unused}
+ W_{\rm tot}-x\le(2L+d-1)M+dp^{K-1}.
+\end{equation}
+Compare the family obtained so far with the reference family of
+Section~\ref{sec:fixed}. Its missing labeled graphs either contain a
+member of \(\A\) or are unselected graphs from \(\U\).
+The total number in the first category is at most
+\[
+ \eta\sum_{j=0}^b\binom Nj\le(10/9)\eta B ,
+\]
+because the downward ratios are at most \(b/(N-b+1)<1/10\).
+By Lemma~\ref{lem:bound}, the reference family minimizes \(T\).
+Every missing graph changes the signed count by at most one, so for
+\(T=T_0-x\) we have
+\begin{equation}\label{eq:deficit}
+ 0\le T+U\le (10/9)\eta B+(2L+d-1)M+dp^{K-1}.
+\end{equation}
+The first two terms in~\eqref{eq:deficit} are \(o(Bp^{-A})\) for
+every fixed \(A>0\). By Lemma~\ref{lem:d} and
+\(p^{K-1}\le B/p^{35}\), the last is at most \(Bp^{-6+o(1)}\).
+This gives \(T+U<B/10^{12}\) for sufficiently large \(p\) in
+the range~\eqref{eq:large}.
+
+For the explicit range~\eqref{eq:finite}, we count two disjoint stars.
+In each member of the antichain of Proposition~\ref{prop:explicit},
+the centers \(A_1,A_2\) have disjoint neighbor sets \(P,W\) of size
+\(2D\ge h\), both outside the pair. Even after adding edges, we can
+choose \(h\) of the original neighbors of each center, keeping the
+two sets disjoint. Order the centers by label. For a given pair,
+the two sets can be chosen in \((p-2)_{2h}/(h!)^2\) ways, each
+specifying \(2h\) distinct edges. A union bound on the uniform
+\(b\)-edge graph therefore lets us replace \(\eta\) in~\eqref{eq:deficit}
+by
+\[
+ \eta_*=\binom p2\frac{(p-2)_{2h}}{(h!)^2}
+                 \frac{(b)_{2h}}{(N)_{2h}} .
+\]
+The same bound holds at lower ranks by taking prefixes of a random
+edge ordering. For \(h<20\) the only primes in range are \(53,59,61\).
+Substitution gives \((10/9)\eta_*<543\cdot10^{-15}\) in each case.
+Indeed \(10^{15}(10/9)\eta_*\) lies strictly between \(542\) and
+\(543\) for \(p=53\), and below \(1\) for \(p=59,61\).
+
+For \(h\ge20\), the arithmetic-geometric mean inequality gives
+\((p-2)_{2h}^{1/(2h)}\le p-h-3/2<(5/7)(p-2)\), since \(2p\le7h\).
+Using \((b)_{2h}/(N)_{2h}\le(b/N)^{2h}\) and \((p-2)b/N<4\), we obtain
+\[
+ \frac{10}9\eta_*\le
+ \frac59\left(\frac{7h}{2}\frac{(20/7)^h}{h!}\right)^2<10^{-15}.
+\]
+The last inequality follows by evaluation at \(h=20\) and the
+successive ratio \(20/(7h)\) inside the square.
+
+For \(p\le C_{23}=\binom{51}{20}\) we have \(s=23,\ L=0,\ d<p^{23}\).
+By~\eqref{eq:size} the last two terms of~\eqref{eq:deficit} divided
+by \(B\) sum to less than \(p^{-13}+p^{-12}\).
+For \(p>C_{23}>6\cdot10^{13}\) use \(L\le2p^2\) and \(d\le p^{34}\)
+to obtain the bound \(2p^{-2}+p^{-1}\) for the same normalized sum.
+Both bounds are below \(2\cdot10^{-14}\).
+Thus \(T+U<B/10^{12}\) throughout~\eqref{eq:finite}, also when the
+antichain is empty. In both ranges \(U>9B/10\) forces \(T<0\).
+
+Finally apply (i), keeping this integer \(T\) fixed. The conversion
+\eqref{eq:tri} now uses the chosen \(T\) even if \(K<k\).
+The resulting property has all the required residues and
+\(\abs{a_E}=-T\), so that~\eqref{eq:deficit} gives~\eqref{eq:near}.
+With no nonempty prescriptions the same argument uses the empty
+antichain. Corollary~\ref{cor:max} follows as explained after its
+statement, also in the range~\eqref{eq:large}.
+\end{proof}
+
+\subsection{Degree sequences}
+
+Write \(\deg_{p^j}\X\) for the degree of the multilinear representation
+over \(\Z/p^j\Z\). It is nondecreasing in \(j\), since any coefficient
+surviving at \(j\) survives at \(j+1\).
+
+\begin{corollary}\label{cor:profile}
+In either parameter range, every integer sequence
+\[
+ N-D\le d_1\le\cdots\le d_k\le N,\qquad d_1<N,
+\]
+is realized by a single \(\X\in\C_p(\tau)\) with
+\(\deg_{p^j}\X=d_j\) and real degree \(N\). The bound~\eqref{eq:near}
+can be retained. If \(d_k<N\), one can also have
+\(v_p(a_E)\ge\lfloor\log_p B\rfloor-34\). If the first occurrence of
+\(N\) is at index \(j\), every realization has \(v_p(a_E)=j-1\).
+\end{corollary}
+
+\begin{proof}
+Take \(K=\lfloor\log_p B\rfloor-34\ge k\).
+For each distinct value \(d<N\) occurring, choose the type of a
+matching of size \(N-d\), possible since \(2D\le p-1\).
+Assign its coefficient \(p^{j(d)-1}\) modulo \(p^k\), where \(j(d)\)
+is the first index of \(d\), and set the other controlled nonempty
+coefficients to zero. If \(N\) never occurs take \(\alpha=0\).
+Otherwise take \(\alpha=p^{j(N)-1}\), allowed because \(j(N)\ge2\).
+At each modulus, the largest surviving assigned degree is the
+prescribed one. All uncontrolled degrees are below \(N-D\).
+The first occurrence of \(N\) is exactly the first modulus where
+the top coefficient survives. This also proves necessity of the
+stated valuation in that case.
+\end{proof}
+
+The full real degree forces every deterministic edge-query decision
+tree for a constructed property to have worst-case depth \(N\).
+Indeed a depth-\(r\) tree gives a polynomial of degree at most \(r\)
+by summing the products of the literals on accepting paths and
+multilinearizing. The modular degree sequences concern these particular
+properties. The minimum possible modular degree over all nonconstant
+decreasing properties is a separate question.
+
+\subsection{The first prime and finite checks}
+
+At \(p=53\) one has \(N=1378,\ b=105,\ k=1,\ D=D_0=8\).
+Here \(C_{23}=\binom{51}{20}=77535155627160\), so \(s=23\).
+The first family uses \(23,24,\ldots,28\), and the second uses the odd
+orders \(29,31,\ldots,53\). At \(29\) there are \(14\) positions
+\(w_i\) and \(84\) allowed pairs before imposing the four constraints.
+The first count in~\eqref{eq:Am} is \(\binom{80}{74}\). There is no
+third family. The two endpoint computations are
+\[
+ \left\lfloor\frac{\binom{152}{50}}{(53)_{23}}\right\rfloor=2782,
+ \qquad 53^{92}\le\binom{1378}{105}<53^{93}.
+\]
+They give the initial length and the permitted exponent \(K=58\).
+
+The accompanying standard-library Python program checks the finite
+inequalities, including the endpoints for the two disjoint stars,
+builds examples of the two families and of the antichain,
+and tests the auxiliary residue and interval arguments on finite inputs.
+The checks cover all 5,407 eligible pairs \((p,k)\) with
+\(53\le p\le1009\). Of these, 489 meet the equality
+\(11D+4+4k=b\). The program also counts edge subsets directly
+on \(100\) marked graphs at \(p=53\), up to the rank of each template
+(at most three edges).
+For the residue checks in Section~\ref{sec:aux}, the test inputs use
+separately chosen \(s\), so that nontrivial auxiliary powers occur at
+modest orders. The proof does not depend on these finite checks.
+
+
+\clearpage
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{0.5ex}
+\raggedright
+
+\bibitem{Alspach}
+B. Alspach.
+\href{https://doi.org/10.1016/0095-8956(73)90027-0}{Point-symmetric
+graphs and digraphs of prime order and transitive permutation groups of
+prime degree}. \emph{J. Combin. Theory Ser. B} \textbf{15} (1973), 12--17.
+
+\bibitem{BKLW}
+A. Betten, M. Klin, R. Laue and A. Wassermann.
+\href{https://doi.org/10.1016/S0012-365X(99)90045-6}{Graphical
+\(t\)-designs via polynomial Kramer--Mesner matrices}.
+\emph{Discrete Math.} \textbf{197--198} (1999), 83--109.
+
+\bibitem{BK}
+A. Bj\"orner and G. Kalai.
+\href{https://doi.org/10.1007/BF02392300}{An extended
+Euler--Poincar\'e theorem}.
+\emph{Acta Math.} \textbf{161} (1988), 279--303.
+
+\bibitem{BW}
+K. Bringmann and P. Wellnitz.
+\href{https://arxiv.org/abs/2010.09096v1}{On near-linear-time
+algorithms for dense subset sum}. arXiv:2010.09096v1 (2020).
+
+\bibitem{Brown}
+J. L. Brown, Jr.
+\href{https://www.fq.math.ca/Scanned/16-1/brown1.pdf}{Some
+sequence-to-sequence transformations which preserve completeness}.
+\emph{Fibonacci Quart.} \textbf{16} (1978), 19--22.
+
+\bibitem{DMW}
+S. D\"oring, D. Marx and P. Wellnitz.
+\href{https://arxiv.org/abs/2311.08988v1}{Counting small induced
+subgraphs with edge-monotone properties}. arXiv:2311.08988v1 (2023).
+
+\bibitem{DMW24}
+S. D\"oring, D. Marx and P. Wellnitz.
+\href{https://arxiv.org/abs/2407.06801v1}{From graph properties to
+graph parameters: tight bounds for counting on small subgraphs}.
+arXiv:2407.06801v1 (2024).
+
+\bibitem{Eckhoff}
+J. Eckhoff.
+\href{https://doi.org/10.1007/BF02941422}{Die Euler-Charakteristik
+von Vereinigungen konvexer Mengen im \(R^d\)}.
+\emph{Abh. Math. Sem. Univ. Hamburg} \textbf{50} (1980), 135--146.
+
+\bibitem{FP}
+P. Frankl and J. Pach.
+\href{https://www.renyi.hu/~pfrankl/1983-4.pdf}{On the number of sets
+in a null \(t\)-design}. \emph{European J. Combin.} \textbf{4} (1983),
+21--23.
+
+\bibitem{GG}
+W. Gao and A. Geroldinger.
+\href{https://doi.org/10.1016/j.exmath.2006.07.002}{Zero-sum problems
+in finite abelian groups: a survey}. \emph{Expo. Math.} \textbf{24}
+(2006), 337--369.
+
+\bibitem{GKKK}
+E. Ghorbani, S. Kamali, G. B. Khosrovshahi and D. S. Krotov.
+\href{https://arxiv.org/abs/1810.02296v2}{On the volumes and affine
+types of trades}. arXiv:1810.02296v2 (2020).
+
+\bibitem{GJ}
+J. E. Graver and W. B. Jurkat.
+\href{https://doi.org/10.1016/0097-3165(73)90037-X}{The module
+structure of integral designs}. \emph{J. Combin. Theory Ser. A}
+\textbf{15} (1973), 75--90.
+
+\bibitem{KM}
+E. S. Kramer and D. M. Mesner.
+\href{https://doi.org/10.1016/0012-365X(76)90030-3}{\(t\)-Designs
+on hypergraphs}. \emph{Discrete Math.} \textbf{15} (1976), 263--296.
+
+\bibitem{Morris}
+J. Morris.
+\href{https://www.cs.uleth.ca/~morris/Research/AutSurvey.pdf}{Automorphism
+groups of circulant graphs --- a survey}. Author's version, Theorem 4.1.
+See also \href{https://arxiv.org/abs/math/0411302}{arXiv:math/0411302}.
+
+\bibitem{Naik}
+V. Naik.
+\href{https://github.com/vipulnaik/ark-conjecture/blob/59c22c947cd8b4759c127b8ed66a3d8c3a68b67b/notes/rv-mismatched-endpoints.md}{Rivest--Vuillemin's
+question: mismatched endpoints without monotonicity}. Public research
+notes, revision \texttt{59c22c947}. See the two-distance calculation
+and the proposition on the counting term.
+
+\bibitem{companion}
+\emph{Prescribing high-degree coefficients of graph properties at prime
+order}. Companion preprint, Theorem 5 (Antichain theorem).
+
+\bibitem{SYZ}
+B. E. Sagan, Y.-N. Yeh and G. M. Ziegler.
+\href{https://doi.org/10.1016/0012-365X(94)90273-9}{Maximizing
+M\"obius functions on subsets of Boolean algebras}.
+\emph{Discrete Math.} \textbf{126} (1994), 293--311.
+
+\bibitem{Tao}
+T. Tao and contributors.
+\href{https://mathoverflow.net/questions/101787/optimal-bounds-for-an-alternating-sum-on-a-downset}{Optimal
+bounds for an alternating sum on a downset}. MathOverflow, question
+101787 and answers (2012).
+
+\bibitem{Turner}
+J. Turner.
+\href{https://doi.org/10.1016/S0021-9800(67)80003-6}{Point-symmetric
+graphs with a prime number of points}. \emph{J. Combin. Theory}
+\textbf{3} (1967), 136--145.
+\end{thebibliography}
+\end{document}
