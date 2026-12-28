@@ -1,0 +1,30 @@
+m=2 q=1 graphs=2 block_types=2 ordinary_types=2 cases=3
+m=2 q=2 graphs=16 block_types=6 ordinary_types=6 cases=6
+m=2 q=3 graphs=512 block_types=26 ordinary_types=26 cases=18
+m=2 q=4 graphs=65536 block_types=192 ordinary_types=191 cases=90
+m=3 q=1 graphs=8 block_types=4 ordinary_types=4 cases=6
+m=3 q=2 graphs=4096 block_types=144 ordinary_types=101 cases=12
+m=4 q=1 graphs=64 block_types=11 ordinary_types=11 cases=27
+Exhaustive (m,q,P,R,p) cases: 162
+Two pairs per block: m=2 rank=1 spaces=8 orbits=2 min_v2=3 exceptional_orbits=1
+Two pairs per block: m=2 rank=2 spaces=20 orbits=5 min_v2=3 exceptional_orbits=1
+Two pairs per block: m=3 rank=1 spaces=18 orbits=2 min_v2=2 exceptional_orbits=1
+Two pairs per block: m=4 rank=1 spaces=32 orbits=3 min_v2=4 exceptional_orbits=2
+Two pairs per block: m=4 rank=2 spaces=384 orbits=20 min_v2=4 exceptional_orbits=7
+Two pairs per block: m=4 rank=3 spaces=2142 orbits=73 min_v2=4 exceptional_orbits=0
+Coefficient lemma: 756 multiplicity vectors, 81006 Newton prefixes
+All thresholds and witness counts: 792 partition cases + 7 additional
+Twelve vertices: exponents=(1, 2, 3), differences=(6, -62891500, 1080)
+Four vertices: 22 proper nonempty downsets, residue counts at 1,2,3 = (6, 10, 6)
+Alternating group counterexample: unsigned=28 signed=4
+Empty interiors: X0=-456 X1=-448. With interiors: signed layers=[0, -16, 2] delta=-14
+Even quotient: all=330 fixed=4 delta=326
+Symmetric threshold minima: 2560 triples (N,p,k), all cutoffs tested
+n=4 cutoff=4 degree_mod_2=4 degree_mod_4=6
+n=8 cutoff=16 degree_mod_2=16 degree_mod_4=24
+n=16 cutoff=64 degree_mod_2=64 degree_mod_4=96
+n=32 cutoff=256 degree_mod_2=256 degree_mod_4=384
+n=64 cutoff=1024 degree_mod_2=1024 degree_mod_4=1536
+Four-block restriction and transfer: 650 thresholds at n=4,8,16,32
+Other characteristic: n=20 degree_mod_5=125
+PASS

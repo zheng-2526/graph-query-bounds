@@ -71,3 +71,11 @@ Fix just the nonrigid values of any decreasing property of real degree 24. Among
 ## Ten graph values force four full-depth inputs of each output
 
 For a graph property on ten vertices invariant under relabeling and closed under edge deletion, two specified acceptances and eight specified rejections force every correct deterministic tree to read all 45 edges on at least four labeled graphs of each output. The [paper](ten-full-depth/full-depth.pdf) compares two choices of first edge in one group action. In the final step, degree-four homology alone rules out all 2,500 remaining assignments. A separate appendix classifies all sublists of 21 observations for two levels of finite tests. The [LaTeX source](ten-full-depth/full-depth.tex), [offline verification instructions](ten-full-depth/README.md) and [expected output](ten-full-depth/expected.txt) accompany the paper.
+
+## Block cancellation and degree modulo four
+
+[Block cancellation and the degree of graph properties modulo four](block-cancellation/block-cancellation.pdf) proves that for $n=2^k\ge4$, the minimum exact degree modulo four of a nonconstant decreasing graph property is **$3n^2/8$**. For every prescribed partition into four equal blocks, some monomial with coefficient nonzero modulo four contains every edge between blocks. Accepting graphs with fewer than $n^2/4$ edges attains this minimum and the minimum $n^2/4$ modulo two.
+
+For each prime and each of three classes of weights, the paper also determines the minimum valuation of the difference between a weighted graph sum and its restriction to graphs fixed by independent block actions. Invariant weights, decreasing graph properties with empty block interiors and edge thresholds can give three different answers on the same twelve vertices.
+
+[Results and reproduction instructions](block-cancellation/README.md) · [LaTeX source](block-cancellation/block-cancellation.tex) · [Finite checks](block-cancellation/verify.py)

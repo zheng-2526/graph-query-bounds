@@ -1,0 +1,881 @@
+% Map the scalable math glyphs left unmapped by some pdfTeX distributions.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenleftBigg}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{parenrightBigg}{0029}
+  \pdfglyphtounicode{bracketleftbig}{005B}
+  \pdfglyphtounicode{bracketleftBig}{005B}
+  \pdfglyphtounicode{bracketleftbigg}{005B}
+  \pdfglyphtounicode{bracketleftBigg}{005B}
+  \pdfglyphtounicode{bracketrightbig}{005D}
+  \pdfglyphtounicode{bracketrightBig}{005D}
+  \pdfglyphtounicode{bracketrightbigg}{005D}
+  \pdfglyphtounicode{bracketrightBigg}{005D}
+  \pdfglyphtounicode{radicalbig}{221A}
+  \pdfglyphtounicode{radicalBig}{221A}
+  \pdfglyphtounicode{radicalbigg}{221A}
+  \pdfglyphtounicode{radicalBigg}{221A}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{producttext}{220F}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{integraldisplay}{222B}
+\fi
+% Larger delimiter pieces use their Unicode operator or extension slots.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{braceleftBigg}{007B}
+  \pdfglyphtounicode{floorleftbigg}{230A}
+  \pdfglyphtounicode{floorrightbigg}{230B}
+  \pdfglyphtounicode{slashbigg}{002F}
+  \pdfglyphtounicode{vextendsingle}{23D0}
+  \pdfglyphtounicode{mapsto}{007C}
+  \pdfglyphtounicode{circleplustext}{2A01}
+  \pdfglyphtounicode{hatwide}{02C6}
+  \pdfglyphtounicode{tildewide}{02DC}
+  \pdfglyphtounicode{parenlefttp}{239B}
+  \pdfglyphtounicode{parenleftbt}{239D}
+  \pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{parenrightbt}{23A0}
+  \pdfglyphtounicode{bracelefttp}{23A7}
+  \pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{braceleftbt}{23A9}
+\fi
+% Extra Unicode delimiters for reproducible, searchable math.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{braceleftbig}{007B}
+  \pdfglyphtounicode{braceleftBig}{007B}
+  \pdfglyphtounicode{braceleftbigg}{007B}
+  \pdfglyphtounicode{braceleftBigg}{007B}
+  \pdfglyphtounicode{bracerightbig}{007D}
+  \pdfglyphtounicode{bracerightBig}{007D}
+  \pdfglyphtounicode{bracerightbigg}{007D}
+  \pdfglyphtounicode{bracerightBigg}{007D}
+  \pdfglyphtounicode{floorleftbig}{230A}
+  \pdfglyphtounicode{floorleftBig}{230A}
+  \pdfglyphtounicode{floorleftbigg}{230A}
+  \pdfglyphtounicode{floorleftBigg}{230A}
+  \pdfglyphtounicode{floorrightbig}{230B}
+  \pdfglyphtounicode{floorrightBig}{230B}
+  \pdfglyphtounicode{floorrightbigg}{230B}
+  \pdfglyphtounicode{floorrightBigg}{230B}
+  \pdfglyphtounicode{ceilingleftbig}{2308}
+  \pdfglyphtounicode{ceilingleftBig}{2308}
+  \pdfglyphtounicode{ceilingleftbigg}{2308}
+  \pdfglyphtounicode{ceilingleftBigg}{2308}
+  \pdfglyphtounicode{ceilingrightbig}{2309}
+  \pdfglyphtounicode{ceilingrightBig}{2309}
+  \pdfglyphtounicode{ceilingrightbigg}{2309}
+  \pdfglyphtounicode{ceilingrightBigg}{2309}
+  \pdfglyphtounicode{angbracketleftbig}{27E8}
+  \pdfglyphtounicode{angbracketleftBig}{27E8}
+  \pdfglyphtounicode{angbracketleftbigg}{27E8}
+  \pdfglyphtounicode{angbracketleftBigg}{27E8}
+  \pdfglyphtounicode{angbracketrightbig}{27E9}
+  \pdfglyphtounicode{angbracketrightBig}{27E9}
+  \pdfglyphtounicode{angbracketrightbigg}{27E9}
+  \pdfglyphtounicode{angbracketrightBigg}{27E9}
+  \pdfglyphtounicode{slashbig}{002F}
+  \pdfglyphtounicode{slashBig}{002F}
+  \pdfglyphtounicode{slashbigg}{002F}
+  \pdfglyphtounicode{slashBigg}{002F}
+  \pdfglyphtounicode{backslashbig}{005C}
+  \pdfglyphtounicode{backslashBig}{005C}
+  \pdfglyphtounicode{backslashbigg}{005C}
+  \pdfglyphtounicode{backslashBigg}{005C}
+\fi
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{intersectiontext}{22C2}
+  \pdfglyphtounicode{intersectiondisplay}{22C2}
+\fi
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=157mm,top=26mm,bottom=26mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,titlesec,fancyhdr}
+\definecolor{ink}{HTML}{183249}
+\definecolor{teal}{HTML}{00665D}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true,pdfauthor={},pdfcreator={},pdfproducer={},
+  pdftitle={Block cancellation and the degree of graph properties modulo four}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Block cancellation and degree modulo four}
+\fancyhead[R]{\small\color{teal}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{2.6ex plus 0.8ex minus 0.4ex}{1.3ex}
+\titlespacing*{\subsection}{0pt}{2.0ex plus 0.7ex minus 0.3ex}{0.85ex}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\fix}{\mathcal F}
+\newcommand{\II}{\mathrm I}
+\newcommand{\GG}{\mathrm G}
+\newcommand{\TT}{\mathrm T}
+\newcommand{\vp}{v_p}
+\newcommand{\bone}{b_{\II}}
+\newcommand{\btwo}{b_{\GG}}
+\newcommand{\bthree}{b_{\TT}}
+\newcommand{\one}[1]{\mathbf 1\{#1\}}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\paperpage}{\clearpage}
+\newcommand{\mchoose}{\tbinom{m}{2}}
+\DeclareMathOperator{\Stab}{Stab}
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Block cancellation and the degree of\\[3pt]
+ graph properties modulo four\par}
+\end{center}
+\vspace{0.4ex}
+\begin{quotation}\small\noindent
+Let \(n=2^k\ge4\). For any partition of the vertices into four equal blocks,
+every nonconstant decreasing graph property on \(n\) vertices has a
+multilinear coefficient nonzero modulo four whose monomial contains
+every cross edge. An edge threshold
+attains the resulting degree bound \(3n^2/8\). The key step is to count
+orbits of size two together. More generally, for each prime we determine the exact divisibility of the
+difference between a weighted sum over all cross-edge sets and its
+restriction to graphs fixed by independent actions on equal blocks. The answer depends on the symmetries
+imposed on the weights. Three different exponents already occur on the
+same twelve vertices.
+\end{quotation}
+
+\section{Degree and prescribed edges}\label{sec:degree}
+All graphs are simple and labeled, with isolated vertices retained.
+A graph property \(X\) on \(n\) vertices is a Boolean function on subsets of
+\(E=E(K_n)\) invariant under all vertex permutations. It is \emph{decreasing}
+if deleting edges preserves acceptance. We impose these conditions at the
+given order alone. Write \(x^S=\prod_{e\in S}x_e\). On the Boolean cube,
+M\"obius inversion gives
+\begin{equation}\label{eq:coeff}
+ X(x)=\sum_{S\subseteq E}a_S x^S,\qquad
+ a_S=\sum_{G\subseteq S}(-1)^{|S|-|G|}X(G).
+\end{equation}
+The evaluation matrix in inclusion order is triangular with diagonal \(1\).
+Thus reduction modulo \(u\ge2\) gives the unique multilinear representation
+with the prescribed values \(0,1\) in \(\Z/u\Z\). We put
+\(\deg_u X=\max\{|S|:u\nmid a_S\}\) for nonconstant \(X\).
+A nonzero coefficient may be a zero divisor.
+
+\begin{theorem}\label{thm:degree}
+Let \(n=4q\) with \(q=2^d\) for an integer \(d\ge0\). For every nonconstant decreasing
+graph property \(X\) and every partition into four blocks of size \(q\),
+let \(D\) be the set of edges between distinct blocks. Then some
+\(S\supseteq D\) satisfies \(4\nmid a_S\). Moreover, over these properties,
+\[
+ \min_X\deg_4 X=6q^2=\frac{3n^2}{8},\qquad
+ \min_X\deg_2 X=4q^2=\frac{n^2}{4}.
+\]
+The single property \(\one{|G|<4q^2}\) attains both minima.
+\end{theorem}
+
+For example, when \(n=8\) the threshold accepts graphs with at most 15
+edges. Its degree rises from 16 modulo two to 24 modulo four. For every nonconstant
+decreasing graph property on eight vertices, we may prescribe four disjoint
+pairs and demand that a term nonzero modulo four contain all 24 edges
+outside them. The term may also use edges of those pairs, and its support
+may vary with the partition.
+
+The lower bound modulo two follows from the arguments of Rivest and
+Vuillemin~\cite{RV76A} and Kleitman and Kwiatkowski~\cite{KK}.
+Dodis and Khanna~\cite[Theorem 2]{DK} give a quadratic bound for general
+orders. On powers of two, D\"oring, Marx and Wellnitz~\cite[Theorem 4.1]{DMW24}
+and Curticapean and Neuen~\cite[Lemma 4.11]{CN} each give an odd term
+containing a balanced cut, which may be prescribed by relabeling.
+For properties increasing under graph homomorphisms,
+Ganz~\cite[Proposition 15.1]{Ganz} gives odd coefficients on complete
+multipartite graphs themselves under a parity condition.
+
+For the displayed threshold, every coefficient on \(6q^2\) edges is
+\(2\bmod 4\). Parity alone cannot detect this layer. We first prove a
+divisibility theorem for block actions, then use its invariant-weight case
+to force a coefficient of degree at least \(6q^2\). The other cases
+explain how much one can gain by imposing more symmetry on the weights.
+
+\paperpage
+\section{Three cancellation exponents}\label{sec:three}
+Fix a prime \(p\), an integer \(m\ge2\), and a nonempty finite set \(B\)
+of size \(q\). Partition the vertices \([m]\times B\) into \(m\) blocks
+by first coordinate. Let \(D\) consist of all edges between distinct blocks,
+so \(M=|D|=\mchoose q^2\). Choose any \(P\le\mathrm{Sym}(B)\).
+The group \(U=P^m\) acts independently in the blocks. A transitive
+\(R\le S_m\) permutes the blocks, keeping the labels in \(B\) unchanged.
+
+For an integer weight \(w\) on \(2^D\), set
+\begin{equation}\label{eq:delta}
+ \fix_U=\{G\subseteq D:uG=G\text{ for every }u\in U\},\qquad
+ \Delta(w)=\sum_{G\subseteq D}w(G)-\sum_{G\in\fix_U}w(G).
+\end{equation}
+Only \(U\) defines the fixed set. The role of \(R\) is to constrain the
+weights. With \(\vp(0)=+\infty\), let \(b_{\mathcal C}\) be the minimum
+of \(\vp(\Delta(w))\) over the indicated class \(\mathcal C\), keeping
+\emph{all} of \(p,m,B,P,R\) fixed.
+
+\begin{description}
+\setlength\itemsep{0.2ex}
+\item[\(\II\)] All integer weights invariant under both \(U\) and \(R\).
+\item[\(\GG\)] The weights \(w_X(G)=(-1)^{|G|}X(G)\), where \(X\) is a
+nonconstant decreasing graph property on all \(mq\) vertices. We evaluate
+it with all edges within blocks absent.
+\item[\(\TT\)] The weights \(w_X\) for the thresholds
+\(X(G)=\one{|G|\le L}\), \(0\le L<M\).
+\end{description}
+In particular, \(\bone\le\btwo\le\bthree\). A property in \(\GG\) may accept \(D\).
+The endpoint assertion below concerns attaining examples. We count
+\(1=p^0\) as a power of \(p\).
+
+\begin{theorem}\label{thm:three}
+If every point orbit of \(P\) is a singleton, all three exponents are
+\(+\infty\). If some point orbit has size other than a power of \(p\),
+all three are zero. In the remaining case put
+\[
+ c_j=\#\{O: O\text{ is a point orbit of }P,\ |O|=p^j\},\quad
+ a=\vp(m),\quad e=\min_{j\ge1}\vp(c_j).
+\]
+Then \(e<\infty\), and with \(e'=e+\min\{e,\vp(2c_0)\}\) the exponents are
+\begin{align*}
+ \bone&=
+ \begin{cases}1+a & p\text{ odd},\\ \max\{1,a\} & p=2,\end{cases}
+ &\btwo&=
+ \begin{cases}a & p=2,\ a\ge1,\ e=0,\\
+ 1+a+e & \text{otherwise},\end{cases}\\[3pt]
+ \bthree&=1+\vp\bigl(\mchoose\bigr)+e'. &&
+\end{align*}
+For \(\GG\) and \(\TT\) one can attain the minima with
+\(X(\varnothing)=1\) and \(X(D)=0\).
+\end{theorem}
+
+For transitive \(P\) and \(q=p^d>1\), one has \(e=e'=0\) and
+\(\bone=\btwo\). A threshold may still miss the optimum. For example,
+\(p=3,m=4,q=3\) gives \((1,1,2)\). With two point orbits of size two,
+\(p=2\) and \(m=3\), the triple is \((1,2,3)\).
+Section~\ref{sec:examples} gives explicit witnesses on these twelve vertices.
+
+The formula for the threshold exponent and the first index attaining it follow
+from the power-sum congruences of Anni, Ghitza and Medvedovsky~\cite{AGM}.
+For the two broader classes, we will count the factors that move a graph
+and, in the binary case, the pairs they form.
+
+Whenever \(\bone\) is finite, \(p^{\bone}\) is the largest power of \(p\) for
+which the two sums in \eqref{eq:delta} always agree for weights in \(\II\).
+A particular difference may have much higher valuation, and the fixed sum
+can itself vanish modulo \(p^{\bone}\). Section~\ref{sec:transfer}
+illustrates both issues.
+\paperpage
+\section{Fixed graphs and thresholds}\label{sec:T}
+Write \(q_i=|O_i|\) for the point orbits \(O_1,\ldots,O_h\) in \(B\).
+For a block pair in increasing order, the edges from \(O_i\) in the first
+block to \(O_j\) in the second form one \(U\)-orbit, called a
+\emph{rectangle}. Independence across blocks suffices, even if the actions
+on the orbits within a block are coupled. A fixed graph takes all or none
+of each rectangle. Compare the translation case in
+D\"oring, Marx and Wellnitz~\cite[Lemma 6.9]{DMW}.
+The edge-count polynomials for all graphs and fixed graphs are
+\begin{equation}\label{eq:polys}
+ A(x)=(1+x)^M,\qquad
+ F(x)=\prod_{i,j=1}^h (1+x^{q_iq_j})^{\mchoose}.
+\end{equation}
+The indices \(i,j\) are ordered. Write \(d_s=[x^s](A-F)\).
+A threshold gives the partial sum \(\sum_{s=0}^L(-1)^s d_s\).
+As \(d_0=d_M=0\), consecutive differences recover every relevant coefficient.
+The partial sums have the same minimum valuation as the coefficients and,
+when it is finite, first attain it at the same index.
+
+If all points are fixed, \(\Delta\) vanishes identically. If \(q_i\) is not a
+power of \(p\), write \(q_i^2=p^u z\) with \(z>1\) and \(p\nmid z\).
+Over \(\overline{\F}_p\) the factor \(1+x^{q_i^2}=(1+x^z)^{p^u}\) has
+\(z\) distinct roots. Only \(-1\) is a root of \(A\), so
+\(A\not\equiv F\bmod p\). This gives \(\bthree=0\) and hence both other
+exponents are zero. In what follows all sizes are powers of \(p\) and
+at least one exceeds one.
+
+\begin{lemma}[Consequence of {\cite{AGM}}]\label{lem:agm}
+Let \(h_j\), \(j\ge0\), be nonnegative integers of finite support. Set
+\(H=\sum_j p^j h_j\) and \(v=\min_{j\ge1}\vp(h_j)<\infty\). Let \(j_*\)
+be the least positive index attaining \(v\). The minimum coefficient
+valuation of
+\[
+ (1+x)^H-\prod_{j\ge0}(1+x^{p^j})^{h_j}
+\]
+is \(1+v\), first attained in degree \(p^{j_*-1}\).
+\end{lemma}
+\begin{proof}
+The two polynomials are monic, reciprocal and of equal degree. Hence
+their coefficients of degrees \(1,\ldots,N\) compare exactly as the first
+\(N\) coefficients below the leading term. By \cite[Corollary 4, Theorem 9,
+Remark 10 and Propositions 12--13]{AGM}, agreement here modulo \(p^\ell\)
+is equivalent to \(\vp(D_n/n)\ge\ell\) for \(1\le n\le N\), where \(D_n\)
+is the difference of the \(n\)th power sums of the roots. Indeed,
+\(p^\ell\Z_{(p)}\) is a divided-power ideal for \(\ell\ge1\).
+For \(r=\vp(n)\), the roots of \(x^{p^j}+1\) contribute zero if \(j>r\)
+and \(p^j(-1)^{n/p^j}\) otherwise. Thus
+\[
+ D_n=(-1)^n\sum_{j>r}p^j h_j+\one{p=2,\ r\ge1}\,2^{r+1}h_r.
+\]
+After division by \(n\), all terms have valuation at least \(1+v\).
+Before \(n=p^{j_*-1}\), one has \(r+1<j_*\), so every term has valuation
+at least \(2+v\). At equality, the \(j_*\) term alone has valuation \(1+v\).
+Apply the criterion for \(\ell=1+v\) and \(\ell=2+v\).
+\end{proof}
+
+Take \(h_j=\mchoose\sum_{u+v=j}c_uc_v\) in Lemma~\ref{lem:agm}.
+For \(f(x)=\sum_{j\ge1}c_j x^j\), the positive-degree part of
+\((c_0+f)^2\) is \(f(2c_0+f)\). Minimum coefficient valuations add under
+multiplication, by reduction modulo \(p\) after removing common powers
+of \(p\). This gives \(e'\) and proves the formula for \(\bthree\).
+The first threshold attaining it is \(L=p^{j_*-1}<M\).
+
+\paperpage
+\section{Which factors move a graph?}\label{sec:support}
+We use the same argument twice, with two choices of cells. Initially
+a cell is a whole block. Later it is a single point orbit inside a block.
+Let \(W=\prod_\alpha W_\alpha\) act independently on finitely many disjoint
+cells, each \(W_\alpha\) a finite \(p\)-group on its cell. Specify a set
+of unordered pairs of distinct cells. Allow all edges between the cells in
+each such pair and no others.
+For a graph \(G\), call a cell \(\alpha\) \emph{active} if some element
+of \(W_\alpha\) moves \(G\). Call an allowed cell pair \emph{moving} if the restriction
+of \(G\) to it is not fixed by \(W\).
+
+\begin{lemma}\label{lem:support}
+On a \(W\)-orbit of size \(p^t>1\), the active set is constant and has
+size \(1\le s\le 2t\). If \(s=2t\), the moving pairs form a matching of
+\(t\) pairs on the active set. This matching is constant on the orbit.
+\end{lemma}
+\begin{proof}
+Set \(H=\Stab_W(G)\). For each allowed cell pair \(E'\) let \(K_{E'}\)
+be the stabilizer in \(W\) of the restriction to that pair. Then
+\(H=\bigcap_{E'}K_{E'}\). Starting with \(W\), intersect successively
+with a \(K_{E'}\) that strictly shrinks the current subgroup. Such a
+choice exists until the intersection is \(H\). Each strict step has
+index at least \(p\), so at most \(t\) steps suffice.
+
+A cell is active exactly when \(W_\alpha\not\subseteq H\). Hence the
+active set is the union, over the chosen pairs, of their locally active
+endpoints, those with \(W_\alpha\not\subseteq K_{E'}\). Each pair
+contributes at most two. Some cell is active since the factors generate
+\(W\). The factors are normal in \(W\), so conjugating \(H\) preserves
+the active set.
+
+If \(s=2t\), every such chain must use \(t\) steps, each adding two new
+active endpoints. Any moving pair can go first, so both its endpoints are
+locally active. Any two distinct moving pairs can go first and second in either
+order. Indeed, the second has an endpoint outside the first, and its
+factor lies in the first stabilizer but not in the second. The two pairs
+must therefore be disjoint. It follows that all moving pairs form a
+matching, and their endpoints are precisely the \(2t\) active cells.
+The action of \(W\) preserves each cell pair and its moving status.
+\end{proof}
+
+\topic{Counting active cells}
+Let an outer group \(J\) preserve the allowed pairs, normalize \(W\) and
+permute the cells and their factors compatibly. It permutes \(W\)-orbits and transports their active
+sets. If one such orbit has \(L\) images under \(J\), and \(s_0>0\) active
+cells in a given \(J\)-orbit of \(m_0\) cells, counting incidences gives
+\begin{equation}\label{eq:count}
+ m_0\mid Ls_0,\qquad
+ \vp(p^tL)\ge t+\vp(m_0)-\vp(s_0).
+\end{equation}
+Each cell occurs equally often, even when active sets repeat. This is the
+orbit-weight count of Rivest and Vuillemin~\cite[Lemma 2]{RV75},
+\cite[Lemma 4.1]{RV76T} applied to the active sets. Counting separately
+in coordinate orbits also occurs in \cite[proof of Lemma 2]{KK}.
+For any \(W,J\)-invariant integer weight, the total over these \(L\)
+orbits is \(p^tLw(G)\).
+
+\topic{What the matching detects}
+Let two blocks each consist of two cells of size two, denoted by
+\(A_1,A_2\) and \(B_1,B_2\). Flip each cell independently. Across the
+blocks, put a perfect matching of vertices at each position marked \(\ast\)
+in the first array, and no other edges.
+\[
+\begin{array}{c|cc}
+ &B_1&B_2\\ \hline
+ A_1 & \ast & \varnothing\\
+ A_2 & \varnothing & \ast
+\end{array}
+\qquad\longleftrightarrow\qquad
+\begin{array}{c|cc}
+ &B_1&B_2\\ \hline
+ A_1 & \varnothing & \ast\\
+ A_2 & \ast & \varnothing
+\end{array}
+\]
+Each array describes one orbit of size four, since each \(\ast\) has two
+choices independently. Exchanging the two cells within either block
+interchanges the arrays. The active set is always the same four cells.
+Counting active sets alone gives only \(4\mid 4L\). The two different
+matchings of cells force \(L=2\) under the group generated by those
+exchanges. Together the orbits contribute eight times the weight.
+\paperpage
+\section{Divisibility and repeated point orbits}\label{sec:lower}
+\subsection{Whole blocks}
+Choose a Sylow \(p\)-subgroup \(S\) of \(P\). For each \(x\in B\) we have
+\[
+ |Sx|=\frac{|S|}{|S\cap P_x|}
+ \ge\frac{|P|_p}{|P_x|_p}=|Px|,
+\]
+where \(|P|_p\) denotes the \(p\)-part of \(|P|\), and the last equality
+uses the orbit sizes. Since \(Sx\subseteq Px\), the same \(S\) is
+transitive on every \(P\)-orbit. See also D\"orfler et al.~\cite[Lemma 11]{DRSW}.
+The rectangles, and therefore the fixed graphs, are unchanged on replacing
+\(U\) by \(W=S^m\). Every weight in \(\II\) is invariant under \(W\)
+and \(J=R\).
+
+Apply Lemma~\ref{lem:support} with the blocks as cells. For each
+nontrivial \(W\)-orbit and its \(L\) images, \eqref{eq:count} gives
+\begin{equation}\label{eq:I}
+ \vp(p^tL)\ge\max\{t,t+a-\vp(s)\},\qquad 1\le s\le2t .
+\end{equation}
+For odd \(p\) we have \(p^t>2t\), so \(\vp(s)\le t-1\). For \(p=2\)
+we have \(2^{t+1}>2t\), so \(v_2(s)\le t\). Summing over the outer
+orbits proves the lower bound for \(\bone\).
+
+\subsection{Repeated point orbits}
+In each block, now take the copies of individual point orbits as cells.
+Identify a cell of size \(p^d\) with \(\F_p^d\) and let \(W\) translate
+all cells independently. Let \(J\) be generated by \(R\) and arbitrary
+permutations of equal-sized cells within each block, preserving the
+chosen labels. Choose the identifications consistently across blocks.
+Thus \(J\) normalizes \(W\). Again \(\fix_W=\fix_U\) by the rectangle
+description. Although \(W\) need not be a subgroup of \(U\), every
+weight in \(\GG\) is invariant under \(W,J\) by vertex relabeling.
+
+Write \(s_d\) for the number of active cells of size \(p^d\). For
+\(s_d>0\) we have \(d\ge1\), and \(J\) is transitive on the \(mc_d\)
+cells of that size. Hence
+\begin{equation}\label{eq:G}
+ mc_d\mid Ls_d,\qquad
+ \vp(p^tL)\ge t+a+e-\vp(s_d).
+\end{equation}
+For odd \(p\) we have \(s_d\le2t<p^t\), giving \(1+a+e\) as required. For \(p=2,e=0\),
+the invariant-weight bound already suffices.
+
+Suppose \(p=2,e\ge1\). If any positive \(s_d\) has \(v_2(s_d)<t\),
+we are done. Otherwise, for each positive \(s_d\), we have
+\(2^t\le s_d\le s\le 2t\), forcing
+\((t,s_d)=(1,2)\) or \((2,4)\). All active cells have the same size.
+Lemma~\ref{lem:support} gives a matching of \(t\) moving pairs per orbit.
+
+An ordered block pair has \(R\)-orbit size divisible by \(m\), by counting
+first endpoints. Specifying a cell of size \(2^d\) in each of the two
+blocks multiplies this orbit size by \(c_d^2\), since these choices are
+independent under \(J\). Forgetting order has constant fiber size one or
+two on that orbit. Each resulting unordered pair orbit thus has size
+divisible by \(2^{a+2e-1}\). Collect the matchings on the \(L\) images
+with multiplicity. This multiset is \(J\)-invariant, so the multiplicity
+is constant on each pair orbit. Consequently
+\[
+ v_2(Lt)\ge a+2e-1,\qquad
+ v_2(2^tL)\ge a+2e-1+t-v_2(t)=a+2e\ge1+a+e .
+\]
+This proves the lower bound for \(\btwo\), including the factor of two
+lost in passing from \(Lt\) to \(L\) when \(t=2\).
+
+\paperpage
+\section{Sharpness and examples}\label{sec:examples}
+\topic{Sharpness for graph properties}
+If the proposed value of \(\btwo\) equals \(\bthree\), use the threshold in
+Section~\ref{sec:T}. This includes \(p=2,a\ge1,e=0\), when
+\(e'=0\) and \(v_2(\mchoose)=a-1\). Otherwise, the lower bound just proved and the inclusion
+\(\TT\subseteq\GG\) give \(\bthree>1+a+e\).
+
+Apply Lemma~\ref{lem:agm} to \(h_j=c_j\) and take \(r=p^{j_*-1}\).
+Then \(1\le r<q\) and
+\begin{equation}\label{eq:r}
+ \vp\left(\binom qr-[x^r]\prod_j(1+x^{p^j})^{c_j}\right)=1+e.
+\end{equation}
+Put \(s=(m-1)q\), \(k=rs\). We have \(r<s\) and \(0<k<M\).
+Let \(X_0=\one{|G|<k}\), and let \(X_1\) also accept the entire
+isomorphism class of \(K_{r,s}\) with \(q-r\) isolated vertices. Every
+proper edge deletion from this class has fewer than \(k\) edges, so
+\(X_1\) is a decreasing graph property. Both properties reject \(D\).
+
+In any placement inside \(D\), the small side is identified by degree
+\(s\). Each of its vertices uses every neighbor outside its block.
+As they share their neighborhood, these \(r\) vertices must be in a
+single block. The large side consists of all vertices outside it.
+The placement is fixed precisely when the small side is a union of point
+orbits. With \(\Delta_i=\Delta(w_{X_i})\), this gives
+\begin{equation}\label{eq:difference}
+ \Delta_1-\Delta_0=(-1)^k m
+ \left(\binom qr-[x^r]\prod_j(1+x^{p^j})^{c_j}\right).
+\end{equation}
+By \eqref{eq:r} the difference has valuation \(1+a+e\).
+Since \(\vp(\Delta_0)\ge\bthree>1+a+e\), the desired witness is \(X_1\).
+
+\topic{Sharpness for invariant weights}
+Pick one point orbit \(O\) of size \(Q>1\). On its \(m\) copies the
+induced group in each block is transitive, so the graph-property result
+just proved gives exponent \(1+a\) for odd \(p\) and \(\max\{1,a\}\)
+for \(p=2\). Extend an attaining weight by zero to graphs using any
+edge outside these copies. This weight belongs to \(\II\), and a graph
+supported there is fixed exactly when its restriction is fixed. The
+difference is unchanged, proving Theorem~\ref{thm:three}.
+
+\topic{Three different answers}
+Take \(m=3,p=2\). Within each block of four vertices, allow two disjoint
+pairs to flip independently. The following weights attain the three minima.
+A cyclic outer group \(R\) suffices.
+\begin{center}
+\small
+\begin{tabular}{@{}clrr@{}}
+\toprule
+Class & Choice of weight or property & \(\Delta\) & \(v_2(\Delta)\)\\
+\midrule
+\(\II\) & Indicator of a perfect matching between two & \(6\) & \(1\)\\
+& copies of the first pair, with no other edges & &\\
+\(\GG\) & At most 7 edges, or \(K_{1,8}\) and three isolates & \(-62\,891\,500\) & \(2\)\\
+\(\TT\) & At most 2 edges & \(1\,080\) & \(3\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are three choices of a block pair and two matchings on it. For the
+signed sums, \(A-F=(1+x)^{48}-(1+x^4)^{12}\), and the star class adds
+twelve nonfixed graphs.
+
+\topic{A finite check by isomorphism type}
+For any ordinary graph type \(\mathcal H\), let \(u_{\mathcal H}\) count
+its nonfixed labeled copies in \(D\). Then
+\(\btwo=\min_{\mathcal H}\vp(u_{\mathcal H})\). Each signed sum is a
+linear combination of these counts. Conversely, if \(u_{\mathcal H}>0\),
+the type has \(k\) edges with \(0<k<M\). Adjoining just this type to
+the threshold at \(k-1\) changes the sum by \((-1)^ku_{\mathcal H}\).
+This gives a direct finite check of \(\btwo\).
+\paperpage
+\section{From fixed graphs to coefficients}\label{sec:transfer}
+The distinction between \(\II\) and \(\GG\) matters when some edges
+have already been prescribed. We first record the exact transfer of
+coefficients under such a prescription.
+
+\subsection{Fixing the interiors}
+Let \(A\) be any set of edges within the blocks. Set the edges of \(A\)
+to one and all other internal edges to zero. For a graph property \(X\) put
+\[
+ C_X(A)=\sum_{G\subseteq D}(-1)^{M-|G|}X(A\cup G)
+         =\sum_{J\subseteq A}a_{D\cup J}.
+\]
+The first expression is the coefficient of \(x^D\) after the
+substitution, by \eqref{eq:coeff}. In the second expression we substitute
+into the original polynomial. Precisely the displayed monomials become
+\(x^D\). See also the inversion used in \cite[pp.~380--381]{RV76T}.
+
+Now suppose \(A\) consists of \(m\) copies of the same \(P\)-invariant
+interior graph, \(P\) is transitive, and \(q>1\) is a power of \(p\).
+For a graph \(H\) on the \(m\) blocks, let \(D_H\) contain the whole
+\(q\times q\) rectangle for each edge of \(H\) and no other edges.
+Set \(Y(H)=X(A\cup D_H)\). By the rectangle description these \(D_H\)
+are exactly the fixed graphs. The signed summand defining \(C_X(A)\)
+belongs to \(\II\), so Theorem~\ref{thm:three} gives
+\begin{equation}\label{eq:transfer}
+ C_X(A)\equiv
+ \sum_{H\subseteq E(K_m)}(-1)^{q^2(\mchoose-|H|)}Y(H)
+ \pmod{p^{\bone}}.
+\end{equation}
+For \(q=1\) the two sums are equal over the integers. For odd \(q\) the sum is the top
+coefficient of \(Y\). For even \(q\) it simply counts the accepted
+labeled graphs. A nonzero residue in \eqref{eq:transfer} forces some
+original coefficient with \(D\subseteq S\subseteq D\cup A\) to be
+nonzero modulo the same power.
+
+\subsection{Limits of the transfer}
+\topic{The sum on the right can vanish modulo the stated power}
+Let \(p=2,m=3,q=2\) and let \(P\) flip the pair. With \(A=\varnothing\)
+and \(X=\one{|G|\le4}\), the accepted fixed graphs are the empty graph
+and three individual rectangles. The fixed sum is \(4\), while
+\(C_X(\varnothing)=\binom{11}{4}=330\). The difference \(326\) has
+valuation exactly \(\bone=1\), yet both sums are even.
+
+\topic{Identical invariant interiors can remove the gain for \(\GG\)}
+Let \(p=m=2\) and let \(P\) flip two disjoint pairs independently in a
+block of size four. With empty interiors the triple is \((1,3,3)\).
+Instead include just the first pair as an edge in each block. Let \(X\)
+accept graphs with at most three edges, and also a four-cycle with four
+isolates. This is a decreasing graph property. All 16 one-edge choices in
+\(D\) contribute with negative sign and are nonfixed. To form the cycle
+one must add a matching between the two internal edges. Both choices
+are nonfixed. The empty choice is fixed, so \(\Delta=-16+2=-14\), of
+valuation one. Swapping the two cells within a block no longer preserves
+the prescription.
+
+Even for the empty interiors and the same \(P\), adding a class as in
+\eqref{eq:difference} can increase the valuation when \(\btwo=\bthree\).
+Here \(r=1,s=4\) gives \(\Delta_0=-456\), \(\Delta_1=-448\), with
+valuations \(3\) and \(6\), respectively.
+
+\topic{The two group assumptions}
+The identity matching between two copies of \(\Z/q\Z\), \(q>1\), is
+fixed by simultaneous translations. Independent translations can move it.
+Likewise, without transitivity on blocks, take four blocks of size two
+with independent flips. Give weight one just to perfect matchings
+between the first two blocks with all other edges absent. Both such
+graphs are nonfixed, so \(\Delta=2\). Thus the modulus four guaranteed for \(\II\) by
+transitivity on the blocks can fail without that hypothesis.
+
+\paperpage
+\section{The four-block lower bound}\label{sec:four}
+We now prove the lower bounds in Theorem~\ref{thm:degree}.
+The task left by \eqref{eq:transfer} is to find interiors for which the
+fixed sum is nonzero. The interiors must admit the independent actions
+used for cancellation.
+
+\topic{Choosing the interiors}
+Use either four or two equal blocks, each of size \(Q=2^\ell\).
+Label each by \(\F_2^\ell\) and use the translation group as \(P\).
+Choose a chain of subspaces \(V_0\subset\cdots\subset V_\ell\) with
+\(\dim V_i=i\). Let \(A_i\) be the union, in all blocks, of the cliques
+on the cosets of \(V_i\). These are identical translation-invariant
+interiors. This is the clique-chain argument of
+\cite[pp.~218, 223--224]{RV76A} and \cite[proof of Theorem 1(a)]{KK}.
+
+Choose the largest \(i\) with \(X(A_i)=1\), which exists since
+\(A_0=\varnothing\). Then \(X(A_i\cup D)=0\). Indeed, for \(i=\ell\)
+the union is complete. Otherwise pair up the blocks. Within each pair
+join corresponding coset cliques to form cliques of size \(2^{i+1}\).
+The resulting spanning graph is isomorphic to \(A_{i+1}\), is contained
+in \(A_i\cup D\), and is rejected. Decreasingness gives the assertion.
+With these interiors the quotient \(Y\) is decreasing, invariant under all block permutations,
+and has \(Y(\varnothing)=1\), \(Y(K_m)=0\).
+
+For two blocks the only accepted quotient graph is empty, giving an odd
+coefficient containing the entire balanced cut by \eqref{eq:transfer}.
+For four blocks the modulus in that equation can be taken to be four.
+Indeed, for \(t=1\) in \eqref{eq:I}, \(4\mid Ls\) and \(s\le2\) force
+\(L\) even. For \(t\ge2\) the orbit size itself suffices. When \(Q=1\)
+there are no nonfixed graphs.
+
+\topic{The four-vertex sum}
+The six isomorphism types whose sizes are not divisible by four form the following chain under containment. Isolates are implicit.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Type & \(\varnothing\) & \(K_2\) & \(2K_2\) & \(C_4\) & \(K_4-e\) & \(K_4\)\\
+\midrule
+Labeled copies & 1 & 6 & 3 & 3 & 6 & 1\\
+Cumulative count modulo 4 & 1 & 3 & 2 & 1 & 3 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The remaining types \(P_3,K_3,K_{1,3},P_4,\overline{P_3\sqcup K_1}\)
+have respectively \(12,4,4,12,12\) copies. These counts follow by
+labeling and dividing by the automorphism orders. The same chain appears
+in \cite[p.~23, Figs.~10--11]{RV74}. The two labels for multiplicity
+six there use modulus four, although the surrounding text says six.
+
+For \(Q=1\) the signs in \eqref{eq:transfer} change only the two entries
+of size six on the chain, preserving their residues. For larger \(Q\) all
+signs are positive. The accepted part is a nonempty proper prefix, so
+the sum is nonzero modulo four. The only way the sum can be even is when the accepted prefix
+ends at the two-edge matching. In that case the residue is exactly two.
+By the substitution formula in Section~\ref{sec:transfer}, some
+\(D\subseteq S\subseteq D\cup A_i\) has \(4\nmid a_S\). As the
+partition was fixed at the outset, this proves the asserted quantifier.
+The two lower bounds follow from the sizes \(n^2/4\) and \(3n^2/8\)
+of the respective sets of cross edges.
+
+\topic{Why full symmetry on the quotient matters}
+Under the alternating group \(A_4\), take all graphs
+with at most two edges and one orbit of three-edge paths. This orbit
+has size six since path reversal is even. The unsigned and signed counts
+are \(1+6+15+6=28\) and \(1-6+15-6=4\), both divisible by four.
+Thus transitivity, enough for the block count, does not suffice for the
+last nonvanishing step. Here it is the identical interiors and invariance
+of \(X\) under all vertex permutations that give full symmetry.
+\paperpage
+\section{A simultaneous threshold}\label{sec:degree-end}
+For completeness we give the elementary arithmetic for all prime powers.
+Here the symmetry assumption concerns \emph{every permutation of the
+variables}. For an edge set this is stronger than vertex symmetry.
+
+\begin{lemma}\label{lem:threshold}
+Let \(N,k\ge1\), and put
+\[
+ r=\lfloor\log_p N\rfloor,\quad b=\lfloor N/p^r\rfloor,\quad
+ h=\max\{0,r-k+1\},\quad T=p^h\lfloor N/p^h\rfloor .
+\]
+Among nonconstant monotone symmetric Boolean functions of \(N\)
+variables the least degree modulo \(p^k\) is \(T\). The threshold
+\(\one{|x|<bp^r}\) attains this minimum for all \(k\) at once.
+\end{lemma}
+\begin{proof}
+After complementing the output if necessary, the function is
+\(\one{|x|<L}\) for \(1\le L\le N\). By binomial inversion, each
+coefficient on \(t>0\) variables is zero for \(t<L\) and otherwise is
+\[
+ \sum_{j=0}^{L-1}(-1)^{t-j}\binom tj
+       =(-1)^{t+L-1}\binom{t-1}{L-1}.
+\]
+The equality follows by Pascal's rule. For the symmetric expansion see
+\cite[Fact 4]{Sun}. If \(L>T\), the coefficient at \(L\) equals \(-1\).
+Otherwise subtract \(L-1\) from \(T-1\) in base \(p\). The lowest \(h\)
+digits of \(T-1\) are \(p-1\), and no borrow can originate at position
+\(r\) or higher, numbering from zero. By Kummer's theorem in its carry form
+\cite[author's version, \S1, p.~1]{Granville}, the valuation of
+\(\binom{T-1}{L-1}\) counts the carries when adding \(L-1\) and \(T-L\).
+These are precisely the borrows just considered, including propagated
+borrows. There are at most \(r-h\le k-1\), also for \(h=0\) or \(r=0\).
+
+Take \(L=bp^r\). For \(L\le t\le N\) we have \(0\le t-L<p^r\).
+Comparing coefficients of \(z^L\) in
+\((1+z)^t\equiv(1+z^{p^r})^b(1+z)^{t-L}\bmod p\) gives
+\(\binom tL\equiv1\bmod p\). Thus
+\[
+ \vp\binom{t-1}{L-1}=\vp\left(\frac Lt\binom tL\right)=r-\vp(t).
+\]
+The surviving layers in this interval are exactly the multiples of
+\(p^h\), the largest being \(T\).
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:degree}]
+Here \(N=\binom{4q}{2}=8q^2-2q\), so \(6q^2\le N<8q^2\) and
+\(2^r=4q^2\). The largest multiples of \(2^r\) and \(2^{r-1}\)
+up to \(N\) are \(4q^2\) and \(6q^2\). Lemma~\ref{lem:threshold} gives
+the matching upper bounds, including \(q=1\). The valuation at \(6q^2\)
+for this threshold is one.
+\end{proof}
+
+\topic{What the support statement gives}
+For a minimizer modulo four, \(4\nmid a_D\) for every prescribed
+four-partition, since all strict supersets exceed the degree.
+Indeed, \(C_X(A)\equiv a_D\pmod4\) for \emph{every} choice of internal
+edges \(A\), by the substitution formula. Each such restriction must be
+nonconstant. In particular \(X\) accepts \(4K_q\) and rejects the
+complete four-partite graph with parts of size \(q\).
+
+For a general property, \(S=D\) can fail. When \(q>1\), the property
+\(\one{G\ne K_n}\) has only one nonconstant monomial, on all of \(E\).
+Nor can one always choose a single \(S\) for every partition. Such an
+\(S\) would contain every edge, whereas the attaining threshold has
+degree strictly less than \(|E|\) for \(q>1\). Complementing the output
+negates every coefficient of positive degree. Thus the support and degree
+conclusions of Theorem~\ref{thm:degree} hold for increasing properties too.
+An increasing minimizer modulo four rejects \(4K_q\) and accepts
+\(K_{q,q,q,q}\).
+
+\topic{The modulus and the block size}
+For instance, let \(q=5^d\) with \(d\ge1\) and \(n=4q\). Then
+\(5q^2\le\binom n2<10q^2\). Lemma~\ref{lem:threshold} gives
+\(\deg_5\one{|G|<5q^2}=5q^2<6q^2\). The four-block conclusion cannot
+be inferred in other characteristics from the number of blocks alone.
+
+\paperpage
+\section{Comparison with earlier bounds}\label{sec:prior}
+Kleitman and Kwiatkowski~\cite[Theorem 3, pp.~92--93]{KK} already give
+an odd-coefficient argument in part of the four-block problem.
+Write \(Z=1-X\), an increasing property. If \(Z(2K_{n/2})=1\), take the
+first accepted union of equal cliques along the doubling chain. The
+preceding level has at least four cliques, which can be arranged to
+refine any given four-partition. With those cliques present, their proof
+uses the full group preserving that clique partition. Under this group
+every orbit of rejected cross-edge sets except the orbit of the empty
+set has even size. The restricted top coefficient for \(X\) is odd,
+so some odd coefficient contains all the prescribed cross edges.
+The same conclusion follows if \(Z(K_{n/2,n/2})=0\), by applying that
+argument to \(1-Z(1-x)\). Substitution \(x\mapsto1-x\) takes monomials
+to sums over their subsets and is an involution. Thus the existence of
+an odd term containing a prescribed nonempty set is preserved.
+
+In the remaining case \(Z(2K_{n/2})=0\) and \(Z(K_{n/2,n/2})=1\).
+With four clique interiors, the quotient for \(X\) accepts the matching
+and rejects the four-cycle. The six-type chain contributes
+\(1+6+3=10\) modulo four. This is the residue missed by parity alone.
+
+In the query setting, Naik~\cite[Sections 5.4--5.5]{Naik} discusses the
+four-clique restriction conditionally. Wu and Peng~\cite[Section 3]{WP}
+switch interiors using cyclic distance layers and obtain a three-eighths
+query bound. The calculation here concerns the original polynomial.
+Even after the quotient has distinct endpoint values, one needs the
+signs in \eqref{eq:transfer} and the extra divisibility of the two-element
+orbits. The result also gives a real-degree lower bound by
+\eqref{eq:coeff}. The threshold argument proves sharpness for the stated
+moduli only.
+
+\begingroup\footnotesize
+\begin{thebibliography}{16}
+\setlength{\itemsep}{0.25ex}
+\bibitem{AGM}
+S. Anni, A. Ghitza and A. Medvedovsky.
+\source{https://math.colgate.edu/~integers/y46/y46.pdf}{Elementary symmetric functions and deep power-sum congruences}.
+\emph{Integers} 24 (2024), A46.
+\bibitem{CN}
+R. Curticapean and D. Neuen.
+\source{https://arxiv.org/pdf/2407.07051v3}{Counting small induced subgraphs: hardness via Fourier analysis}.
+arXiv:2407.07051v3.
+\bibitem{DK}
+Y. Dodis and S. Khanna.
+\source{https://cs.nyu.edu/~dodis/ps/space-time-icalp.pdf}{Space-time tradeoffs for graph properties}.
+ICALP, LNCS 1644 (1999), 291--300.
+\bibitem{DRSW}
+J. D\"orfler, M. Roth, J. Schmitt and P. Wellnitz.
+\source{https://arxiv.org/pdf/1904.10479v1}{Counting induced subgraphs: an algebraic approach to \#W[1]-hardness}.
+arXiv:1904.10479v1.
+\bibitem{DMW}
+S. D\"oring, D. Marx and P. Wellnitz.
+\source{https://arxiv.org/pdf/2311.08988v1}{Counting small induced subgraphs with edge-monotone properties}.
+arXiv:2311.08988v1.
+\bibitem{DMW24}
+S. D\"oring, D. Marx and P. Wellnitz.
+\source{https://arxiv.org/pdf/2407.06801v1}{From graph properties to graph parameters: tight bounds for counting on small subgraphs}.
+arXiv:2407.06801v1.
+\bibitem{Ganz}
+D. Ganz.
+\source{https://hexagonmath.org/pdf/2612.05897v1}{Evasiveness at every order for graph properties increasing under homomorphisms}.
+Hexagon 2612.05897v1 (2026).
+\bibitem{Granville}
+A. Granville.
+\source{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/granville.pdf}{Arithmetic properties of binomial coefficients I. Binomial coefficients modulo prime powers}.
+\emph{Organic Mathematics}, CMS Conf. Proc. 20 (1997), 253--275.
+\bibitem{KK}
+D. J. Kleitman and D. J. Kwiatkowski.
+\source{https://doi.org/10.1016/0095-8956(80)90057-X}{Further results on the Aanderaa--Rosenberg conjecture}.
+\emph{J. Combin. Theory Ser. B} 28 (1980), 85--95.
+\bibitem{Naik}
+V. Naik.
+\source{https://github.com/vipulnaik/ark-conjecture/blob/59c22c947cd8b4759c127b8ed66a3d8c3a68b67b/notes/restriction-game.md}{The restriction game: a framework for query-complexity lower bounds}.
+Working notes, revision 59c22c9.
+\bibitem{RV74}
+R. L. Rivest and J. Vuillemin.
+\source{https://www2.eecs.berkeley.edu/Pubs/TechRpts/1974/Archive/ERL-m-472.pdf}{On the number of argument evaluations required to compute Boolean functions}.
+UC Berkeley, ERL M472 (1974).
+\bibitem{RV75}
+R. L. Rivest and J. Vuillemin.
+\source{https://people.csail.mit.edu/rivest/pubs/RV75.pdf}{A generalization and proof of the Aanderaa--Rosenberg conjecture}.
+STOC (1975), 6--11.
+\bibitem{RV76A}
+R. L. Rivest and J. Vuillemin.
+\source{https://www.numdam.org/item/AST_1976__38-39__213_0.pdf}{On the time required to recognize properties of graphs from their adjacency matrices}.
+\emph{Ast\'erisque} 38--39 (1976), 213--227.
+\bibitem{RV76T}
+R. L. Rivest and J. Vuillemin.
+\source{https://people.csail.mit.edu/rivest/pubs/RV76b.pdf}{On recognizing graph properties from adjacency matrices}.
+\emph{Theoret. Comput. Sci.} 3 (1976), 371--384.
+\bibitem{Sun}
+X. Sun, Y. Sun, J. Wang, K. Wu, Z. Xia and Y. Zheng.
+\source{https://arxiv.org/pdf/1910.12458v3}{On the degree of Boolean functions as polynomials over \(\Z_m\)}.
+arXiv:1910.12458v3.
+\bibitem{WP}
+P. Wu and Q. Peng.
+\source{https://github.com/zxcipo753/deterministic-graph-evasiveness-three-eighths-lower-bound/blob/7a02c3cc01c4a5f31870cd29df6c55c5ae6228ca/main.tex}{A three-eighths lower bound for monotone graph properties}.
+Preprint, December 2026, revision 7a02c3c.
+\end{thebibliography}
+\endgroup
+\end{document}
